@@ -70,6 +70,8 @@ export type FeedbackIn = S["FeedbackIn"];
 export type Progress = S["ProgressOut"];
 export type ProgressDay = S["DayProgressOut"];
 export type QuickAdd = S["QuickAddOut"];
+export type AssistantReply = S["MessageOut"];
+export type AssistantMeal = S["MealProposalOut"];
 export type HealthImport = S["ImportIn"];
 export type HealthImportResult = S["ImportOut"];
 

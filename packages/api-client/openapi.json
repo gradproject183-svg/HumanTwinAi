@@ -1,6 +1,41 @@
 {
   "components": {
     "schemas": {
+      "ActionOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "open_screen: allergies, medications, about, preferences, suggest, log, add_meal or add_record. ask_recommendation: the meal type for POST /recommendations, or null when none was named",
+            "title": "Target"
+          },
+          "type": {
+            "enum": [
+              "open_screen",
+              "ask_recommendation"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "target",
+          "label"
+        ],
+        "title": "ActionOut",
+        "type": "object"
+      },
       "ActivityIn": {
         "properties": {
           "at": {
@@ -407,6 +442,24 @@
           "message"
         ],
         "title": "AnalyzerInfo",
+        "type": "object"
+      },
+      "AnswerSourceOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "AnswerSourceOut",
         "type": "object"
       },
       "AskIn": {
@@ -1726,6 +1779,68 @@
         "title": "FeedbackSavedOut",
         "type": "object"
       },
+      "FoodCheckOut": {
+        "properties": {
+          "check_type": {
+            "enum": [
+              "foods_known",
+              "allergies",
+              "medicines",
+              "clinical_limits",
+              "twin_version"
+            ],
+            "title": "Check Type",
+            "type": "string"
+          },
+          "food": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food"
+          },
+          "result": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "UNRESOLVED",
+              "NOT_APPLICABLE",
+              "ERROR"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Knowledge graph rule (R1-R12), when one decided",
+            "title": "Rule"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food",
+          "check_type",
+          "result",
+          "rule",
+          "text"
+        ],
+        "title": "FoodCheckOut",
+        "type": "object"
+      },
       "FoodHit": {
         "properties": {
           "category": {
@@ -2878,6 +2993,35 @@
         "title": "MealDetailOut",
         "type": "object"
       },
+      "MealFoodOut": {
+        "properties": {
+          "fdc_id": {
+            "title": "Fdc Id",
+            "type": "string"
+          },
+          "food_id": {
+            "format": "uuid",
+            "title": "Food Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food_id",
+          "fdc_id",
+          "name",
+          "source_url"
+        ],
+        "title": "MealFoodOut",
+        "type": "object"
+      },
       "MealIn": {
         "properties": {
           "confirm_new": {
@@ -3188,6 +3332,104 @@
           "totals"
         ],
         "title": "MealOut",
+        "type": "object"
+      },
+      "MealProposalItemOut": {
+        "properties": {
+          "food": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MealFoodOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Filled only when the words name exactly one food"
+          },
+          "grams": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when no amount is known: the user sets it",
+            "title": "Grams"
+          },
+          "grams_from": {
+            "anyOf": [
+              {
+                "enum": [
+                  "user",
+                  "catalogue"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Said by the user, or a typical catalogue portion",
+            "title": "Grams From"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/MealFoodOut"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "said": {
+            "description": "The user's words",
+            "title": "Said",
+            "type": "string"
+          }
+        },
+        "required": [
+          "said",
+          "grams",
+          "grams_from",
+          "food",
+          "options"
+        ],
+        "title": "MealProposalItemOut",
+        "type": "object"
+      },
+      "MealProposalOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MealProposalItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "meal_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Type"
+          }
+        },
+        "required": [
+          "meal_type",
+          "items"
+        ],
+        "title": "MealProposalOut",
         "type": "object"
       },
       "MealSavedOut": {
@@ -3592,6 +3834,203 @@
           "medication"
         ],
         "title": "MedicationSavedOut",
+        "type": "object"
+      },
+      "MessageIn": {
+        "properties": {
+          "lang": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "ar"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Language of the answer; default: that of the text",
+            "title": "Lang"
+          },
+          "local_time": {
+            "description": "The phone's clock with its UTC offset",
+            "format": "date-time",
+            "title": "Local Time",
+            "type": "string"
+          },
+          "text": {
+            "examples": [
+              "Can I eat tahini?",
+              "\u0622\u0643\u0644 \u0625\u064a\u0647\u061f"
+            ],
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "local_time"
+        ],
+        "title": "MessageIn",
+        "type": "object"
+      },
+      "MessageOut": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionOut"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "checks": {
+            "description": "The fixed checks the answer rests on",
+            "items": {
+              "$ref": "#/components/schemas/FoodCheckOut"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "intent": {
+            "enum": [
+              "record",
+              "can_i_eat",
+              "what_to_eat",
+              "why_blocked",
+              "ate_today",
+              "medicine_advice",
+              "someone_else",
+              "help",
+              "general",
+              "unclear"
+            ],
+            "title": "Intent",
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MealProposalOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Send to POST /meals once the user set the amounts and taps Save"
+          },
+          "proposals": {
+            "description": "Send to POST /daily-records once the user taps Save",
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/components/schemas/ActivityIn",
+                  "energy": "#/components/schemas/EnergyIn",
+                  "exercise": "#/components/schemas/ExerciseIn-Output",
+                  "routine": "#/components/schemas/RoutineIn",
+                  "sleep": "#/components/schemas/SleepIn",
+                  "steps": "#/components/schemas/StepsIn",
+                  "stress": "#/components/schemas/StressIn",
+                  "symptom": "#/components/schemas/SymptomIn",
+                  "weight": "#/components/schemas/WeightIn-Output"
+                },
+                "propertyName": "record_type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ActivityIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StepsIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ExerciseIn-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/SleepIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StressIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EnergyIn"
+                },
+                {
+                  "$ref": "#/components/schemas/SymptomIn"
+                },
+                {
+                  "$ref": "#/components/schemas/RoutineIn"
+                },
+                {
+                  "$ref": "#/components/schemas/WeightIn-Output"
+                }
+              ]
+            },
+            "title": "Proposals",
+            "type": "array"
+          },
+          "reply": {
+            "title": "Reply",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerSourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "suggestions": {
+            "description": "Messages to offer as buttons",
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "twin_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The twin version the answer was checked against",
+            "title": "Twin Version"
+          },
+          "used_llm": {
+            "description": "True only for a general answer written by a language model",
+            "title": "Used Llm",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reply",
+          "language",
+          "intent",
+          "proposals",
+          "meal",
+          "actions",
+          "checks",
+          "sources",
+          "suggestions",
+          "used_llm",
+          "twin_version"
+        ],
+        "title": "MessageOut",
         "type": "object"
       },
       "NutrientOut": {
@@ -6597,6 +7036,63 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/assistant/messages": {
+      "post": {
+        "description": "One message, one answer from the user's record, the knowledge graph and the fixed checks. Saves nothing.",
+        "operationId": "message_api_v1_assistant_messages_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Message",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
     "/api/v1/assistant/quick-add": {
       "post": {
         "description": "Understand a sentence: fixed rules, then the language model if one is set up. Saves nothing.\n\nThe model gets only the sentence. Every number it returns must be in the sentence, or nothing is proposed.",

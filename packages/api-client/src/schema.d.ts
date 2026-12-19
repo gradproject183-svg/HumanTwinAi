@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/v1/assistant/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Message
+         * @description One message, one answer from the user's record, the knowledge graph and the fixed checks. Saves nothing.
+         */
+        post: operations["message_api_v1_assistant_messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assistant/quick-add": {
         parameters: {
             query?: never;
@@ -891,6 +911,21 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActionOut */
+        ActionOut: {
+            /** Label */
+            label: string;
+            /**
+             * Target
+             * @description open_screen: allergies, medications, about, preferences, suggest, log, add_meal or add_record. ask_recommendation: the meal type for POST /recommendations, or null when none was named
+             */
+            target: string | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "open_screen" | "ask_recommendation";
+        };
         /** ActivityIn */
         ActivityIn: {
             /**
@@ -1047,6 +1082,13 @@ export interface components {
             model_id: string | null;
             /** Ready */
             ready: boolean;
+        };
+        /** AnswerSourceOut */
+        AnswerSourceOut: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
         };
         /** AskIn */
         AskIn: {
@@ -1556,6 +1598,28 @@ export interface components {
             /** Twin Version */
             twin_version: number | null;
         };
+        /** FoodCheckOut */
+        FoodCheckOut: {
+            /**
+             * Check Type
+             * @enum {string}
+             */
+            check_type: "foods_known" | "allergies" | "medicines" | "clinical_limits" | "twin_version";
+            /** Food */
+            food: string | null;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "PASSED" | "FAILED" | "UNRESOLVED" | "NOT_APPLICABLE" | "ERROR";
+            /**
+             * Rule
+             * @description Knowledge graph rule (R1-R12), when one decided
+             */
+            rule: string | null;
+            /** Text */
+            text: string;
+        };
         /** FoodHit */
         FoodHit: {
             /** Category */
@@ -1973,6 +2037,20 @@ export interface components {
             status: "current" | "replaced" | "deleted";
             totals: components["schemas"]["TotalsOut"];
         };
+        /** MealFoodOut */
+        MealFoodOut: {
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Name */
+            name: string;
+            /** Source Url */
+            source_url: string;
+        };
         /** MealIn */
         MealIn: {
             /**
@@ -2084,6 +2162,35 @@ export interface components {
              */
             status: "current" | "replaced" | "deleted";
             totals: components["schemas"]["TotalsOut"];
+        };
+        /** MealProposalItemOut */
+        MealProposalItemOut: {
+            /** @description Filled only when the words name exactly one food */
+            food: components["schemas"]["MealFoodOut"] | null;
+            /**
+             * Grams
+             * @description Null when no amount is known: the user sets it
+             */
+            grams: number | null;
+            /**
+             * Grams From
+             * @description Said by the user, or a typical catalogue portion
+             */
+            grams_from: ("user" | "catalogue") | null;
+            /** Options */
+            options: components["schemas"]["MealFoodOut"][];
+            /**
+             * Said
+             * @description The user's words
+             */
+            said: string;
+        };
+        /** MealProposalOut */
+        MealProposalOut: {
+            /** Items */
+            items: components["schemas"]["MealProposalItemOut"][];
+            /** Meal Type */
+            meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
         };
         /** MealSavedOut */
         MealSavedOut: {
@@ -2212,6 +2319,72 @@ export interface components {
             medication: components["schemas"]["MedicationOut"];
             /** Twin Version */
             twin_version: number | null;
+        };
+        /** MessageIn */
+        MessageIn: {
+            /**
+             * Lang
+             * @description Language of the answer; default: that of the text
+             */
+            lang?: ("en" | "ar") | null;
+            /**
+             * Local Time
+             * Format: date-time
+             * @description The phone's clock with its UTC offset
+             */
+            local_time: string;
+            /**
+             * Text
+             * @example Can I eat tahini?
+             * @example آكل إيه؟
+             */
+            text: string;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /** Actions */
+            actions: components["schemas"]["ActionOut"][];
+            /**
+             * Checks
+             * @description The fixed checks the answer rests on
+             */
+            checks: components["schemas"]["FoodCheckOut"][];
+            /**
+             * Intent
+             * @enum {string}
+             */
+            intent: "record" | "can_i_eat" | "what_to_eat" | "why_blocked" | "ate_today" | "medicine_advice" | "someone_else" | "help" | "general" | "unclear";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ar";
+            /** @description Send to POST /meals once the user set the amounts and taps Save */
+            meal: components["schemas"]["MealProposalOut"] | null;
+            /**
+             * Proposals
+             * @description Send to POST /daily-records once the user taps Save
+             */
+            proposals: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Output"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Output"])[];
+            /** Reply */
+            reply: string;
+            /** Sources */
+            sources: components["schemas"]["AnswerSourceOut"][];
+            /**
+             * Suggestions
+             * @description Messages to offer as buttons
+             */
+            suggestions: string[];
+            /**
+             * Twin Version
+             * @description The twin version the answer was checked against
+             */
+            twin_version: number | null;
+            /**
+             * Used Llm
+             * @description True only for a general answer written by a language model
+             */
+            used_llm: boolean;
         };
         /** NutrientOut */
         NutrientOut: {
@@ -3328,6 +3501,48 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    message_api_v1_assistant_messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     quick_add_api_v1_assistant_quick_add_post: {
         parameters: {
             query?: never;
