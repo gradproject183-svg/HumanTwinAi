@@ -72,6 +72,20 @@ export type ProgressDay = S["DayProgressOut"];
 export type QuickAdd = S["QuickAddOut"];
 export type HealthImport = S["ImportIn"];
 export type HealthImportResult = S["ImportOut"];
+export type SharePermission = S["PermissionOut"];
+export type ShareIn = S["ShareIn"];
+export type ShareScope = SharePermission["scopes"][number];
+export type DietitianName = S["DietitianOut"];
+export type Review = S["ReviewOut"];
+export type ReviewIn = S["ReviewIn"];
+export type ReviewSaved = S["ReviewSavedOut"];
+export type ReviewRevision = S["RevisionOut"];
+export type PortalSession = S["PortalSessionOut"];
+export type Patient = S["PatientOut"];
+export type SharedRecords = S["SharedRecordsOut"];
+export type SharedProfile = S["SharedProfileOut"];
+export type SharedRecommendation = S["SharedRecommendationOut"];
+export type CheckableFood = S["CheckableFoodOut"];
 
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch) {
   return createClient<paths>({

@@ -82,6 +82,13 @@ async def limit_quick_add(user_id: uuid.UUID) -> None:
         raise _too_many()
 
 
+async def limit_share_codes(user_id: uuid.UUID) -> None:
+    """At most 10 share codes per minute per user, so codes cannot be guessed one by one."""
+    count = await _hit(f"rl:sharecode:{user_id}", 60)
+    if count is not None and count > 10:
+        raise _too_many()
+
+
 async def check_login_failures(email: str) -> None:
     if await _get(f"rl:loginfail:{_email_key(email)}") >= get_settings().login_failures_per_email:
         raise ApiError(429, "rate_limited", "Too many failed sign-ins for this account. Wait 15 minutes.")

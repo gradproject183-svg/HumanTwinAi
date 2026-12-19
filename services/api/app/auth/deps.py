@@ -27,7 +27,7 @@ def _unauthorized() -> ApiError:
     return ApiError(401, "unauthorized", "Sign in again to continue.")
 
 
-async def current_user(
+async def signed_in(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
     db: Annotated[AsyncSession, Depends(get_session)],
 ) -> CurrentUser:
@@ -49,12 +49,22 @@ async def current_user(
     return CurrentUser(user_id=user.user_id, role=user.role, session_id=session_id)
 
 
+SignedIn = Annotated[CurrentUser, Depends(signed_in)]  # any role
+
+
+async def current_user(user: SignedIn) -> CurrentUser:
+    """The person whose twin this is. A dietitian account has no twin and cannot use these endpoints."""
+    if user.role != "user":
+        raise ApiError(403, "forbidden", "This account cannot use this feature.")
+    return user
+
+
 Me = Annotated[CurrentUser, Depends(current_user)]
 DB = Annotated[AsyncSession, Depends(get_session)]
 
 
 def require_role(role: str):  # type: ignore[no-untyped-def]
-    async def _check(user: Me) -> CurrentUser:
+    async def _check(user: SignedIn) -> CurrentUser:
         if user.role != role:
             raise ApiError(403, "forbidden", "This account cannot use this feature.")
         return user

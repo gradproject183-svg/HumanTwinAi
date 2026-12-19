@@ -26,6 +26,8 @@ jest.mock('@/lib/queries', () => ({
   usePreview: () => ({ data: undefined }),
 }));
 
+jest.mock('@/lib/sharing', () => ({ useReview: () => ({ data: null }) }));
+
 const src = { name: 'DRI for Sodium and Potassium (2019), CDRR', url: 'https://example.org/dri' };
 const check = (check_type: string, result: string, text: string, rule: string | null = null) => ({
   check_type,

@@ -66,6 +66,12 @@ export default function MeScreen() {
         <Row title="Lab results" detail={s.labs} onPress={() => router.push('/profile/labs')} />
       </Card>
       <Card>
+        <Row
+          testID="row-sharing"
+          title="Sharing"
+          detail="Choose what a dietitian can see"
+          onPress={() => router.push('/sharing')}
+        />
         <Row testID="row-health" title="Phone health data" onPress={() => router.push('/phone-health')} />
         <Row testID="row-progress" title="Progress" onPress={() => router.push('/progress')} />
         <Row testID="row-twin" title="Twin history" detail={s.twin} onPress={() => router.push('/twin/history')} />
