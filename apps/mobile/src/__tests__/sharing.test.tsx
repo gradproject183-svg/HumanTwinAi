@@ -127,6 +127,7 @@ describe('Review', () => {
     };
     await render(<ReviewView review={review({ decision: 'revise', revision })} />);
     expect(screen.getByText(/did not pass your checks, so it is not shown/)).toBeTruthy();
+    expect(screen.getByText('Change stopped')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('check-allergies'));
     expect(screen.getByText('allergies text')).toBeTruthy();
     expect(JSON.stringify(screen.toJSON())).not.toMatch(/\b(un)?safe\b/i);

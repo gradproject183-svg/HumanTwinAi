@@ -22,13 +22,17 @@ export function ReviewCard({ recommendationId, reviewable }: { recommendationId:
 
 export function ReviewView({ review }: { review: Review }) {
   const rev = review.revision;
+  const stopped = !!rev && rev.status !== 'RELEASED' && rev.status !== 'OUTDATED';
   return (
     <Card testID="review">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
         <Txt variant="heading" style={{ flex: 1 }}>
           Dietitian’s review
         </Txt>
-        <Pill text={DECISION[review.decision]} tone={review.decision === 'reject' ? 'warn' : 'ok'} />
+        <Pill
+          text={stopped ? 'Change stopped' : DECISION[review.decision]}
+          tone={stopped || review.decision === 'reject' ? 'warn' : 'ok'}
+        />
       </View>
       <Txt variant="bodySmall" style={{ color: colors.ink }}>
         “{review.reason}”

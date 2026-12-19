@@ -13,6 +13,7 @@ Graduation project, AASTMT College of Computing and IT.
 services/api      FastAPI app, Alembic migrations, tests (Python 3.12)
 services/kg       Knowledge graph v5 (Ladybug, read-only; humantwin.lbug stored with Git LFS)
 apps/mobile       Expo app (TypeScript, Expo Router)
+apps/portal       Dietitian web portal (React, Vite); run it with: npm --workspace portal run dev
 packages/api-client  TypeScript client generated from the API's OpenAPI schema
 data/             FoodData Central scripts, meal catalogue, science tables (from Increment 2)
 scripts/          make_env.py, generate_api_client.sh, ...

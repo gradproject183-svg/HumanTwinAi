@@ -59,3 +59,19 @@ jobs:
       - run: npm --workspace mobile run lint
       - run: npx --workspace mobile prettier --check src
       - run: npm --workspace mobile test -- --ci
+
+  portal:
+    name: Dietitian portal (tsc, eslint, vitest, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm --workspace portal run lint
+      - run: npx --workspace portal prettier --check src
+      - run: npm --workspace portal test
+      - run: npm --workspace portal run build
