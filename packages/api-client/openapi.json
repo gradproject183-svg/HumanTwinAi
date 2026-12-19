@@ -923,6 +923,76 @@
         "title": "CitedSourceOut",
         "type": "object"
       },
+      "ComparisonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "ComparisonIn",
+        "type": "object"
+      },
+      "ComparisonOut": {
+        "properties": {
+          "comparison_id": {
+            "format": "uuid",
+            "title": "Comparison Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "mock": {
+            "title": "Mock",
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "comparison_id",
+          "run_id",
+          "note",
+          "created_at",
+          "mock"
+        ],
+        "title": "ComparisonOut",
+        "type": "object"
+      },
       "ConditionOut": {
         "properties": {
           "condition_id": {
@@ -1023,6 +1093,22 @@
           "incomplete"
         ],
         "title": "CountsOut",
+        "type": "object"
+      },
+      "DayEffectOut": {
+        "properties": {
+          "nutrients": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationNutrientOut"
+            },
+            "title": "Nutrients",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nutrients"
+        ],
+        "title": "DayEffectOut",
         "type": "object"
       },
       "DayOut": {
@@ -1233,6 +1319,37 @@
           "name"
         ],
         "title": "DrugRef",
+        "type": "object"
+      },
+      "EligibilityOut": {
+        "properties": {
+          "level1": {
+            "$ref": "#/components/schemas/LevelEligibility"
+          },
+          "level2": {
+            "$ref": "#/components/schemas/LevelEligibility"
+          },
+          "level3": {
+            "$ref": "#/components/schemas/LevelEligibility"
+          },
+          "mock": {
+            "description": "True only for a development contract fixture, not assessed eligibility.",
+            "title": "Mock",
+            "type": "boolean"
+          },
+          "twin_version": {
+            "title": "Twin Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "level1",
+          "level2",
+          "level3",
+          "twin_version",
+          "mock"
+        ],
+        "title": "EligibilityOut",
         "type": "object"
       },
       "EnergyIn": {
@@ -1987,6 +2104,122 @@
         "title": "FoodSearchOut",
         "type": "object"
       },
+      "GlycemicFoodOut": {
+        "properties": {
+          "available_carb_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Carb G"
+          },
+          "gi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gi"
+          },
+          "gl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gl"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source_row": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Row"
+          }
+        },
+        "required": [
+          "name",
+          "gi",
+          "available_carb_g",
+          "gl",
+          "source_row"
+        ],
+        "title": "GlycemicFoodOut",
+        "type": "object"
+      },
+      "GlycemicMealOut": {
+        "properties": {
+          "category": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "foods": {
+            "items": {
+              "$ref": "#/components/schemas/GlycemicFoodOut"
+            },
+            "title": "Foods",
+            "type": "array"
+          },
+          "gl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gl"
+          }
+        },
+        "required": [
+          "gl",
+          "category",
+          "foods"
+        ],
+        "title": "GlycemicMealOut",
+        "type": "object"
+      },
+      "GlycemicOut": {
+        "properties": {
+          "alternative": {
+            "$ref": "#/components/schemas/GlycemicMealOut"
+          },
+          "base": {
+            "$ref": "#/components/schemas/GlycemicMealOut"
+          }
+        },
+        "required": [
+          "base",
+          "alternative"
+        ],
+        "title": "GlycemicOut",
+        "type": "object"
+      },
       "GoalIn": {
         "properties": {
           "effective_date": {
@@ -2271,6 +2504,27 @@
           "kept_yours"
         ],
         "title": "ImportOut",
+        "type": "object"
+      },
+      "ItemIn": {
+        "additionalProperties": false,
+        "properties": {
+          "food_id": {
+            "format": "uuid",
+            "title": "Food Id",
+            "type": "string"
+          },
+          "grams": {
+            "exclusiveMinimum": 0.0,
+            "title": "Grams",
+            "type": "number"
+          }
+        },
+        "required": [
+          "food_id",
+          "grams"
+        ],
+        "title": "ItemIn",
         "type": "object"
       },
       "JobOut": {
@@ -2563,6 +2817,26 @@
         "title": "LabelStatement",
         "type": "object"
       },
+      "LevelEligibility": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "LevelEligibility",
+        "type": "object"
+      },
       "LifestyleOut": {
         "properties": {
           "recorded_not_used": {
@@ -2732,6 +3006,33 @@
           "message"
         ],
         "title": "LookupOut",
+        "type": "object"
+      },
+      "MealChecks": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationCheckOut"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "RELEASED",
+              "WITHHELD",
+              "NEEDS_INFORMATION",
+              "INCOMPLETE"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "MealChecks",
         "type": "object"
       },
       "MealDeletedOut": {
@@ -3594,6 +3895,42 @@
         "title": "MedicationSavedOut",
         "type": "object"
       },
+      "ModelOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "title": "Population",
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationReferenceOut"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "references",
+          "population"
+        ],
+        "title": "ModelOut",
+        "type": "object"
+      },
       "NutrientOut": {
         "properties": {
           "complete": {
@@ -3643,6 +3980,67 @@
           "missing_from"
         ],
         "title": "NutrientOut",
+        "type": "object"
+      },
+      "NutrientReference": {
+        "properties": {
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "low",
+          "high",
+          "kind",
+          "source"
+        ],
+        "title": "NutrientReference",
+        "type": "object"
+      },
+      "ObservationOut": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "kg": {
+            "title": "Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "kg"
+        ],
+        "title": "ObservationOut",
         "type": "object"
       },
       "Per100gOut": {
@@ -5551,6 +5949,218 @@
         "title": "RoutineIn",
         "type": "object"
       },
+      "RunAccepted": {
+        "properties": {
+          "job_id": {
+            "format": "uuid",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "job_id"
+        ],
+        "title": "RunAccepted",
+        "type": "object"
+      },
+      "RunIn": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative": {
+            "$ref": "#/components/schemas/SimulationMealIn"
+          },
+          "base": {
+            "$ref": "#/components/schemas/SimulationMealIn"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "kind": {
+            "enum": [
+              "day_effect",
+              "weight_trajectory",
+              "glycemic_load"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "times_per_week": {
+            "anyOf": [
+              {
+                "maximum": 21.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Times Per Week"
+          },
+          "weeks": {
+            "anyOf": [
+              {
+                "enum": [
+                  4,
+                  8,
+                  12
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weeks"
+          }
+        },
+        "required": [
+          "kind",
+          "base",
+          "alternative"
+        ],
+        "title": "RunIn",
+        "type": "object"
+      },
+      "RunOut": {
+        "properties": {
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "inputs": {
+            "additionalProperties": true,
+            "title": "Inputs",
+            "type": "object"
+          },
+          "kind": {
+            "enum": [
+              "day_effect",
+              "weight_trajectory",
+              "glycemic_load"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mock": {
+            "description": "True for synthetic contract fixtures; never a personal prediction.",
+            "title": "Mock",
+            "type": "boolean"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelOut"
+          },
+          "outputs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayEffectOut"
+              },
+              {
+                "$ref": "#/components/schemas/SimulationWeightOut"
+              },
+              {
+                "$ref": "#/components/schemas/GlycemicOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outputs"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyOut"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "blocked",
+              "not_applicable",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "status_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Reason"
+          },
+          "twin_version": {
+            "title": "Twin Version",
+            "type": "integer"
+          },
+          "unknowns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknowns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "kind",
+          "status",
+          "status_reason",
+          "twin_version",
+          "model",
+          "inputs",
+          "assumptions",
+          "unknowns",
+          "safety",
+          "outputs",
+          "mock"
+        ],
+        "title": "RunOut",
+        "type": "object"
+      },
+      "SafetyOut": {
+        "properties": {
+          "alternative": {
+            "$ref": "#/components/schemas/MealChecks"
+          },
+          "base": {
+            "$ref": "#/components/schemas/MealChecks"
+          }
+        },
+        "required": [
+          "base",
+          "alternative"
+        ],
+        "title": "SafetyOut",
+        "type": "object"
+      },
       "SampleIn": {
         "properties": {
           "external_id": {
@@ -5673,6 +6283,238 @@
           "status"
         ],
         "title": "ServiceStatus",
+        "type": "object"
+      },
+      "SimulationCheckOut": {
+        "properties": {
+          "check": {
+            "title": "Check",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "UNRESOLVED",
+              "NOT_APPLICABLE",
+              "ERROR"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          }
+        },
+        "required": [
+          "check",
+          "result",
+          "rule_id",
+          "detail"
+        ],
+        "title": "SimulationCheckOut",
+        "type": "object"
+      },
+      "SimulationMealIn": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemIn"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "type": {
+            "enum": [
+              "logged_meal",
+              "catalogue_meal",
+              "recommendation",
+              "custom"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SimulationMealIn",
+        "type": "object"
+      },
+      "SimulationNutrientOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/NutrientReference"
+          },
+          "status_alternative": {
+            "enum": [
+              "below",
+              "within",
+              "above",
+              "unknown"
+            ],
+            "title": "Status Alternative",
+            "type": "string"
+          },
+          "status_base": {
+            "enum": [
+              "below",
+              "within",
+              "above",
+              "unknown"
+            ],
+            "title": "Status Base",
+            "type": "string"
+          },
+          "today_without": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today Without"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "with_alternative": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "With Alternative"
+          },
+          "with_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "With Base"
+          }
+        },
+        "required": [
+          "key",
+          "unit",
+          "today_without",
+          "with_base",
+          "with_alternative",
+          "reference",
+          "status_base",
+          "status_alternative"
+        ],
+        "title": "SimulationNutrientOut",
+        "type": "object"
+      },
+      "SimulationReferenceOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "title": "SimulationReferenceOut",
+        "type": "object"
+      },
+      "SimulationWeightOut": {
+        "properties": {
+          "at_weeks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WeekOut"
+            },
+            "title": "At Weeks",
+            "type": "object"
+          },
+          "change": {
+            "$ref": "#/components/schemas/TrajectoryOut"
+          },
+          "current": {
+            "$ref": "#/components/schemas/TrajectoryOut"
+          },
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "mae_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mae Kg"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationOut"
+            },
+            "title": "Observations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "days",
+          "current",
+          "change",
+          "at_weeks",
+          "observations",
+          "mae_kg"
+        ],
+        "title": "SimulationWeightOut",
         "type": "object"
       },
       "SleepIn": {
@@ -6201,6 +7043,38 @@
         "title": "TotalsOut",
         "type": "object"
       },
+      "TrajectoryOut": {
+        "properties": {
+          "high": {
+            "items": {
+              "type": "number"
+            },
+            "title": "High",
+            "type": "array"
+          },
+          "low": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Low",
+            "type": "array"
+          },
+          "mean": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Mean",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mean",
+          "low",
+          "high"
+        ],
+        "title": "TrajectoryOut",
+        "type": "object"
+      },
       "TwinOut": {
         "properties": {
           "current_version": {
@@ -6462,6 +7336,24 @@
           "sources"
         ],
         "title": "VersionOut",
+        "type": "object"
+      },
+      "WeekOut": {
+        "properties": {
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "current": {
+            "title": "Current",
+            "type": "number"
+          }
+        },
+        "required": [
+          "current",
+          "change"
+        ],
+        "title": "WeekOut",
         "type": "object"
       },
       "WeightIn-Input": {
@@ -11103,6 +11995,511 @@
         "summary": "Give Feedback",
         "tags": [
           "recommendations"
+        ]
+      }
+    },
+    "/api/v1/simulation/comparisons": {
+      "get": {
+        "description": "List only the signed-in owner's mock comparisons.",
+        "operationId": "list_comparisons_api_v1_simulation_comparisons_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComparisonOut"
+                  },
+                  "title": "Response List Comparisons Api V1 Simulation Comparisons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Comparisons",
+        "tags": [
+          "simulation"
+        ]
+      },
+      "post": {
+        "description": "Save a mock comparison separately from meal records and the twin.",
+        "operationId": "save_comparison_api_v1_simulation_comparisons_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparisonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Comparison",
+        "tags": [
+          "simulation"
+        ]
+      }
+    },
+    "/api/v1/simulation/eligibility": {
+      "get": {
+        "description": "Synthetic eligibility shape for local UI development; no clinical eligibility assessment.",
+        "operationId": "eligibility_api_v1_simulation_eligibility_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Eligibility",
+        "tags": [
+          "simulation"
+        ]
+      }
+    },
+    "/api/v1/simulation/runs": {
+      "post": {
+        "description": "Persist a synthetic fixture and completed stub job. No meal lookup, model, or worker yet.",
+        "operationId": "create_run_api_v1_simulation_runs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Run",
+        "tags": [
+          "simulation"
+        ]
+      }
+    },
+    "/api/v1/simulation/runs/{run_id}": {
+      "get": {
+        "description": "Retrieve only the signed-in owner's stored mock run.",
+        "operationId": "read_run_api_v1_simulation_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Run",
+        "tags": [
+          "simulation"
         ]
       }
     },

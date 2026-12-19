@@ -28,6 +28,7 @@ from app.recommend.router import router as recommend_router
 from app.records.daily import router as daily_router
 from app.records.health_import import router as health_import_router
 from app.records.medications import router as medications_router
+from app.simulation.router import router as simulation_router
 from app.twin.router import router as twin_router
 
 
@@ -71,6 +72,7 @@ def create_app() -> FastAPI:
     app.include_router(recommend_router)
     app.include_router(feedback_router)
     app.include_router(jobs_router)
+    app.include_router(simulation_router)
     return app
 
 
