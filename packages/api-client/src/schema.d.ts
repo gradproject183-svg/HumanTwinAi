@@ -830,6 +830,90 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/simulation/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Comparisons
+         * @description List only the signed-in owner's mock comparisons.
+         */
+        get: operations["list_comparisons_api_v1_simulation_comparisons_get"];
+        put?: never;
+        /**
+         * Save Comparison
+         * @description Save a mock comparison separately from meal records and the twin.
+         */
+        post: operations["save_comparison_api_v1_simulation_comparisons_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulation/eligibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Eligibility
+         * @description Synthetic eligibility shape for local UI development; no clinical eligibility assessment.
+         */
+        get: operations["eligibility_api_v1_simulation_eligibility_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulation/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Run
+         * @description Persist a synthetic fixture and completed stub job. No meal lookup, model, or worker yet.
+         */
+        post: operations["create_run_api_v1_simulation_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulation/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Run
+         * @description Retrieve only the signed-in owner's stored mock run.
+         */
+        get: operations["read_run_api_v1_simulation_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/twin": {
         parameters: {
             query?: never;
@@ -1233,6 +1317,38 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ComparisonIn */
+        ComparisonIn: {
+            /** Note */
+            note?: string | null;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+        };
+        /** ComparisonOut */
+        ComparisonOut: {
+            /**
+             * Comparison Id
+             * Format: uuid
+             */
+            comparison_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Mock */
+            mock: boolean;
+            /** Note */
+            note: string | null;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+        };
         /** ConditionOut */
         ConditionOut: {
             /**
@@ -1280,6 +1396,11 @@ export interface components {
             released: number;
             /** Withheld */
             withheld: number;
+        };
+        /** DayEffectOut */
+        DayEffectOut: {
+            /** Nutrients */
+            nutrients: components["schemas"]["SimulationNutrientOut"][];
         };
         /** DayOut */
         DayOut: {
@@ -1355,6 +1476,19 @@ export interface components {
             drug_id: string;
             /** Name */
             name: string;
+        };
+        /** EligibilityOut */
+        EligibilityOut: {
+            level1: components["schemas"]["LevelEligibility"];
+            level2: components["schemas"]["LevelEligibility"];
+            level3: components["schemas"]["LevelEligibility"];
+            /**
+             * Mock
+             * @description True only for a development contract fixture, not assessed eligibility.
+             */
+            mock: boolean;
+            /** Twin Version */
+            twin_version: number;
         };
         /** EnergyIn */
         EnergyIn: {
@@ -1640,6 +1774,36 @@ export interface components {
             /** Results */
             results: components["schemas"]["FoodHit"][];
         };
+        /** GlycemicFoodOut */
+        GlycemicFoodOut: {
+            /** Available Carb G */
+            available_carb_g: number | null;
+            /** Gi */
+            gi: number | null;
+            /** Gl */
+            gl: number | null;
+            /** Name */
+            name: string;
+            /** Source Row */
+            source_row: string | null;
+        };
+        /** GlycemicMealOut */
+        GlycemicMealOut: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "low" | "medium" | "high" | "unknown";
+            /** Foods */
+            foods: components["schemas"]["GlycemicFoodOut"][];
+            /** Gl */
+            gl: number | null;
+        };
+        /** GlycemicOut */
+        GlycemicOut: {
+            alternative: components["schemas"]["GlycemicMealOut"];
+            base: components["schemas"]["GlycemicMealOut"];
+        };
         /** GoalIn */
         GoalIn: {
             /**
@@ -1740,6 +1904,16 @@ export interface components {
              * @description Records whose value changed on the phone; the earlier value is kept
              */
             updated: number;
+        };
+        /** ItemIn */
+        ItemIn: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Grams */
+            grams: number;
         };
         /** JobOut */
         JobOut: {
@@ -1856,6 +2030,13 @@ export interface components {
              */
             text: string;
         };
+        /** LevelEligibility */
+        LevelEligibility: {
+            /** Ok */
+            ok: boolean;
+            /** Reasons */
+            reasons?: string[];
+        };
         /** LifestyleOut */
         LifestyleOut: {
             /** Recorded Not Used */
@@ -1918,6 +2099,16 @@ export interface components {
              * @enum {string}
              */
             route: "oral" | "unknown" | "ophthalmic" | "otic" | "topical" | "injection";
+        };
+        /** MealChecks */
+        MealChecks: {
+            /** Checks */
+            checks: components["schemas"]["SimulationCheckOut"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "RELEASED" | "WITHHELD" | "NEEDS_INFORMATION" | "INCOMPLETE";
         };
         /** MealDeletedOut */
         MealDeletedOut: {
@@ -2213,6 +2404,19 @@ export interface components {
             /** Twin Version */
             twin_version: number | null;
         };
+        /** ModelOut */
+        ModelOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Population */
+            population: string;
+            /** References */
+            references: components["schemas"]["SimulationReferenceOut"][];
+            /** Version */
+            version: string;
+        };
         /** NutrientOut */
         NutrientOut: {
             /**
@@ -2236,6 +2440,27 @@ export interface components {
              * @description Sum of the known part; null when no food has a value (unknown)
              */
             value: number | null;
+        };
+        /** NutrientReference */
+        NutrientReference: {
+            /** High */
+            high: number | null;
+            /** Kind */
+            kind: string;
+            /** Low */
+            low: number | null;
+            /** Source */
+            source: string;
+        };
+        /** ObservationOut */
+        ObservationOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Kg */
+            kg: number;
         };
         /** Per100gOut */
         Per100gOut: {
@@ -2886,6 +3111,79 @@ export interface components {
              */
             record_type: "routine";
         };
+        /** RunAccepted */
+        RunAccepted: {
+            /**
+             * Job Id
+             * Format: uuid
+             */
+            job_id: string;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+        };
+        /** RunIn */
+        RunIn: {
+            alternative: components["schemas"]["SimulationMealIn"];
+            base: components["schemas"]["SimulationMealIn"];
+            /** Date */
+            date?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "day_effect" | "weight_trajectory" | "glycemic_load";
+            /** Times Per Week */
+            times_per_week?: number | null;
+            /** Weeks */
+            weeks?: (4 | 8 | 12) | null;
+        };
+        /** RunOut */
+        RunOut: {
+            /** Assumptions */
+            assumptions: string[];
+            /** Inputs */
+            inputs: {
+                [key: string]: unknown;
+            };
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "day_effect" | "weight_trajectory" | "glycemic_load";
+            /**
+             * Mock
+             * @description True for synthetic contract fixtures; never a personal prediction.
+             */
+            mock: boolean;
+            model: components["schemas"]["ModelOut"];
+            /** Outputs */
+            outputs: components["schemas"]["DayEffectOut"] | components["schemas"]["SimulationWeightOut"] | components["schemas"]["GlycemicOut"] | null;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            safety: components["schemas"]["SafetyOut"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "blocked" | "not_applicable" | "error";
+            /** Status Reason */
+            status_reason: string | null;
+            /** Twin Version */
+            twin_version: number;
+            /** Unknowns */
+            unknowns: string[];
+        };
+        /** SafetyOut */
+        SafetyOut: {
+            alternative: components["schemas"]["MealChecks"];
+            base: components["schemas"]["MealChecks"];
+        };
         /** SampleIn */
         SampleIn: {
             /**
@@ -2937,6 +3235,78 @@ export interface components {
              * @enum {string}
              */
             status: "up" | "down";
+        };
+        /** SimulationCheckOut */
+        SimulationCheckOut: {
+            /** Check */
+            check: string;
+            /** Detail */
+            detail: string;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "PASSED" | "FAILED" | "UNRESOLVED" | "NOT_APPLICABLE" | "ERROR";
+            /** Rule Id */
+            rule_id: string | null;
+        };
+        /** SimulationMealIn */
+        SimulationMealIn: {
+            /** Id */
+            id?: string | null;
+            /** Items */
+            items?: components["schemas"]["ItemIn"][];
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "logged_meal" | "catalogue_meal" | "recommendation" | "custom";
+        };
+        /** SimulationNutrientOut */
+        SimulationNutrientOut: {
+            /** Key */
+            key: string;
+            reference: components["schemas"]["NutrientReference"];
+            /**
+             * Status Alternative
+             * @enum {string}
+             */
+            status_alternative: "below" | "within" | "above" | "unknown";
+            /**
+             * Status Base
+             * @enum {string}
+             */
+            status_base: "below" | "within" | "above" | "unknown";
+            /** Today Without */
+            today_without: number | null;
+            /** Unit */
+            unit: string;
+            /** With Alternative */
+            with_alternative: number | null;
+            /** With Base */
+            with_base: number | null;
+        };
+        /** SimulationReferenceOut */
+        SimulationReferenceOut: {
+            /** Label */
+            label: string;
+            /** Url */
+            url: string;
+        };
+        /** SimulationWeightOut */
+        SimulationWeightOut: {
+            /** At Weeks */
+            at_weeks: {
+                [key: string]: components["schemas"]["WeekOut"];
+            };
+            change: components["schemas"]["TrajectoryOut"];
+            current: components["schemas"]["TrajectoryOut"];
+            /** Days */
+            days: number[];
+            /** Mae Kg */
+            mae_kg: number | null;
+            /** Observations */
+            observations: components["schemas"]["ObservationOut"][];
         };
         /**
          * SleepIn
@@ -3156,6 +3526,15 @@ export interface components {
             /** Nutrients */
             nutrients: components["schemas"]["NutrientOut"][];
         };
+        /** TrajectoryOut */
+        TrajectoryOut: {
+            /** High */
+            high: number[];
+            /** Low */
+            low: number[];
+            /** Mean */
+            mean: number[];
+        };
         /** TwinOut */
         TwinOut: {
             /**
@@ -3251,6 +3630,13 @@ export interface components {
             sources: components["schemas"]["SourceOut"][];
             /** Version */
             version: number;
+        };
+        /** WeekOut */
+        WeekOut: {
+            /** Change */
+            change: number;
+            /** Current */
+            current: number;
         };
         /** WeightIn */
         "WeightIn-Input": {
@@ -6491,6 +6877,390 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    list_comparisons_api_v1_simulation_comparisons_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparisonOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    save_comparison_api_v1_simulation_comparisons_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComparisonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparisonOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    eligibility_api_v1_simulation_eligibility_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    create_run_api_v1_simulation_runs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunAccepted"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    read_run_api_v1_simulation_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
