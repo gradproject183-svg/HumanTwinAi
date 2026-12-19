@@ -22,6 +22,7 @@ MAX_KG_MEDICINES = 10  # the graph's own limit per request
 MAX_KG_ITEMS = 30
 # FoodData Central values are for the food as recorded, mostly cooked without salt, and recipes do not list salt
 SALT_NOTE = "Salt added while cooking or at the table is not counted; with it, the real sodium is higher."
+PREGNANCY = ("pregnant", "breastfeeding")  # the reference values on file leave these out
 WEIGHT_GOALS = ("weight_loss", "weight_maintenance")
 
 # Where the user can add what is missing (the app turns it into a button)
@@ -298,6 +299,12 @@ def clinical_limits(
             "on file.", scope="person",
         )  # fmt: skip
     person = snapshot.get("person", {})
+    if person.get("pregnancy") in PREGNANCY:
+        return Check(
+            kind, "UNRESOLVED", f"You recorded that you are {person['pregnancy']}. The daily reference values on file "
+            "are not for that, so no meal can be compared with them. A doctor or dietitian can advise you.",
+            scope="person",
+        )  # fmt: skip
     age, sex = age_on(person.get("date_of_birth"), day), person.get("sex")
     if age is None:
         return Check(
@@ -392,6 +399,8 @@ def references(meal: Mapping[str, Total], snapshot: Mapping[str, Any], day: date
     person = snapshot.get("person", {})
     age, sex = age_on(person.get("date_of_birth"), day), person.get("sex")
     out: list[dict[str, Any]] = []
+    if person.get("pregnancy") in PREGNANCY:
+        return out
     grams = {k: meal[k] for k in ENERGY_PER_GRAM}
     if all(t.complete and t.value is not None for t in grams.values()):
         kcal = {k: float(t.value or 0) * ENERGY_PER_GRAM[k] for k, t in grams.items()}
@@ -431,6 +440,8 @@ def energy_need(
     Uses the newest activity level recorded in the 7 days up to `day`; without one the range covers every level.
     """
     person = snapshot.get("person", {})
+    if person.get("pregnancy") in PREGNANCY:
+        return None
     days = snapshot.get("lifestyle", {}).get("days", {})
     first = (day - timedelta(days=6)).isoformat()
     level = next(

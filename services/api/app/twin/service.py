@@ -37,7 +37,7 @@ from app.db.models.enums import PREFERENCE_TYPES
 from app.nutrition.intake import recent_intake
 from app.records.lifestyle import LIFESTYLE_DAYS, recent_lifestyle
 
-SNAPSHOT_SCHEMA = 3  # 2: adds "intake" (INC-02); 3: adds "lifestyle" and "feedback" (INC-05)
+SNAPSHOT_SCHEMA = 4  # 2: adds "intake" (INC-02); 3: "lifestyle" and "feedback" (INC-05); 4: person.pregnancy (INC-06)
 FEEDBACK_KEPT = 50  # the newest answers the twin keeps
 
 
@@ -106,6 +106,7 @@ async def build_snapshot(db: AsyncSession, user_id: uuid.UUID) -> dict[str, Any]
             "height_cm": _s(user.height_cm),
             "weight_kg": _s(weight.value) if weight else None,
             "weight_measured_at": _s(weight.event_time) if weight else None,
+            "pregnancy": profile.pregnancy_status,
         },
         "context": {"budget": profile.budget, "location": profile.location},
         "allergies": {
@@ -193,7 +194,8 @@ async def recent_feedback(db: AsyncSession, user_id: uuid.UUID) -> list[dict[str
 def _current_form(old: dict[str, Any]) -> dict[str, Any]:
     """An older snapshot in today's layout, so a section added later is not mistaken for a change of the user's."""
     empty = {"lifestyle": {"window_days": LIFESTYLE_DAYS, "days": {}}, "feedback": []}
-    return {**empty, **old, "schema": SNAPSHOT_SCHEMA}
+    person = {"pregnancy": "unknown", **old.get("person", {})}
+    return {**empty, **old, "person": person, "schema": SNAPSHOT_SCHEMA}
 
 
 @dataclass(frozen=True)
@@ -262,6 +264,7 @@ LABELS = {
     "sex": "Sex",
     "height_cm": "Height (cm)",
     "weight_kg": "Weight (kg)",
+    "pregnancy": "Pregnancy or breastfeeding",
     "budget": "Budget",
     "location": "Location",
 }
@@ -296,6 +299,8 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> list[dict[str, Any]
     for section in ("person", "context"):
         before, after = old.get(section, {}), new.get(section, {})
         for field in LABELS:
+            if field == "pregnancy" and (before.get(field) or "unknown") == after.get(field, "unknown"):
+                continue  # not asked before INC-06: "not recorded" and "unknown" are the same answer
             if field in after and before.get(field) != after.get(field):
                 out.append(_change(section, "changed", LABELS[field], before.get(field), after.get(field)))
     for section in ("allergies", "conditions"):

@@ -76,6 +76,7 @@ function Routes() {
         <Stack.Screen name="records/add" options={{ title: 'Add a record' }} />
         <Stack.Screen name="records/[id]" options={{ title: 'Record' }} />
         <Stack.Screen name="phone-health" options={{ title: 'Phone health data' }} />
+        <Stack.Screen name="lab/[id]" options={{ title: 'What if' }} />
         <Stack.Screen name="progress" options={{ title: 'Progress' }} />
         <Stack.Screen name="twin/history" options={{ title: 'Twin history' }} />
       </Stack.Protected>

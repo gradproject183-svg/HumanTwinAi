@@ -11,6 +11,7 @@ import {
   type MedicationIn,
   type ProfileIn,
   type RecommendationAsk,
+  type SimulateIn,
 } from '@humantwin/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -36,6 +37,7 @@ export const keys = {
   recommendations: ['recommendations'] as const,
   records: ['records'] as const,
   progress: ['progress'] as const,
+  simulations: ['simulations'] as const,
 };
 
 export function useProfile() {
@@ -88,6 +90,7 @@ export function useRefreshAfterChange() {
       qc.invalidateQueries({ queryKey: keys.nutrition }),
       qc.invalidateQueries({ queryKey: keys.records }),
       qc.invalidateQueries({ queryKey: keys.progress }),
+      qc.invalidateQueries({ queryKey: keys.simulations }), // a new weight is compared with the forecast
       qc.invalidateQueries({ queryKey: keys.recommendations }), // a change can make the last one outdated
     ]);
 }
@@ -428,5 +431,66 @@ export function useSendFeedback() {
         }),
       ),
     onSuccess: refresh,
+  });
+}
+
+// ---- Twin Lab (INC-06) ----
+
+export function useCatalogue() {
+  return useQuery({
+    queryKey: ['catalogue'] as const,
+    staleTime: Infinity, // reference data
+    queryFn: async () => unwrap(await api.GET('/api/v1/catalogue')).filter((m) => !m.fixture),
+  });
+}
+
+export function useSimulate() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ body, key }: { body: SimulateIn; key: string }) =>
+      unwrap(await api.POST('/api/v1/simulations', { body, params: { header: { 'Idempotency-Key': key } } })),
+    onSuccess: (s) => client.setQueryData([...keys.simulations, s.scenario_id], s),
+  });
+}
+
+/** One simulation, polled while the server works on it (the server ends it within its time budget). */
+export function useSimulation(id: string) {
+  return useQuery({
+    queryKey: [...keys.simulations, id] as const,
+    queryFn: async () =>
+      unwrap(await api.GET('/api/v1/simulations/{scenario_id}', { params: { path: { scenario_id: id } } })),
+    refetchInterval: (q) => (q.state.data?.status === 'queued' ? 700 : false),
+  });
+}
+
+export function useComparisons() {
+  return useQuery({
+    queryKey: [...keys.simulations, 'saved'] as const,
+    queryFn: async () => unwrap(await api.GET('/api/v1/simulations/comparisons')),
+  });
+}
+
+export function useSaveComparison() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      body,
+      key,
+    }: {
+      id: string;
+      body: { times_per_week: number; weeks: 4 | 8 | 12 };
+      key: string;
+    }) =>
+      unwrap(
+        await api.POST('/api/v1/simulations/{scenario_id}/save', {
+          body,
+          params: { path: { scenario_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
+    onSuccess: (s) => {
+      client.setQueryData([...keys.simulations, s.scenario_id], s);
+      return client.invalidateQueries({ queryKey: [...keys.simulations, 'saved'] });
+    },
   });
 }

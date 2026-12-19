@@ -186,6 +186,7 @@ async def load_profile(db: AsyncSession, user_id: uuid.UUID) -> ProfileOut:
         email=user.email,
         date_of_birth=user.date_of_birth,
         sex=user.gender,
+        pregnancy=profile.pregnancy_status,
         height_cm=_num(user.height_cm),
         weight=WeightOut(record_id=weight.record_id, value_kg=float(weight.value), measured_at=weight.event_time)
         if weight is not None and weight.value is not None
@@ -347,6 +348,9 @@ async def save_profile(body: ProfileIn, me: Me, db: DB) -> SavedOut:
             value = getattr(body, field)
             setattr(profile, field, value.strip() or None if isinstance(value, str) else None)
             sources.append(Source("health_profile", profile.profile_id))
+    if body.pregnancy is not None or body.sex == "male":
+        profile.pregnancy_status = "unknown" if body.sex == "male" else body.pregnancy or "unknown"
+        sources.append(Source("health_profile", profile.profile_id))
     if body.weight_kg is not None:
         last = await latest_weight(db, me.user_id)
         measured = body.weight_measured_at or _now()

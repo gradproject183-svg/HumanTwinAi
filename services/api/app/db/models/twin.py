@@ -48,3 +48,8 @@ class MealComparison(Timestamps, Base):
     state_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("twin_state.state_id", ondelete="CASCADE"), index=True)
     original: Mapped[dict[str, Any]] = mapped_column(JSONB)
     alternative: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    # INC-06: the scenario it was saved from, and the view the user chose (times per week, weeks)
+    scenario_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("simulation_scenario.scenario_id", ondelete="CASCADE"), unique=True
+    )
+    settings: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

@@ -923,6 +923,121 @@
         "title": "CitedSourceOut",
         "type": "object"
       },
+      "ComparedOut": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/SideOut"
+          },
+          "b": {
+            "$ref": "#/components/schemas/SideOut"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower"
+          },
+          "nutrient": {
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/CitedSourceOut"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper"
+          }
+        },
+        "required": [
+          "nutrient",
+          "label",
+          "kind",
+          "unit",
+          "lower",
+          "upper",
+          "a",
+          "b",
+          "source"
+        ],
+        "title": "ComparedOut",
+        "type": "object"
+      },
+      "ComparisonRowOut": {
+        "properties": {
+          "alternative": {
+            "title": "Alternative",
+            "type": "string"
+          },
+          "comparison_id": {
+            "format": "uuid",
+            "title": "Comparison Id",
+            "type": "string"
+          },
+          "original": {
+            "title": "Original",
+            "type": "string"
+          },
+          "saved_at": {
+            "format": "date-time",
+            "title": "Saved At",
+            "type": "string"
+          },
+          "scenario_id": {
+            "format": "uuid",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "times_per_week": {
+            "title": "Times Per Week",
+            "type": "integer"
+          },
+          "weeks": {
+            "enum": [
+              4,
+              8,
+              12
+            ],
+            "title": "Weeks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "comparison_id",
+          "times_per_week",
+          "weeks",
+          "saved_at",
+          "scenario_id",
+          "original",
+          "alternative"
+        ],
+        "title": "ComparisonRowOut",
+        "type": "object"
+      },
       "ConditionOut": {
         "properties": {
           "condition_id": {
@@ -1023,6 +1138,76 @@
           "incomplete"
         ],
         "title": "CountsOut",
+        "type": "object"
+      },
+      "CutOffsOut": {
+        "properties": {
+          "high": {
+            "title": "High",
+            "type": "integer"
+          },
+          "low": {
+            "title": "Low",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "low",
+          "high"
+        ],
+        "title": "CutOffsOut",
+        "type": "object"
+      },
+      "DayEffectOut": {
+        "properties": {
+          "compared": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedOut"
+            },
+            "title": "Compared",
+            "type": "array"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelOut"
+          },
+          "other_meals": {
+            "description": "Other meals logged that day, counted on both sides",
+            "title": "Other Meals",
+            "type": "integer"
+          },
+          "references_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "References Note"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/DayTotalOut"
+            },
+            "title": "Totals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model",
+          "date",
+          "other_meals",
+          "compared",
+          "totals",
+          "references_note"
+        ],
+        "title": "DayEffectOut",
         "type": "object"
       },
       "DayOut": {
@@ -1189,6 +1374,45 @@
         "title": "DayProgressOut",
         "type": "object"
       },
+      "DayTotalOut": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/NutrientOut"
+          },
+          "b": {
+            "$ref": "#/components/schemas/NutrientOut"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "meal_a": {
+            "$ref": "#/components/schemas/NutrientOut"
+          },
+          "meal_b": {
+            "$ref": "#/components/schemas/NutrientOut"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "unit",
+          "a",
+          "b",
+          "meal_a",
+          "meal_b"
+        ],
+        "title": "DayTotalOut",
+        "type": "object"
+      },
       "DeclaredList": {
         "description": "`unknown` (not answered), `none` (explicitly none) or `listed` (at least one item).",
         "properties": {
@@ -1215,6 +1439,34 @@
           "declared"
         ],
         "title": "DeclaredList",
+        "type": "object"
+      },
+      "DifferenceOut": {
+        "properties": {
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "kg": {
+            "title": "Kg",
+            "type": "number"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "weeks": {
+            "title": "Weeks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "weeks",
+          "kg",
+          "low",
+          "high"
+        ],
+        "title": "DifferenceOut",
         "type": "object"
       },
       "DrugRef": {
@@ -1809,6 +2061,112 @@
         "title": "FoodHit",
         "type": "object"
       },
+      "FoodLoadOut": {
+        "properties": {
+          "available_carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Carbs G"
+          },
+          "band": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Band"
+          },
+          "gi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GiOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "grams": {
+            "title": "Grams",
+            "type": "number"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "load": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Load"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "why_unknown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why Unknown"
+          }
+        },
+        "required": [
+          "name",
+          "grams",
+          "available_carbs_g",
+          "gi",
+          "load",
+          "low",
+          "high",
+          "band",
+          "why_unknown"
+        ],
+        "title": "FoodLoadOut",
+        "type": "object"
+      },
       "FoodOption": {
         "properties": {
           "energy_kcal_per_100g": {
@@ -1985,6 +2343,88 @@
           "message"
         ],
         "title": "FoodSearchOut",
+        "type": "object"
+      },
+      "GiOut": {
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "gi": {
+            "title": "Gi",
+            "type": "integer"
+          },
+          "high": {
+            "title": "High",
+            "type": "integer"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "low": {
+            "title": "Low",
+            "type": "integer"
+          },
+          "match": {
+            "title": "Match",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "string"
+          }
+        },
+        "required": [
+          "gi",
+          "low",
+          "high",
+          "rows",
+          "item",
+          "match",
+          "basis",
+          "note"
+        ],
+        "title": "GiOut",
+        "type": "object"
+      },
+      "GlycemicOut": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/MealLoadOut"
+          },
+          "b": {
+            "$ref": "#/components/schemas/MealLoadOut"
+          },
+          "bigger": {
+            "enum": [
+              "a",
+              "b",
+              "unclear"
+            ],
+            "title": "Bigger",
+            "type": "string"
+          },
+          "cut_offs": {
+            "$ref": "#/components/schemas/CutOffsOut"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelOut"
+          }
+        },
+        "required": [
+          "model",
+          "a",
+          "b",
+          "bigger",
+          "cut_offs"
+        ],
+        "title": "GlycemicOut",
         "type": "object"
       },
       "GoalIn": {
@@ -2630,6 +3070,39 @@
         "title": "LifestyleRecordOut",
         "type": "object"
       },
+      "LineOut": {
+        "properties": {
+          "high": {
+            "items": {
+              "type": "number"
+            },
+            "title": "High",
+            "type": "array"
+          },
+          "low": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Low",
+            "type": "array"
+          },
+          "mid": {
+            "description": "Kilograms per day, day 0 first",
+            "items": {
+              "type": "number"
+            },
+            "title": "Mid",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mid",
+          "low",
+          "high"
+        ],
+        "title": "LineOut",
+        "type": "object"
+      },
       "LoginIn": {
         "properties": {
           "email": {
@@ -2732,6 +3205,29 @@
           "message"
         ],
         "title": "LookupOut",
+        "type": "object"
+      },
+      "MealChoice": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "logged",
+              "catalogue"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "MealChoice",
         "type": "object"
       },
       "MealDeletedOut": {
@@ -3081,6 +3577,101 @@
         "title": "MealItemsIn",
         "type": "object"
       },
+      "MealLoadOut": {
+        "properties": {
+          "band": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Band"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "foods": {
+            "items": {
+              "$ref": "#/components/schemas/FoodLoadOut"
+            },
+            "title": "Foods",
+            "type": "array"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "load": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sum of the known foods; null when none is known",
+            "title": "Load"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "unknown_carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unknown Carbs G"
+          },
+          "unknown_foods": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknown Foods",
+            "type": "array"
+          }
+        },
+        "required": [
+          "foods",
+          "load",
+          "low",
+          "high",
+          "complete",
+          "band",
+          "unknown_foods",
+          "unknown_carbs_g"
+        ],
+        "title": "MealLoadOut",
+        "type": "object"
+      },
       "MealOut": {
         "properties": {
           "entry_time": {
@@ -3268,6 +3859,60 @@
           "energy_complete"
         ],
         "title": "MealVersionOut",
+        "type": "object"
+      },
+      "MeasuredFitOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "inside_band": {
+            "title": "Inside Band",
+            "type": "integer"
+          },
+          "mean_absolute_error_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Absolute Error Kg"
+          }
+        },
+        "required": [
+          "count",
+          "mean_absolute_error_kg",
+          "inside_band"
+        ],
+        "title": "MeasuredFitOut",
+        "type": "object"
+      },
+      "MeasuredOut": {
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "integer"
+          },
+          "kg": {
+            "title": "Kg",
+            "type": "number"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "kg",
+          "measured_at"
+        ],
+        "title": "MeasuredOut",
         "type": "object"
       },
       "MedicationIn": {
@@ -3594,6 +4239,61 @@
         "title": "MedicationSavedOut",
         "type": "object"
       },
+      "ModelOut": {
+        "properties": {
+          "assumptions": {
+            "description": "What this run assumed, with the values it used",
+            "items": {
+              "type": "string"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "title": "Population",
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/CitedSourceOut"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "uncertainty": {
+            "title": "Uncertainty",
+            "type": "string"
+          },
+          "what": {
+            "title": "What",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_id",
+          "model_version",
+          "name",
+          "what",
+          "population",
+          "references",
+          "uncertainty",
+          "assumptions"
+        ],
+        "title": "ModelOut",
+        "type": "object"
+      },
       "NutrientOut": {
         "properties": {
           "complete": {
@@ -3643,6 +4343,48 @@
           "missing_from"
         ],
         "title": "NutrientOut",
+        "type": "object"
+      },
+      "OptionOut": {
+        "properties": {
+          "daily_change_kcal": {
+            "title": "Daily Change Kcal",
+            "type": "number"
+          },
+          "difference": {
+            "description": "This change minus keeping the current pattern",
+            "items": {
+              "$ref": "#/components/schemas/DifferenceOut"
+            },
+            "title": "Difference",
+            "type": "array"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineOut"
+          },
+          "measured": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MeasuredFitOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "times_per_week": {
+            "title": "Times Per Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "times_per_week",
+          "daily_change_kcal",
+          "line",
+          "difference",
+          "measured"
+        ],
+        "title": "OptionOut",
         "type": "object"
       },
       "Per100gOut": {
@@ -4265,6 +5007,24 @@
               }
             ]
           },
+          "pregnancy": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unknown",
+                  "no",
+                  "pregnant",
+                  "breastfeeding"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The weight model and the reference values do not cover pregnancy or breastfeeding",
+            "title": "Pregnancy"
+          },
           "sex": {
             "anyOf": [
               {
@@ -4434,6 +5194,16 @@
             "title": "Preferences",
             "type": "object"
           },
+          "pregnancy": {
+            "enum": [
+              "unknown",
+              "no",
+              "pregnant",
+              "breastfeeding"
+            ],
+            "title": "Pregnancy",
+            "type": "string"
+          },
           "sex": {
             "anyOf": [
               {
@@ -4483,6 +5253,7 @@
           "email",
           "date_of_birth",
           "sex",
+          "pregnancy",
           "height_cm",
           "weight",
           "budget",
@@ -4724,6 +5495,41 @@
           "message"
         ],
         "title": "QuickAddOut",
+        "type": "object"
+      },
+      "ReasonOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "fix": {
+            "anyOf": [
+              {
+                "enum": [
+                  "about",
+                  "conditions"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Profile section where the answer goes",
+            "title": "Fix"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "text",
+          "fix"
+        ],
+        "title": "ReasonOut",
         "type": "object"
       },
       "RecommendationOut": {
@@ -5607,6 +6413,66 @@
         "title": "SampleIn",
         "type": "object"
       },
+      "SaveIn": {
+        "properties": {
+          "times_per_week": {
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Times Per Week",
+            "type": "integer"
+          },
+          "weeks": {
+            "enum": [
+              4,
+              8,
+              12
+            ],
+            "title": "Weeks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "times_per_week",
+          "weeks"
+        ],
+        "title": "SaveIn",
+        "type": "object"
+      },
+      "SavedComparisonOut": {
+        "properties": {
+          "comparison_id": {
+            "format": "uuid",
+            "title": "Comparison Id",
+            "type": "string"
+          },
+          "saved_at": {
+            "format": "date-time",
+            "title": "Saved At",
+            "type": "string"
+          },
+          "times_per_week": {
+            "title": "Times Per Week",
+            "type": "integer"
+          },
+          "weeks": {
+            "enum": [
+              4,
+              8,
+              12
+            ],
+            "title": "Weeks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "comparison_id",
+          "times_per_week",
+          "weeks",
+          "saved_at"
+        ],
+        "title": "SavedComparisonOut",
+        "type": "object"
+      },
       "SavedOut": {
         "description": "Result of a change: the saved record (if any), the profile and the twin version it created (or null).",
         "properties": {
@@ -5673,6 +6539,306 @@
           "status"
         ],
         "title": "ServiceStatus",
+        "type": "object"
+      },
+      "SideOut": {
+        "properties": {
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "below",
+              "within",
+              "above",
+              "unknown"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "complete",
+          "status"
+        ],
+        "title": "SideOut",
+        "type": "object"
+      },
+      "SimMealOut": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/CheckOut"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "energy": {
+            "$ref": "#/components/schemas/NutrientOut"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "logged",
+              "catalogue"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "outcome": {
+            "enum": [
+              "checks_passed",
+              "not_cleared",
+              "blocked",
+              "not_checked"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "boolean"
+          },
+          "rule_broken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Broken"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "name_ar",
+          "reviewed",
+          "items",
+          "energy",
+          "outcome",
+          "rule_broken",
+          "checks"
+        ],
+        "title": "SimMealOut",
+        "type": "object"
+      },
+      "SimulateIn": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/MealChoice",
+            "description": "The meal as it is: one you logged, or one from the catalogue"
+          },
+          "b": {
+            "$ref": "#/components/schemas/MealChoice",
+            "description": "The meal to try instead"
+          },
+          "local_time": {
+            "format": "date-time",
+            "title": "Local Time",
+            "type": "string"
+          },
+          "times_per_week": {
+            "default": 5,
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Times Per Week",
+            "type": "integer"
+          },
+          "weeks": {
+            "default": 12,
+            "enum": [
+              4,
+              8,
+              12
+            ],
+            "title": "Weeks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "local_time"
+        ],
+        "title": "SimulateIn",
+        "type": "object"
+      },
+      "SimulationOut": {
+        "properties": {
+          "a": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SimMealOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "b": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SimMealOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_twin_version": {
+            "title": "Current Twin Version",
+            "type": "integer"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayEffectOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "glycemic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GlycemicOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "saved": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SavedComparisonOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario_id": {
+            "format": "uuid",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "done",
+              "blocked",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "times_per_week": {
+            "title": "Times Per Week",
+            "type": "integer"
+          },
+          "twin_version": {
+            "description": "The twin version this ran on",
+            "title": "Twin Version",
+            "type": "integer"
+          },
+          "weeks": {
+            "enum": [
+              4,
+              8,
+              12
+            ],
+            "title": "Weeks",
+            "type": "integer"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeightEffectOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "scenario_id",
+          "status",
+          "message",
+          "created_at",
+          "times_per_week",
+          "weeks",
+          "twin_version",
+          "current_twin_version",
+          "a",
+          "b",
+          "day",
+          "weight",
+          "glycemic",
+          "saved"
+        ],
+        "title": "SimulationOut",
         "type": "object"
       },
       "SleepIn": {
@@ -6462,6 +7628,103 @@
           "sources"
         ],
         "title": "VersionOut",
+        "type": "object"
+      },
+      "WeightEffectOut": {
+        "properties": {
+          "cautions": {
+            "description": "Why the model may not apply",
+            "items": {
+              "$ref": "#/components/schemas/ReasonOut"
+            },
+            "title": "Cautions",
+            "type": "array"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_measured": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MeasuredFitOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "measurements": {
+            "description": "Weights you logged after this simulation",
+            "items": {
+              "$ref": "#/components/schemas/MeasuredOut"
+            },
+            "title": "Measurements",
+            "type": "array"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelOut"
+          },
+          "options": {
+            "description": "The swap 1 to 7 times a week",
+            "items": {
+              "$ref": "#/components/schemas/OptionOut"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "reasons": {
+            "description": "Why the model was not run",
+            "items": {
+              "$ref": "#/components/schemas/ReasonOut"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "start_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Kg"
+          },
+          "status": {
+            "enum": [
+              "done",
+              "not_run"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "status",
+          "reasons",
+          "cautions",
+          "start_date",
+          "start_kg",
+          "current",
+          "current_measured",
+          "options",
+          "measurements"
+        ],
+        "title": "WeightEffectOut",
         "type": "object"
       },
       "WeightIn-Input": {
@@ -11103,6 +12366,409 @@
         "summary": "Give Feedback",
         "tags": [
           "recommendations"
+        ]
+      }
+    },
+    "/api/v1/simulations": {
+      "post": {
+        "description": "What if B instead of A? Queues the run; poll GET /simulations/{id} until the status is final.",
+        "operationId": "simulate_api_v1_simulations_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Simulate",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/comparisons": {
+      "get": {
+        "description": "Saved comparisons, newest first.",
+        "operationId": "comparisons_api_v1_simulations_comparisons_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComparisonRowOut"
+                  },
+                  "title": "Response Comparisons Api V1 Simulations Comparisons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Comparisons",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{scenario_id}": {
+      "get": {
+        "operationId": "read_api_v1_simulations__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{scenario_id}/save": {
+      "post": {
+        "description": "Keep this comparison. Saving it again only updates the chosen times per week and weeks.",
+        "operationId": "save_api_v1_simulations__scenario_id__save_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save",
+        "tags": [
+          "simulations"
         ]
       }
     },

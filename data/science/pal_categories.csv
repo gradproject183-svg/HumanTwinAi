@@ -1,0 +1,5 @@
+activity,pal,range_low,range_high,report,table,url,verified_on,note
+inactive,1.4,1.0,1.53,Dietary Reference Intakes for Energy (2023),Table 7-1 as printed in the report's Highlights,https://nap.nationalacademies.org/resource/26818/DRIs_for_Energy_Highlights.pdf,2026-12-19,The value is the approximate PAL the table prints for the category
+low_active,1.6,1.53,1.68,Dietary Reference Intakes for Energy (2023),Table 7-1 as printed in the report's Highlights,https://nap.nationalacademies.org/resource/26818/DRIs_for_Energy_Highlights.pdf,2026-12-19,The value is the approximate PAL the table prints for the category
+active,1.75,1.68,1.85,Dietary Reference Intakes for Energy (2023),Table 7-1 as printed in the report's Highlights,https://nap.nationalacademies.org/resource/26818/DRIs_for_Energy_Highlights.pdf,2026-12-19,The value is the approximate PAL the table prints for the category
+very_active,2.05,1.85,2.5,Dietary Reference Intakes for Energy (2023),Table 7-1 as printed in the report's Highlights,https://nap.nationalacademies.org/resource/26818/DRIs_for_Energy_Highlights.pdf,2026-12-19,The value is the approximate PAL the table prints for the category

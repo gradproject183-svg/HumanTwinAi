@@ -3,7 +3,16 @@ import { describe, expect, it } from '@jest/globals';
 import { parseDate, parseNumber } from '@/components/form';
 import { aboutToBody, goalToBody, type AboutDraft } from '@/components/profile';
 
-const blank: AboutDraft = { name: 'Mona', dob: '', sex: null, height: '', weight: '', budget: '', location: '' };
+const blank: AboutDraft = {
+  name: 'Mona',
+  dob: '',
+  sex: null,
+  pregnancy: 'unknown',
+  height: '',
+  weight: '',
+  budget: '',
+  location: '',
+};
 
 describe('profile form helpers', () => {
   it('sends empty fields as null (unknown), never zero, and leaves weight out', () => {
@@ -13,11 +22,17 @@ describe('profile form helpers', () => {
       name: 'Mona',
       date_of_birth: null,
       sex: null,
+      pregnancy: 'unknown',
       height_cm: null,
       budget: null,
       location: null,
     });
     expect('weight_kg' in body).toBe(false);
+  });
+
+  it('keeps the pregnancy answer, and does not ask men', () => {
+    expect(aboutToBody({ ...blank, sex: 'female', pregnancy: 'no' }).body.pregnancy).toBe('no');
+    expect('pregnancy' in aboutToBody({ ...blank, sex: 'male', pregnancy: 'no' }).body).toBe(false);
   });
 
   it('accepts a decimal comma and checks ranges and dates', () => {

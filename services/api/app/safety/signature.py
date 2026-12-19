@@ -15,6 +15,7 @@ LABELS = {
     "goals": "your goal",
     "dietary_rule": "your dietary rules",
     "date_of_birth": "your date of birth",
+    "pregnancy": "whether you are pregnant or breastfeeding",
 }
 _MEDICINE = ("name", "drug_id", "status", "route", "product_set_id", "end_date")
 _GOAL = ("goal_type", "target_value", "target_unit", "target_date")
@@ -29,6 +30,7 @@ def signature(s: Mapping[str, Any]) -> dict[str, Any]:
         "goals": [[g.get(k) for k in _GOAL] for g in s.get("goals", [])],
         "dietary_rule": list(s.get("preferences", {}).get("dietary_rule", [])),
         "date_of_birth": s.get("person", {}).get("date_of_birth"),
+        "pregnancy": s.get("person", {}).get("pregnancy") or "unknown",
     }
 
 
