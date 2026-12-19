@@ -101,6 +101,19 @@ function TodayRecords() {
   );
 }
 
+function AssistantCard() {
+  const router = useRouter();
+  return (
+    <Card testID="assistant-card">
+      <Txt variant="heading">Ask your assistant</Txt>
+      <Txt variant="bodySmall">
+        “Can I eat tahini?” · “What did I eat today?” It checks your record and saves nothing on its own.
+      </Txt>
+      <Button testID="open-assistant" title="Open the assistant" onPress={() => router.push('/assistant')} />
+    </Card>
+  );
+}
+
 export default function TodayScreen() {
   const health = useHealth();
   const { user } = useAuth();
@@ -109,6 +122,7 @@ export default function TodayScreen() {
       title={user ? `Hello, ${user.name.split(' ')[0]}` : 'Today'}
       subtitle="Your twin, today's totals and your next meal.">
       <TwinCard />
+      <AssistantCard />
       <QuickAdd />
       <TodayTotals />
       <TodayRecords />
