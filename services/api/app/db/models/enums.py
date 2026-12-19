@@ -17,6 +17,7 @@ CONFIRMATION_STATUSES = ("draft", "predicted", "confirmed", "rejected")
 ADHERENCE = ("followed", "partly", "declined")
 REVIEW_DECISIONS = ("approve", "revise", "reject")
 SHARING_STATUSES = ("active", "revoked")
+SHARING_SCOPES = ("profile", "meals", "daily_records", "medications", "recommendations")  # INC-07
 JOB_STATUSES = ("queued", "started", "finished", "failed", "timeout")
 SAFETY_CHECK_TYPES = ("foods_known", "allergies", "medicines", "clinical_limits", "twin_version")
 AGENT_ROLES = (

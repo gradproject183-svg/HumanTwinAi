@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { Button, Choice, FormError, Notice, Pill } from '@/components/form';
 import { FeedbackPanel } from '@/components/feedback';
 import { CheckChips, Considered, RecommendationCard } from '@/components/recommendation';
+import { ReviewCard } from '@/components/review';
 import { Card, Screen, Txt } from '@/components/ui';
 import type { ApiFailure } from '@/lib/api';
 import { MEAL_TYPES, guessMealType, localDate, localIso, mealTypeLabel, type MealType } from '@/lib/meals';
@@ -93,6 +94,7 @@ export default function SuggestScreen() {
               <Button testID="check-again" title="Check again" onPress={start} />
             </Card>
           ) : null}
+          <ReviewCard recommendationId={rec.recommendation_id} reviewable={!!rec.meal} />
           {rec.meal ? (
             <RecommendationCard
               rec={rec}

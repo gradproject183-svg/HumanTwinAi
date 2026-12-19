@@ -10,7 +10,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.auth import ratelimit
-from app.auth.deps import DB, Me
+from app.auth.deps import DB, SignedIn
 from app.auth.security import (
     create_access_token,
     hash_password,
@@ -128,8 +128,8 @@ async def register(body: RegisterIn, db: DB) -> TokensOut:
     return tokens
 
 
-@router.post("/login", response_model=TokensOut, responses=ERRORS, dependencies=limited)
-async def login(body: LoginIn, db: DB) -> TokensOut:
+async def authenticate(db: DB, body: LoginIn, role: str) -> User:
+    """Check email and password, then that the account belongs here. The role is named only after a right password."""
     email = _email(body.email)
     await ratelimit.check_login_failures(email)
     user = await db.scalar(select(User).where(User.email == email))
@@ -139,6 +139,15 @@ async def login(body: LoginIn, db: DB) -> TokensOut:
     await ratelimit.clear_login_failures(email)
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(body.password)
+    if user.role != role:
+        where = "Sign in on the dietitian portal." if user.role == "dietitian" else "Sign in in the HumanTwin app."
+        raise ApiError(403, "wrong_account", f"This account is for a different place. {where}")
+    return user
+
+
+@router.post("/login", response_model=TokensOut, responses=ERRORS | {403: {"model": ErrorBody}}, dependencies=limited)
+async def login(body: LoginIn, db: DB) -> TokensOut:
+    user = await authenticate(db, body, "user")
     tokens = await _open_session(db, user)
     _audit(db, user.user_id, "login")
     await db.commit()
@@ -172,7 +181,7 @@ async def refresh(body: RefreshIn, db: DB) -> TokensOut:
 
 
 @router.post("/logout", status_code=204, responses={401: {"model": ErrorBody}})
-async def logout(me: Me, db: DB) -> Response:
+async def logout(me: SignedIn, db: DB) -> Response:
     """Sign out this device: its session closes, so its access and refresh tokens stop working at once."""
     session = await db.get(Session, me.session_id)
     if session is not None and session.revoked_at is None:
@@ -183,7 +192,7 @@ async def logout(me: Me, db: DB) -> Response:
 
 
 @router.get("/me", response_model=UserOut, responses={401: {"model": ErrorBody}})
-async def whoami(me: Me, db: DB) -> UserOut:
+async def whoami(me: SignedIn, db: DB) -> UserOut:
     user = await db.get(User, me.user_id)
     assert user is not None
     return _user_out(user)

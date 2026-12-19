@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, Text, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -111,11 +111,22 @@ class Dietitian(Timestamps, Base):
     name: Mapped[str] = mapped_column(String(200))
     email: Mapped[str] = mapped_column(String(320), unique=True)
     license_number: Mapped[str | None] = mapped_column(String(100))  # not verified in the prototype (D43)
+    # INC-07: the sign-in account (role dietitian) and the code a user types to share. A deleted account leaves the
+    # name and licence on the reviews it wrote.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("user.user_id", ondelete="SET NULL"), unique=True)
+    share_code: Mapped[str | None] = mapped_column(String(16), unique=True)
 
 
 class SharingPermission(Timestamps, Base):
     __tablename__ = "sharing_permission"
-    __table_args__ = (one_of("status", SHARING_STATUSES),)
+    __table_args__ = (
+        one_of("status", SHARING_STATUSES),
+        Index(
+            "uq_sharing_permission_active", "user_id", "dietitian_id", unique=True,
+            postgresql_where=text("status = 'active'"),
+        ),
+        Index("ix_sharing_permission_dietitian_id", "dietitian_id"),
+    )  # fmt: skip
 
     permission_id: Mapped[uuid_pk]
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
@@ -123,6 +134,8 @@ class SharingPermission(Timestamps, Base):
     status: Mapped[str] = mapped_column(String(20), default="active")
     granted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # INC-07: what is shared. A change of scopes ends this row and adds a new one, so the history stays.
+    scopes: Mapped[list[str]] = mapped_column(JSONB, server_default=text("'[]'::jsonb"), default=list)
 
 
 class ProfessionalReview(Base):
@@ -138,3 +151,8 @@ class ProfessionalReview(Base):
     decision: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(Text)
     reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # INC-07: the revised meal with its own safety checks, the twin version they ran on, and earlier revisions that
+    # the checks did not let through
+    revision: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    revision_state_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("twin_state.state_id"))
+    attempts: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
