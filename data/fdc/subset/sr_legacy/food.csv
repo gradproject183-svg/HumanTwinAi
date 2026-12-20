@@ -58,3 +58,90 @@ fdc_id,data_type,description,food_category_id,publication_date
 175168,sr_legacy_food,"Fish, salmon, Atlantic, farmed, cooked, dry heat",15,2019-04-01
 175177,sr_legacy_food,"Fish, tilapia, cooked, dry heat",15,2019-04-01
 175180,sr_legacy_food,"Crustaceans, shrimp, cooked",15,2019-04-01
+173468,sr_legacy_food,"Salt, table",2,2019-04-01
+167762,sr_legacy_food,"Strawberries, raw",9,2019-04-01
+168013,sr_legacy_food,"Bread, multi-grain (includes whole-grain)",18,2019-04-01
+168156,sr_legacy_food,"Lime juice, raw",9,2019-04-01
+168165,sr_legacy_food,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",9,2019-04-01
+168216,sr_legacy_food,"Plantains, green, boiled",9,2019-04-01
+168390,sr_legacy_food,"Asparagus, cooked, boiled, drained",11,2019-04-01
+168411,sr_legacy_food,"Edamame, frozen, prepared",11,2019-04-01
+168463,sr_legacy_food,"Spinach, cooked, boiled, drained, without salt",11,2019-04-01
+168483,sr_legacy_food,"Sweet potato, cooked, baked in skin, flesh, without salt",11,2019-04-01
+168871,sr_legacy_food,"Millet, cooked",20,2019-04-01
+168907,sr_legacy_food,"Noodles, japanese, soba, cooked",20,2019-04-01
+168914,sr_legacy_food,"Rice noodles, cooked",20,2019-04-01
+168917,sr_legacy_food,"Quinoa, cooked",20,2019-04-01
+168918,sr_legacy_food,"Teff, cooked",20,2019-04-01
+169095,sr_legacy_food,"Olives, ripe, canned (jumbo-super colossal)",9,2019-04-01
+169118,sr_legacy_food,"Pears, raw",9,2019-04-01
+169124,sr_legacy_food,"Pineapple, raw, all varieties",9,2019-04-01
+169137,sr_legacy_food,"Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt",11,2019-04-01
+169141,sr_legacy_food,"Beans, snap, green, cooked, boiled, drained, without salt",11,2019-04-01
+169146,sr_legacy_food,"Beets, cooked, boiled, drained",11,2019-04-01
+169231,sr_legacy_food,"Ginger root, raw",11,2019-04-01
+169251,sr_legacy_food,"Mushrooms, white, raw",11,2019-04-01
+169296,sr_legacy_food,"Squash, winter, butternut, cooked, baked, without salt",11,2019-04-01
+169414,sr_legacy_food,"Seeds, flaxseed",12,2019-04-01
+169700,sr_legacy_food,"Couscous, cooked",20,2019-04-01
+169732,sr_legacy_food,"Noodles, egg, enriched, cooked",20,2019-04-01
+169910,sr_legacy_food,"Mangos, raw",9,2019-04-01
+169926,sr_legacy_food,"Papayas, raw",9,2019-04-01
+169967,sr_legacy_food,"Broccoli, cooked, boiled, drained, without salt",11,2019-04-01
+169975,sr_legacy_food,"Cabbage, raw",11,2019-04-01
+169976,sr_legacy_food,"Cabbage, cooked, boiled, drained, without salt",11,2019-04-01
+169988,sr_legacy_food,"Celery, raw",11,2019-04-01
+169997,sr_legacy_food,"Coriander (cilantro) leaves, raw",11,2019-04-01
+169999,sr_legacy_food,"Corn, sweet, yellow, cooked, boiled, drained, without salt",11,2019-04-01
+170005,sr_legacy_food,"Onions, spring or scallions (includes tops and bulb), raw",11,2019-04-01
+170072,sr_legacy_food,"Yam, cooked, boiled, drained, or baked, without salt",11,2019-04-01
+170138,sr_legacy_food,"Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",11,2019-04-01
+170173,sr_legacy_food,"Nuts, coconut milk, canned (liquid expressed from grated meat and water)",12,2019-04-01
+170187,sr_legacy_food,"Nuts, walnuts, english",12,2019-04-01
+170285,sr_legacy_food,"Barley, pearled, cooked",20,2019-04-01
+170287,sr_legacy_food,"Bulgur, cooked",20,2019-04-01
+170391,sr_legacy_food,"Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",11,2019-04-01
+170397,sr_legacy_food,"Cauliflower, cooked, boiled, drained, without salt",11,2019-04-01
+170407,sr_legacy_food,"Collards, cooked, boiled, drained, without salt",11,2019-04-01
+170420,sr_legacy_food,"Peas, green, cooked, boiled, drained, without salt",11,2019-04-01
+170440,sr_legacy_food,"Potatoes, boiled, cooked without skin, flesh, without salt",11,2019-04-01
+170554,sr_legacy_food,"Seeds, chia seeds, dried",12,2019-04-01
+170556,sr_legacy_food,"Seeds, pumpkin and squash seed kernels, dried",12,2019-04-01
+170686,sr_legacy_food,"Buckwheat groats, roasted, cooked",20,2019-04-01
+170847,sr_legacy_food,"Cheese, mozzarella, part skim milk",1,2019-04-01
+170924,sr_legacy_food,"Spices, curry powder",2,2019-04-01
+171016,sr_legacy_food,"Oil, sesame, salad or cooking",4,2019-04-01
+171248,sr_legacy_food,"Cheese, ricotta, part skim milk",1,2019-04-01
+171257,sr_legacy_food,"Cream, sour, cultured",1,2019-04-01
+171304,sr_legacy_food,"Yogurt, Greek, plain, whole milk",1,2019-04-01
+171320,sr_legacy_food,"Spices, cinnamon, ground",2,2019-04-01
+171328,sr_legacy_food,"Spices, oregano, dried",2,2019-04-01
+171329,sr_legacy_food,"Spices, paprika",2,2019-04-01
+171705,sr_legacy_food,"Avocados, raw, all commercial varieties",9,2019-04-01
+171711,sr_legacy_food,"Blueberries, raw",9,2019-04-01
+171844,sr_legacy_food,"Bread, chapati or roti, plain, commercially prepared",18,2019-04-01
+171845,sr_legacy_food,"Bread, naan, plain, commercially prepared, refrigerated",18,2019-04-01
+171956,sr_legacy_food,"Fish, cod, Atlantic, cooked, dry heat",15,2019-04-01
+172182,sr_legacy_food,"Cheese, cottage, lowfat, 2% milkfat",1,2019-04-01
+172231,sr_legacy_food,"Spices, turmeric, ground",2,2019-04-01
+172232,sr_legacy_food,"Basil, fresh",2,2019-04-01
+172429,sr_legacy_food,"Peas, split, mature seeds, cooked, boiled, without salt",16,2019-04-01
+172442,sr_legacy_food,Miso,16,2019-04-01
+172467,sr_legacy_food,"Tempeh, cooked",16,2019-04-01
+172473,sr_legacy_food,"Soy sauce made from soy and wheat (shoyu), low sodium",16,2019-04-01
+172475,sr_legacy_food,"Tofu, raw, firm, prepared with calcium sulfate",16,2019-04-01
+172544,sr_legacy_food,"Lamb, ground, cooked, broiled",17,2019-04-01
+172675,sr_legacy_food,"Bread, french or vienna (includes sourdough)",18,2019-04-01
+172684,sr_legacy_food,"Bread, rye",18,2019-04-01
+172853,sr_legacy_food,"Chicken, broilers or fryers, dark meat, thigh, meat only, cooked, braised",5,2019-04-01
+173241,sr_legacy_food,"Tortillas, ready-to-bake or -fry, corn, without added salt",18,2019-04-01
+173414,sr_legacy_food,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",1,2019-04-01
+173735,sr_legacy_food,"Beans, black, mature seeds, cooked, boiled, without salt",16,2019-04-01
+173740,sr_legacy_food,"Beans, kidney, all types, mature seeds, cooked, boiled, without salt",16,2019-04-01
+173759,sr_legacy_food,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",16,2019-04-01
+174257,sr_legacy_food,"Mung beans, mature seeds, cooked, boiled, without salt",16,2019-04-01
+174516,sr_legacy_food,"Turkey, retail parts, breast, meat only, cooked, roasted",5,2019-04-01
+175037,sr_legacy_food,"Tortillas, ready-to-bake or -fry, flour, refrigerated",18,2019-04-01
+175120,sr_legacy_food,"Fish, mackerel, Atlantic, cooked, dry heat",15,2019-04-01
+175200,sr_legacy_food,"Beans, pinto, mature seeds, cooked, boiled, without salt",16,2019-04-01
+175203,sr_legacy_food,"Beans, white, mature seeds, cooked, boiled, without salt",16,2019-04-01

@@ -108,6 +108,32 @@ describe('MealForm', () => {
     jest.useRealTimers();
   });
 
+  it('asks the allergy question, sends the answer, and asks again when the foods change', async () => {
+    const onSubmit = jest.fn();
+    const initial = {
+      meal_type: null,
+      when: new Date(2026, 0, 2, 12, 0),
+      items: [{ food_id: 'pb', name: 'Peanut butter', fdc_id: '172470', grams: 30 }],
+    };
+    const form = (question: string | null) => (
+      <MealForm initial={initial} submitLabel="Confirm meal" busy={false} question={question} onSubmit={onSubmit} />
+    );
+    const view = await render(form(null));
+    await fireEvent.press(screen.getByTestId('save-meal'));
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ allergy_confirmed: false }));
+
+    await view.rerender(form('These foods may contain Peanut.'));
+    expect(screen.getByTestId('allergy-confirm').props.children).toBe('These foods may contain Peanut.');
+    expect(screen.queryByTestId('save-meal')).toBeNull();
+    await fireEvent.press(screen.getByTestId('allergy-yes'));
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ allergy_confirmed: true }));
+
+    await fireEvent.press(screen.getByTestId('plus-0'));
+    expect(screen.queryByTestId('allergy-yes')).toBeNull();
+    await fireEvent.press(screen.getByTestId('save-meal'));
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ allergy_confirmed: false }));
+  });
+
   it('says "not found" for unknown names and cannot save without foods', async () => {
     jest.useFakeTimers();
     const onSubmit = jest.fn();

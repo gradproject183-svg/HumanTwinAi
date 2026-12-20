@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.account.router import router as account_router
 from app.assistant.router import router as quick_add_router
 from app.auth.router import router as auth_router
 from app.catalogue.router import router as catalogue_router
@@ -57,6 +58,7 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.include_router(health_router)
     app.include_router(auth_router)
+    app.include_router(account_router)
     app.include_router(profile_router)
     app.include_router(medications_router)
     app.include_router(daily_router)

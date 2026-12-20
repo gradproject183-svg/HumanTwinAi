@@ -43,20 +43,6 @@ def _contains(contains: dict[str, list[dict[str, str]]], options: list[dict[str,
     return {"contains": [seen[i] for i in ids], "contains_kg": ids}
 
 
-def with_chosen(
-    candidates: list[dict[str, Any]], chosen_fdc: dict[int, str], contains: dict[str, list[dict[str, str]]]
-) -> list[dict[str, Any]]:
-    """Candidates with the ingredients of the record the user finally chose added (for the check at Confirm)."""
-    out = []
-    for c in candidates:
-        extra = contains.get(chosen_fdc.get(c["index"], ""), [])
-        ids = dict(zip(c.get("contains_kg", []), c.get("contains", []), strict=False)) | {
-            x["id"]: x["name"] for x in extra
-        }
-        out.append({**c, "contains_kg": list(ids), "contains": list(ids.values())})
-    return out
-
-
 def _kg(kg: KnowledgeGraph, name: str) -> dict[str, Any] | None:
     if not kg.ok:
         return None

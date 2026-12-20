@@ -8,7 +8,7 @@ import re
 from collections.abc import Sequence
 
 from app.recommend.interfaces import Candidate, CandidateItem
-from app.safety.signature import mentions
+from app.safety.signature import mentions, without_plant_milk
 
 POULTRY = {"Poultry Products"}
 RED_MEAT = {"Beef Products", "Pork Products", "Lamb, Veal, and Game Products"}
@@ -71,7 +71,10 @@ def breaks(item: CandidateItem, rule: Rule) -> bool:
     categories, words = rule
     if item.category is None or item.category in MIXED:
         return True  # cannot be verified against a mandatory rule
-    return item.category in categories or any(mentions(w, item.names) for w in words)
+    plant = [without_plant_milk(n) for n in item.names]
+    return item.category in categories or any(
+        mentions(w, plant if w in ("milk", "meat") else item.names) for w in words
+    )
 
 
 def violation(candidate: Candidate, rules: dict[str, Rule]) -> str | None:

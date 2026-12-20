@@ -2,13 +2,13 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable } from 'react-native';
 
-import { Button, Field, FormError } from '@/components/form';
+import { Button, Field, FormError, Notice } from '@/components/form';
 import { Screen, Txt } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { colors, minTouch } from '@/theme/tokens';
 
 export default function SignInScreen() {
-  const { signIn } = useAuth();
+  const { signIn, accountDeleted } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -28,6 +28,13 @@ export default function SignInScreen() {
 
   return (
     <Screen title="Sign in" subtitle="Your twin keeps your health context so meal checks use what is true for you.">
+      {accountDeleted ? (
+        <Notice>
+          <Txt variant="bodySmall" testID="account-deleted">
+            Your account and everything recorded in it have been deleted.
+          </Txt>
+        </Notice>
+      ) : null}
       <Field
         testID="email"
         label="Email"
@@ -53,6 +60,11 @@ export default function SignInScreen() {
           <Txt variant="body" style={{ color: colors.twin }}>
             New here? Create an account
           </Txt>
+        </Pressable>
+      </Link>
+      <Link href="/legal/privacy" asChild>
+        <Pressable accessibilityRole="link" style={{ minHeight: minTouch, justifyContent: 'center' }}>
+          <Txt variant="bodySmall">Privacy</Txt>
         </Pressable>
       </Link>
       <Link href="/connection" asChild>

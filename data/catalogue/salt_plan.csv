@@ -1,0 +1,199 @@
+meal_id,foods,basis
+legacy-b-chicken-rice-vegetables,"White rice, cooked",usda_rice
+legacy-b-chicken-rice-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+legacy-b-chicken-rice-vegetables,Grilled chicken breast,usda_rate
+legacy-c-chicken-lentils-vegetables,"Lentils, cooked",usda_lentils
+legacy-c-chicken-lentils-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+legacy-c-chicken-lentils-vegetables,Grilled chicken breast,usda_rate
+legacy-d-eggs-bread-salad,Green leaf lettuce,fattoush
+legacy-d-eggs-bread-salad,Scrambled eggs,usda_rate
+eg-koshari,"White rice, cooked",usda_rice
+eg-koshari,"Macaroni, cooked",usda_pasta
+eg-koshari,"Lentils, cooked",usda_lentils
+eg-koshari,"Chickpeas, cooked",usda_chickpeas
+eg-koshari,Tomato sauce,usda_tomato_sauce
+eg-ful-medames,"Fava beans, cooked|Olive oil|Lemon juice|Cumin",ful
+eg-tameya-sandwich,"Ta'meya (falafel, nearest FDC record)",falafel
+eg-molokhia-chicken-rice,"Molokhia (jute leaves), cooked|Garlic|Ghee|Chicken breast, roasted",molokhia
+eg-molokhia-chicken-rice,"White rice, cooked",usda_rice
+eg-mahshi-kousa,*,kousa_mahshi
+eg-fatta,"White rice, cooked",usda_rice
+eg-fatta,Tomato sauce,usda_tomato_sauce
+eg-fatta,"Beef chuck, braised",usda_rate
+eg-shakshuka,"Eggs, cooked|Tomato|Green bell pepper|Onion",usda_rate
+eg-kofta-rice-salad,"Ground beef, cooked|Onion|Parsley",kofta
+eg-kofta-rice-salad,"White rice, cooked",usda_rice
+eg-kofta-rice-salad,Cucumber|Tomato,fattoush
+eg-lentil-soup,"Lentils, cooked",usda_lentils
+eg-lentil-soup,Onion|Carrot,usda_rate
+eg-salata-baladi,*,fattoush
+eg-baba-ghanoug,"Eggplant, cooked|Tahini|Garlic|Lemon juice|Olive oil",baba_ghanoug
+eg-bamya,"Okra, cooked|Beef chuck, braised|Tomato sauce|Onion",bamya
+eg-bamya,"White rice, cooked",usda_rice
+eg-chicken-shawarma-plate,"Chicken breast, roasted|Tahini",shawarma_chicken
+eg-hummus-plate,"Hummus, home prepared",hummus
+tuna-salad,"Tuna, canned in water",usda_tuna
+tuna-salad,Green leaf lettuce|Tomato|Cucumber|Olive oil|Lemon juice,fattoush
+chicken-potato-salad,Green leaf lettuce|Tomato|Olive oil,fattoush
+chicken-potato-salad,"Chicken breast, roasted|Baked potato with skin",usda_rate
+beef-stew-rice,"White rice, cooked",usda_rice
+beef-stew-rice,Tomato sauce,usda_tomato_sauce
+beef-stew-rice,"Beef chuck, braised|Baked potato with skin|Carrot|Onion",usda_rate
+pasta-tomato-sauce,"Pasta, cooked",usda_pasta
+pasta-tomato-sauce,Tomato sauce,usda_tomato_sauce
+vegetable-omelette-bread,Omelette (eggs)|Red bell pepper|Onion|Tomato,usda_rate
+rice-vegetables-yogurt,"White rice, cooked",usda_rice
+rice-vegetables-yogurt,"Mixed vegetables, cooked",usda_mixed_veg
+garlic-shrimp-rice,"White rice, cooked",usda_rice
+garlic-shrimp-rice,"Shrimp, cooked",usda_rate
+salmon-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+salmon-vegetables,"Atlantic salmon, cooked",usda_rate
+avocado-egg-toast,Avocado|Boiled egg,usda_rate
+turkey-avocado-sandwich,"Turkey breast, roasted",usda_rate
+chicken-vegetable-soup,"Chicken breast, roasted|Carrot|Celery|Onion",usda_rate
+chicken-vegetable-soup,"Potatoes, boiled",usda_potato
+tomato-soup-cheese-toast,"Canned tomatoes, no salt added|Onion",usda_rate
+roast-turkey-sweet-potato,"Turkey breast, roasted",usda_rate
+roast-turkey-sweet-potato,"Sweet potato, baked",usda_sweet_potato
+roast-turkey-sweet-potato,"Green beans, cooked",usda_green_beans
+baked-cod-potatoes-peas,"Cod, cooked",usda_rate
+baked-cod-potatoes-peas,"Potatoes, boiled",usda_potato
+baked-cod-potatoes-peas,"Green peas, cooked",usda_peas
+quinoa-chickpea-bowl,"Quinoa, cooked",usda_rate
+quinoa-chickpea-bowl,"Chickpeas, cooked",usda_chickpeas
+quinoa-chickpea-bowl,Cucumber|Tomato|Avocado|Lemon juice|Olive oil,fattoush
+bean-chilli-rice,"Kidney beans, cooked",usda_kidney_beans
+bean-chilli-rice,"Black beans, cooked",usda_black_beans
+bean-chilli-rice,"Canned tomatoes, no salt added|Onion|Red bell pepper",usda_rate
+bean-chilli-rice,"White rice, cooked",usda_rice
+spinach-mushroom-omelette,Omelette (eggs)|Mushrooms,usda_rate
+spinach-mushroom-omelette,"Spinach, cooked",usda_spinach
+lentil-bolognese,"Pasta, cooked",usda_pasta
+lentil-bolognese,"Lentils, cooked",usda_lentils
+lentil-bolognese,Tomato sauce,usda_tomato_sauce
+lentil-bolognese,Onion|Carrot,usda_rate
+beef-bolognese,"Pasta, cooked",usda_pasta
+beef-bolognese,"Ground beef, cooked|Onion|Carrot",usda_rate
+beef-bolognese,Tomato sauce,usda_tomato_sauce
+minestrone,"White beans, cooked",usda_white_beans
+minestrone,"Pasta, cooked",usda_pasta
+minestrone,"Zucchini, cooked",usda_zucchini
+minestrone,"Carrot|Celery|Onion|Canned tomatoes, no salt added",usda_rate
+chicken-tomato-basil-pasta,"Pasta, cooked",usda_pasta
+chicken-tomato-basil-pasta,"Chicken breast, roasted|Canned tomatoes, no salt added",usda_rate
+tuna-white-bean-salad,"Tuna, canned in water",usda_tuna
+tuna-white-bean-salad,"White beans, cooked",usda_white_beans
+tuna-white-bean-salad,Tomato|Onion|Parsley|Lemon juice|Olive oil,fattoush
+ricotta-spinach-pasta,"Pasta, cooked",usda_pasta
+ricotta-spinach-pasta,"Spinach, cooked",usda_spinach
+mushroom-barley-risotto,"Pearl barley, cooked|Mushrooms|Onion",usda_rate
+chicken-souvlaki-rice,"Chicken thigh, braised",usda_rate
+chicken-souvlaki-rice,"White rice, cooked",usda_rice
+chicken-souvlaki-rice,Tomato|Cucumber,fattoush
+baked-salmon-asparagus,"Salmon, cooked",usda_rate
+baked-salmon-asparagus,"Asparagus, cooked",usda_asparagus
+baked-salmon-asparagus,"Potatoes, boiled",usda_potato
+ratatouille-couscous,"Eggplant, cooked",usda_eggplant
+ratatouille-couscous,"Zucchini, cooked",usda_zucchini
+ratatouille-couscous,"Red bell pepper|Canned tomatoes, no salt added|Onion|Couscous, cooked",usda_rate
+potato-pepper-frittata,Omelette (eggs)|Red bell pepper|Onion,usda_rate
+potato-pepper-frittata,"Potatoes, boiled",usda_potato
+bulgur-roast-vegetable-bowl,"Bulgur, cooked|Red bell pepper",usda_rate
+bulgur-roast-vegetable-bowl,"Chickpeas, cooked",usda_chickpeas
+bulgur-roast-vegetable-bowl,"Eggplant, cooked",usda_eggplant
+tabbouleh-chickpeas,"Bulgur, cooked",usda_rate
+tabbouleh-chickpeas,"Chickpeas, cooked",usda_chickpeas
+tabbouleh-chickpeas,Tomato|Cucumber|Parsley|Lemon juice|Olive oil,fattoush
+mujaddara,"Lentils, cooked",usda_lentils
+mujaddara,"White rice, cooked",usda_rice
+mujaddara,Onion,usda_rate
+dal-rice,"Lentils, cooked",usda_lentils
+dal-rice,"White rice, cooked",usda_rice
+dal-rice,Tomato|Onion,usda_rate
+chana-masala-roti,"Chickpeas, cooked",usda_chickpeas
+chana-masala-roti,"Canned tomatoes, no salt added|Onion",usda_rate
+rajma-rice,"Kidney beans, cooked",usda_kidney_beans
+rajma-rice,"Canned tomatoes, no salt added|Onion",usda_rate
+rajma-rice,"White rice, cooked",usda_rice
+chicken-curry-rice,"Chicken thigh, braised|Canned tomatoes, no salt added|Onion",usda_rate
+chicken-curry-rice,"White rice, cooked",usda_rice
+aloo-gobi-roti,"Potatoes, boiled",usda_potato
+aloo-gobi-roti,"Cauliflower, cooked",usda_cauliflower
+aloo-gobi-roti,Onion|Tomato,usda_rate
+spinach-chickpea-curry-naan,"Spinach, cooked",usda_spinach
+spinach-chickpea-curry-naan,"Chickpeas, cooked",usda_chickpeas
+spinach-chickpea-curry-naan,"Canned tomatoes, no salt added|Onion",usda_rate
+moong-khichdi,"White rice, cooked",usda_rice
+moong-khichdi,"Mung beans, cooked",usda_mung
+moong-khichdi,Carrot,usda_rate
+egg-curry-rice,"Boiled egg|Canned tomatoes, no salt added|Onion",usda_rate
+egg-curry-rice,"White rice, cooked",usda_rice
+lamb-keema-peas-roti,"Ground lamb, cooked|Onion|Canned tomatoes, no salt added",usda_rate
+lamb-keema-peas-roti,"Green peas, cooked",usda_peas
+chicken-tikka-naan,"Chicken breast, roasted|Onion",usda_rate
+chicken-tikka-naan,Cucumber,fattoush
+vegetable-pulao-raita,"White rice, cooked",usda_rice
+vegetable-pulao-raita,"Mixed vegetables, cooked",usda_mixed_veg
+thai-coconut-chicken-curry,"Chicken thigh, braised|Coconut milk|Red bell pepper",usda_rate
+thai-coconut-chicken-curry,"Green beans, cooked",usda_green_beans
+thai-coconut-chicken-curry,"White rice, cooked",usda_rice
+tofu-squash-coconut-curry,"Tofu, firm|Coconut milk",usda_rate
+tofu-squash-coconut-curry,"Butternut squash, baked",usda_butternut
+tofu-squash-coconut-curry,"Spinach, cooked",usda_spinach
+tofu-squash-coconut-curry,"White rice, cooked",usda_rice
+rice-beans-plantain,"Black beans, cooked",usda_black_beans
+rice-beans-plantain,"White rice, cooked",usda_rice
+rice-beans-plantain,"Plantain, boiled|Onion|Red bell pepper",usda_rate
+moqueca-cod,"Cod, cooked|Coconut milk|Tomato|Red bell pepper|Onion",usda_rate
+moqueca-cod,"White rice, cooked",usda_rice
+chicken-tacos,"Chicken breast, roasted|Tomato|Onion|Avocado",usda_rate
+fish-tacos,"Tilapia, cooked|Cabbage, raw",usda_rate
+bean-cheese-burrito,"Pinto beans, cooked",usda_pinto_beans
+bean-cheese-burrito,"White rice, cooked",usda_rice
+chicken-burrito-bowl,"Chicken breast, roasted|Avocado|Tomato",usda_rate
+chicken-burrito-bowl,"White rice, cooked",usda_rice
+chicken-burrito-bowl,"Black beans, cooked",usda_black_beans
+chicken-burrito-bowl,"Sweetcorn, cooked",usda_corn
+huevos-rancheros,"Scrambled eggs|Canned tomatoes, no salt added|Onion",usda_rate
+huevos-rancheros,"Black beans, cooked",usda_black_beans
+picadillo-rice,"Ground beef, cooked|Canned tomatoes, no salt added|Onion|Green bell pepper",usda_rate
+picadillo-rice,"Potatoes, boiled",usda_potato
+picadillo-rice,"White rice, cooked",usda_rice
+quinoa-black-bean-salad,"Quinoa, cooked|Red bell pepper|Avocado",usda_rate
+quinoa-black-bean-salad,"Black beans, cooked",usda_black_beans
+quinoa-black-bean-salad,"Sweetcorn, cooked",usda_corn
+peruvian-chicken-potatoes,"Chicken thigh, braised",usda_rate
+peruvian-chicken-potatoes,"Potatoes, boiled",usda_potato
+peruvian-chicken-potatoes,"Sweetcorn, cooked",usda_corn
+peruvian-chicken-potatoes,Green leaf lettuce,fattoush
+andean-lentil-stew,"Lentils, cooked",usda_lentils
+andean-lentil-stew,"Sweet potato, baked",usda_sweet_potato
+andean-lentil-stew,"Canned tomatoes, no salt added|Onion",usda_rate
+jollof-rice-chicken,"White rice, cooked",usda_rice
+jollof-rice-chicken,Tomato sauce,usda_tomato_sauce
+jollof-rice-chicken,"Red bell pepper|Onion|Chicken thigh, braised",usda_rate
+red-red-plantain,"Black-eyed peas, cooked",usda_black_eyed
+red-red-plantain,"Canned tomatoes, no salt added|Onion|Plantain, boiled",usda_rate
+peanut-chicken-stew-millet,"Chicken thigh, braised|Canned tomatoes, no salt added|Onion|Millet, cooked",usda_rate
+peanut-chicken-stew-millet,"Sweet potato, baked",usda_sweet_potato
+peanut-chicken-stew-millet,"Collard greens, cooked",usda_collards
+misir-wot-teff,"Lentils, cooked",usda_lentils
+misir-wot-teff,"Teff, cooked|Onion",usda_rate
+tilapia-greens-yam,"Tilapia, cooked|Onion",usda_rate
+tilapia-greens-yam,"Collard greens, cooked",usda_collards
+tilapia-greens-yam,"Yam, cooked",usda_yam
+chickpea-tagine-couscous,"Chickpeas, cooked",usda_chickpeas
+chickpea-tagine-couscous,"Carrot|Onion|Couscous, cooked",usda_rate
+chickpea-tagine-couscous,"Sweet potato, baked",usda_sweet_potato
+mackerel-beetroot-rye,"Mackerel, cooked",usda_rate
+mackerel-beetroot-rye,"Beetroot, cooked",usda_beets
+borscht-rye,"Beetroot, cooked",usda_beets
+borscht-rye,"Cabbage, cooked",usda_cabbage
+borscht-rye,"Carrot|Onion|Beef chuck, braised",usda_rate
+borscht-rye,"Potatoes, boiled",usda_potato
+buckwheat-mushrooms,"Buckwheat, cooked|Mushrooms|Onion",usda_rate
+shepherds-pie,"Ground lamb, cooked|Carrot|Onion",usda_rate
+shepherds-pie,"Potatoes, boiled",usda_potato
+shepherds-pie,"Green peas, cooked",usda_peas
+split-pea-soup-rye,"Split peas, cooked",usda_split_peas
+split-pea-soup-rye,Carrot|Onion|Celery,usda_rate

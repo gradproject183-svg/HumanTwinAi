@@ -292,7 +292,7 @@ def test_sodium_counts_what_was_logged_today() -> None:
     over = limits(twin([]), eaten(sodium=2101))
     assert over.result == "FAILED" and over.numbers["sodium"]["total"] == 2301
     alone = limits(twin([]))
-    assert alone.result == "PASSED" and "Salt added" in alone.notes[0]  # the total understates a salted meal
+    assert alone.result == "PASSED" and "salt in this recipe is an estimate" in alone.notes[0]
 
 
 def test_unknown_sodium_is_not_zero() -> None:

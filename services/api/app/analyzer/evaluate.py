@@ -39,6 +39,7 @@ from PIL import Image
 
 from app.analyzer.adapters import get_analyzer
 from app.analyzer.base import NOT_FOOD, PROMPT_VERSION
+from app.core.config import REPO_ROOT
 from app.nutrition.names import normalize_name
 
 # Groq list prices for qwen/qwen3.8-27b, USD per million tokens (console.groq.com/docs/models, read 2026-12-18)
@@ -466,7 +467,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--adapters", default="ollama", help="comma list; ollama:MODEL picks a local model")
     p.add_argument("--timeout", type=float, default=30.0, help="seconds per photo (NFR02: 30)")
     p.add_argument("--min-grams", type=float, default=0.0, help="leave out ingredients lighter than this")
-    p.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[4] / "docs" / "evaluation")
+    p.add_argument("--out", type=Path, default=REPO_ROOT / "docs" / "evaluation")
     p.add_argument("--per-source", type=int, default=None, help="random sample of at most N photos per source")
     p.add_argument("--name", default=None, help="report name (default: the photo folder's name)")
     a = p.parse_args(argv)

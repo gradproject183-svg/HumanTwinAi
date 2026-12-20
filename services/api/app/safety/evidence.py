@@ -12,6 +12,18 @@ _NAME_QUERY = (
     "RETURN DISTINCT n.id AS id, a.key AS key"
 )
 
+# Studies the graph files under the botanical or pharmacy name of an everyday food. Only exact identities: papaya is
+# Carica papaya, these beans are Phaseolus vulgaris, and Semen Juglandis is the walnut kernel.
+_STUDY_NAMES = {
+    "papaya": "Carica papaya",
+    "walnut": "Semen Juglandis",
+    "kidney bean": "Common bean",
+    "black bean": "Common bean",
+    "black turtle bean": "Common bean",
+    "pinto bean": "Common bean",
+    "white bean": "Common bean",
+}
+
 
 def same_food_names(item: Ingredient) -> dict[str, str]:
     """Exact names of this food to search studies by, normalised -> shown. "Orange" also gives "
@@ -24,6 +36,8 @@ def same_food_names(item: Ingredient) -> dict[str, str]:
         if base and not base.startswith(("FOODON_", "DDID")):
             for variant in (base, base + "s", base[:-1] if base.endswith("s") else base):
                 out.setdefault(normalize(variant), item.name)
+                if other := _STUDY_NAMES.get(variant.casefold()):
+                    out.setdefault(normalize(other), item.name)
     return out
 
 

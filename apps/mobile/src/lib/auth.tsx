@@ -13,6 +13,9 @@ type AuthValue = {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Deletes the account on the server for good, then ends the session here. Throws when nothing was deleted. */
+  deleteAccount: (password: string) => Promise<void>;
+  accountDeleted: boolean; // the sign-in screen says so once
 };
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -21,6 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState<Status>('loading');
   const [user, setUser] = useState<User | null>(null);
+  const [accountDeleted, setAccountDeleted] = useState(false);
 
   const ended = useCallback(() => {
     setUser(null);
@@ -61,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const accept = useCallback(async (tokens: { access_token: string; refresh_token: string; user: User }) => {
     await session.set({ access: tokens.access_token, refresh: tokens.refresh_token });
     setUser(tokens.user);
+    setAccountDeleted(false);
     setStatus('signedIn');
   }, []);
 
@@ -77,8 +82,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await session.set(null);
         ended();
       },
+      deleteAccount: async (password) => {
+        const r = await api.POST('/api/v1/account/delete', { body: { password } });
+        if (!r.response.ok) unwrap(r); // throws with the server's message
+        await session.set(null);
+        setAccountDeleted(true);
+        ended();
+      },
+      accountDeleted,
     }),
-    [status, user, accept, ended],
+    [status, user, accept, ended, accountDeleted],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

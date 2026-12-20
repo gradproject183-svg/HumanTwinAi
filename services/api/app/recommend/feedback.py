@@ -18,6 +18,7 @@ from app.auth.deps import DB, Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key, run_once
 from app.db.models import AgentResult, Feedback, FoodItem, HealthProfile, Meal, Preference, Recommendation, User
+from app.meals.allergy import refuse_new_allergen
 from app.meals.router import refuse_duplicate
 from app.safety.signature import mentions
 from app.twin.service import Source, record_change
@@ -174,6 +175,8 @@ async def give_feedback(
                 except ApiError as exc:
                     text = "This meal is already in your log around this time. Choose not to add it, then save."
                     raise ApiError(409, exc.code, text, "add_to_log") from exc
+                if rec.status == "OUTDATED":
+                    await refuse_new_allergen(db, me.user_id, {uuid.UUID(i["food_id"]) for i in meal["items"]})
                 kind = (rec.model_config_used or {})["request"].get("meal_type")
                 new_meal = await _log_meal(db, me.user_id, body, meal, kind)
         if (

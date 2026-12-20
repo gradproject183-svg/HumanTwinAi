@@ -316,12 +316,15 @@ export function MealForm({
   submitLabel,
   busy,
   error,
+  question,
   onSubmit,
 }: {
   initial?: MealFormInitial;
   submitLabel: string;
   busy: boolean;
   error?: string | null;
+  /** The allergy question the server wants answered before it saves these foods, if any. */
+  question?: string | null;
   onSubmit: (body: MealIn) => void;
 }) {
   const start = useMemo(() => initial?.when ?? new Date(), [initial]);
@@ -330,6 +333,7 @@ export function MealForm({
   const [time, setTime] = useState(localTime(start));
   const [items, setItems] = useState<DraftItem[]>(initial?.items ?? []);
   const [touched, setTouched] = useState(false);
+  const [askedFor, setAskedFor] = useState<DraftItem[] | null>(null); // changed foods need the question again
 
   const [openedAt] = useState(Date.now);
   const when = parseLocal(date, time);
@@ -340,6 +344,21 @@ export function MealForm({
 
   const timeError =
     touched && !when ? 'Use the format YYYY-MM-DD and HH:MM.' : future ? 'This time is in the future.' : null;
+
+  const asking = !!question && askedFor === items;
+
+  const submit = (allergyConfirmed: boolean) => {
+    setTouched(true);
+    if (!when || !ok || future) return;
+    setAskedFor(items);
+    onSubmit({
+      meal_time: localIso(when),
+      meal_type: mealType,
+      items: body,
+      allergy_confirmed: allergyConfirmed,
+      confirm_new: false,
+    });
+  };
 
   return (
     <View style={{ gap: space.md }}>
@@ -382,17 +401,23 @@ export function MealForm({
       ) : null}
 
       <FormError message={error} />
-      <Button
-        testID="save-meal"
-        title={submitLabel}
-        busy={busy}
-        disabled={!ok || future}
-        onPress={() => {
-          setTouched(true);
-          if (!when || !ok || future) return;
-          onSubmit({ meal_time: localIso(when), meal_type: mealType, items: body, confirm_new: false });
-        }}
-      />
+      {asking ? (
+        <Notice tone="warn">
+          <Txt variant="bodySmall" testID="allergy-confirm">
+            {question}
+          </Txt>
+          <Button testID="allergy-yes" title="Yes, I checked. Save the meal" busy={busy} onPress={() => submit(true)} />
+          <Button title="Let me check the foods" kind="quiet" onPress={() => setAskedFor(null)} />
+        </Notice>
+      ) : (
+        <Button
+          testID="save-meal"
+          title={submitLabel}
+          busy={busy}
+          disabled={!ok || future}
+          onPress={() => submit(false)}
+        />
+      )}
     </View>
   );
 }

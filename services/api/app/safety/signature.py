@@ -55,6 +55,15 @@ def _stem(word: str) -> str:
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
 
 
+_PLANT_MILK = re.compile(r"\b(coconut|soy|soya|almond|oat|rice)\s*milk\b(?!\s+chocolate)", re.IGNORECASE)
+
+
+def without_plant_milk(name: str) -> str:
+    """Coconut milk holds no milk, and the "grated meat" in its USDA name is coconut. Almond milk chocolate is milk."""
+    name = _PLANT_MILK.sub(r"\1", name)
+    return re.sub(r"\bgrated meat\b", "", name) if re.search(r"\bcoconut\b", name, re.IGNORECASE) else name
+
+
 def mentions(term: str, names: Iterable[str]) -> bool:
     """Whole words, singular or plural: "egg" matches "Eggs, cooked" but never "Eggplant"."""
     words = re.findall(r"\w+", term.casefold())

@@ -6,6 +6,7 @@ Runs against the committed FDC subset (data/fdc/subset) and the real catalogue f
 import os
 import subprocess
 import sys
+from collections import Counter
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
@@ -361,8 +362,8 @@ def test_catalogue_loads_cleanly(client: TestClient, user: dict[str, Any]) -> No
     assert len(report.loaded) >= 30
     meals = client.get("/api/v1/catalogue", headers=user["headers"]).json()
     assert len(meals) >= 30
-    egyptian = [m for m in meals if m["cuisine"] == "Egyptian"]
-    assert len(egyptian) >= 15
+    assert len({m["cuisine"] for m in meals}) >= 15  # food from many places, no single kitchen dominates
+    assert max(Counter(m["cuisine"] for m in meals).values()) <= len(meals) / 3
     a = next(m for m in meals if m["slug"] == "legacy-a-chicken-salad-peanut")
     assert a["fixture"] is True
     assert "peanut" in a["items"][2]["contains"]
@@ -441,3 +442,41 @@ def test_the_same_meal_at_the_same_time_is_saved_twice_only_after_the_user_confi
     assert add(client, user, again | {"confirm_new": True}, k).status_code == 201  # the same form, now answered
     assert add(client, user, body | {"items": items(client, user, (RICE, 150))}).status_code == 201  # other foods
     assert add(client, user, body | {"meal_time": when(minutes_ago=300)}).status_code == 201  # another time
+
+
+def test_a_meal_dropped_from_the_file_is_retired_not_deleted(client: TestClient, tmp_path: Path) -> None:
+    """Old suggestions keep pointing to it; it is no longer listed or suggested, and the file can bring it back."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from sqlalchemy import select
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.catalogue.files import MEALS_FILE
+    from app.catalogue.loader import load_all
+    from app.core.config import get_settings
+    from app.db.models import CatalogueMeal
+    from app.kg.bridge import get_kg
+    from app.recommend.roles import CataloguePlanner
+
+    async def run() -> SimpleNamespace:
+        engine = create_async_engine(get_settings().database_url)
+        try:
+            async with async_sessionmaker(engine)() as db:
+                text = MEALS_FILE.read_text(encoding="utf-8")
+                start = text.index("  - id: dal-rice\n")
+                shorter = tmp_path / "meals.yaml"
+                shorter.write_text(text[:start] + text[text.index("  - id: ", start + 5) :], encoding="utf-8")
+                report = await load_all(db, get_kg(), shorter)
+                meal = await db.scalar(select(CatalogueMeal).where(CatalogueMeal.slug == "dal-rice"))
+                offered = {c.slug for c in await CataloguePlanner().candidates(db)}
+                await load_all(db, get_kg())
+                back = {c.slug for c in await CataloguePlanner().candidates(db)}
+                return SimpleNamespace(report=report, meal=meal, offered=offered, back=back)  # nothing is committed
+        finally:
+            await engine.dispose()
+
+    got = asyncio.run(run())
+    assert got.report.not_in_file == ["dal-rice"] and "Retired" in got.report.text()
+    assert got.meal is not None
+    assert "dal-rice" not in got.offered and "dal-rice" in got.back

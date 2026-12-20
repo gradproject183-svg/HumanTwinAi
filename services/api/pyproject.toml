@@ -21,6 +21,7 @@ dependencies = [
   "pyyaml>=6.0.2",
   "pillow>=11",
   "httpx>=0.28",
+  "openpyxl>=3.1",
 ]
 
 [dependency-groups]
@@ -33,6 +34,7 @@ dev = [
     "hypothesis",
     "boto3-stubs[s3]",
     "types-pyyaml>=6.0.12.20261217",
+    "types-openpyxl>=3.1.5.20261216",
 ]
 
 [tool.uv]

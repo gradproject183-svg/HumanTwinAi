@@ -1,0 +1,9 @@
+sex,activity,intercept,age_coef,height_cm_coef,weight_kg_coef,unit,table,url,read_on
+male,inactive,753.07,-10.83,6.5,14.1,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+male,low_active,581.47,-10.83,8.3,14.94,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+male,active,1004.82,-10.83,6.52,15.91,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+male,very_active,-517.88,-10.83,15.61,19.11,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+female,inactive,584.9,-7.01,5.72,11.71,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+female,low_active,575.77,-7.01,6.6,12.14,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+female,active,710.25,-7.01,6.54,12.34,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20
+female,very_active,511.83,-7.01,9.07,12.56,kcal/day,"Table S-1, TEE prediction equations (Dietary Reference Intakes for Energy, 2023)",https://www.nationalacademies.org/read/26818/chapter/2,2026-12-20

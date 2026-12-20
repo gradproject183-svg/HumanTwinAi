@@ -1,4 +1,4 @@
-# HumanTwin meal catalogue v0 (INC-02). Recommendations come only from meals in this file (SDD design rule).
+# HumanTwin meal catalogue (INC-02, extended in INC-08: food from many countries, no pork and no alcohol). Recommendations come only from meals in this file (SDD design rule).
 #
 # Each ingredient names ONE FoodData Central record (fdc_id, nutrients per 100 g) and ONE knowledge-graph entity
 # (`kg`: a name the graph resolves exactly, or a graph id such as FOODON_03316347 when the name is ambiguous).
@@ -6,7 +6,10 @@
 # allergens to source ingredients only. The loader rejects a meal if any fdc_id or KG name does not resolve.
 #
 # Status: the grams below are typical home portions drafted by Claude Code for the team to review; they are not taken
-# from a published recipe. `reviewed: false` until a team member (or the dietitian) checks the meal and sets it to true.
+# from a published recipe. Salt is estimated from measured dishes and USDA values: see salt_plan.csv, salt_basis.csv
+# and docs/evaluation/recipe_salt.md (after a change run `python -m app.catalogue.salt`).
+# `reviewed` stays false here. A person approves a recipe with `python -m app.catalogue.review`, which records who did
+# it in reviews.csv; the approval ends when the recipe changes. A meal removed from this file is retired, not deleted.
 version: 1
 defaults:
   curator: Claude Code (draft for team review)
@@ -38,6 +41,7 @@ meals:
       - {name: "Grilled chicken breast", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.1, kg: salt, note: "Estimate. Basis: usda_rice, usda_mixed_veg, usda_rate (salt_basis.csv)"}
   - id: legacy-c-chicken-lentils-vegetables
     name: Chicken, lentils and vegetables
     cuisine: International
@@ -49,10 +53,12 @@ meals:
       - {name: "Grilled chicken breast", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "Lentils, cooked", fdc_id: 172421, grams: 150, kg: lentil}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_lentils, usda_mixed_veg, usda_rate (salt_basis.csv)"}
   - id: legacy-d-eggs-bread-salad
     name: Eggs, bread and salad
     cuisine: International
     meal_types: [breakfast]
+    tags: [vegetarian]
     cost_level: low
     curator: HumanTwin team (legacy demo)
     source: HumanTwin legacy demo catalogue.py, meal D
@@ -60,6 +66,7 @@ meals:
       - {name: "Scrambled eggs", fdc_id: 172187, grams: 120, kg: egg}
       - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
       - {name: "Green leaf lettuce", fdc_id: 169249, grams: 80, kg: lettuce}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: fattoush, usda_rate (salt_basis.csv)"}
 
   # ---- Egyptian dishes -------------------------------------------------------------------------------------------
   - id: eg-koshari
@@ -67,7 +74,7 @@ meals:
     name_ar: كشري
     cuisine: Egyptian
     meal_types: [lunch, dinner]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "White rice, cooked", fdc_id: 169757, grams: 100, kg: white rice}
@@ -77,12 +84,13 @@ meals:
       - {name: "Tomato sauce", fdc_id: 169074, grams: 100, kg: tomato sauce}
       - {name: "Fried onion", fdc_id: 170000, grams: 25, kg: FOODON_03316347}
       - {name: "Sunflower oil (for frying the onion)", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.2, kg: salt, note: "Estimate. Basis: usda_rice, usda_pasta, usda_lentils, usda_chickpeas, usda_tomato_sauce (salt_basis.csv)"}
   - id: eg-ful-medames
     name: Ful medames with bread
     name_ar: فول مدمس
     cuisine: Egyptian
     meal_types: [breakfast, dinner]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "Fava beans, cooked", fdc_id: 173753, grams: 200, kg: fava bean}
@@ -90,12 +98,13 @@ meals:
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.8, kg: salt, note: "Estimate. Basis: ful (salt_basis.csv)"}
   - id: eg-tameya-sandwich
     name: Ta'meya sandwich
     name_ar: ساندوتش طعمية
     cuisine: Egyptian
     meal_types: [breakfast]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "Ta'meya (falafel, nearest FDC record)", fdc_id: 172455, grams: 90, kg: falafel, contains: [fava bean], note: "FDC falafel is chickpea-based; Egyptian ta'meya uses fava beans. Nearest record."}
@@ -103,6 +112,7 @@ meals:
       - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
       - {name: "Cucumber", fdc_id: 168409, grams: 30, kg: cucumber}
       - {name: "Tahini", fdc_id: 170189, grams: 15, kg: tahini, contains: [sesame]}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.8, kg: salt, note: "Estimate. Basis: falafel (salt_basis.csv)"}
   - id: eg-molokhia-chicken-rice
     name: Molokhia with chicken and rice
     name_ar: ملوخية بالفراخ والرز
@@ -115,12 +125,13 @@ meals:
       - {name: "Ghee", fdc_id: 171314, grams: 8, kg: ghee, contains: [milk]}
       - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.7, kg: salt, note: "Estimate. Basis: molokhia, usda_rice (salt_basis.csv)"}
   - id: eg-mahshi-kousa
     name: Mahshi kousa (stuffed zucchini)
     name_ar: محشي كوسة
     cuisine: Egyptian
     meal_types: [lunch, dinner]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "Zucchini, cooked", fdc_id: 169292, grams: 150, kg: zucchini}
@@ -129,6 +140,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.1, kg: salt, note: "Estimate. Basis: kousa_mahshi (salt_basis.csv)"}
   - id: eg-fatta
     name: Fatta with beef
     name_ar: فتة
@@ -143,38 +155,11 @@ meals:
       - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
       - {name: "Vinegar", fdc_id: 172237, grams: 10, kg: vinegar}
       - {name: "Ghee", fdc_id: 171314, grams: 10, kg: ghee, contains: [milk]}
-  - id: eg-bessara
-    name: Bessara with bread
-    name_ar: بصارة
-    cuisine: Egyptian
-    meal_types: [lunch, dinner]
-    tags: [vegetarian]
-    cost_level: low
-    ingredients:
-      - {name: "Fava beans, cooked", fdc_id: 173753, grams: 180, kg: fava bean}
-      - {name: "Molokhia (jute leaves), cooked", fdc_id: 168420, grams: 50, kg: jute mallow leaf}
-      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
-      - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
-      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
-      - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
-  - id: eg-breakfast-plate
-    name: Egyptian breakfast plate
-    name_ar: فطار مصري
-    cuisine: Egyptian
-    meal_types: [breakfast]
-    tags: [vegetarian]
-    cost_level: low
-    ingredients:
-      - {name: "Fava beans, cooked", fdc_id: 173753, grams: 120, kg: fava bean}
-      - {name: "Boiled egg", fdc_id: 173424, grams: 50, kg: egg}
-      - {name: "White cheese (feta, nearest FDC record)", fdc_id: 173420, grams: 40, kg: feta cheese, contains: [milk]}
-      - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
-      - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
-      - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.8, kg: salt, note: "Estimate. Basis: usda_rice, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
   - id: eg-shakshuka
     name: Shakshuka with bread
     name_ar: شكشوكة
-    cuisine: Egyptian
+    cuisine: Middle Eastern
     meal_types: [breakfast, dinner]
     tags: [vegetarian]
     cost_level: low
@@ -185,23 +170,11 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
-  - id: eg-sayadeya
-    name: Sayadeya (fish with rice)
-    name_ar: صيادية
-    cuisine: Egyptian
-    meal_types: [lunch, dinner]
-    tags: [fish]
-    cost_level: medium
-    ingredients:
-      - {name: "Tilapia, cooked", fdc_id: 175177, grams: 150, kg: tilapia, contains: [fish]}
-      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
-      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
-      - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
-      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.2, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
   - id: eg-kofta-rice-salad
     name: Kofta with rice and salad
     name_ar: كفتة بالرز والسلطة
-    cuisine: Egyptian
+    cuisine: Middle Eastern
     meal_types: [lunch, dinner]
     cost_level: medium
     ingredients:
@@ -211,12 +184,13 @@ meals:
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.6, kg: salt, note: "Estimate. Basis: kofta, usda_rice, fattoush (salt_basis.csv)"}
   - id: eg-lentil-soup
     name: Lentil soup with bread
     name_ar: شوربة عدس
     cuisine: Egyptian
     meal_types: [lunch, dinner]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "Lentils, cooked", fdc_id: 172421, grams: 200, kg: lentil}
@@ -226,17 +200,7 @@ meals:
       - {name: "Sunflower oil", fdc_id: 171025, grams: 5, kg: sunflower oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 40, kg: pita bread, contains: [wheat]}
-  - id: eg-roz-bel-laban
-    name: Roz bel laban (rice pudding)
-    name_ar: رز بلبن
-    cuisine: Egyptian
-    meal_types: [snack]
-    tags: [vegetarian, dessert]
-    cost_level: low
-    ingredients:
-      - {name: "Whole milk", fdc_id: 171265, grams: 200, kg: milk}
-      - {name: "White rice, cooked", fdc_id: 169757, grams: 60, kg: white rice}
-      - {name: "Sugar", fdc_id: 169655, grams: 20, kg: sugar}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: usda_lentils, usda_rate (salt_basis.csv)"}
   - id: eg-salata-baladi
     name: Salata baladi
     name_ar: سلطة بلدي
@@ -251,10 +215,11 @@ meals:
       - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: fattoush (salt_basis.csv)"}
   - id: eg-baba-ghanoug
     name: Baba ghanoug with bread
     name_ar: بابا غنوج
-    cuisine: Egyptian
+    cuisine: Middle Eastern
     meal_types: [dinner, snack]
     tags: [vegetarian, vegan]
     cost_level: low
@@ -265,31 +230,7 @@ meals:
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
-  - id: eg-hawawshi
-    name: Hawawshi
-    name_ar: حواوشي
-    cuisine: Egyptian
-    meal_types: [lunch, dinner]
-    cost_level: medium
-    ingredients:
-      - {name: "Ground beef, cooked", fdc_id: 174033, grams: 100, kg: ground beef}
-      - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 90, kg: pita bread, contains: [wheat]}
-      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
-      - {name: "Green bell pepper", fdc_id: 170427, grams: 20, kg: bell pepper}
-  - id: eg-mesaqaa
-    name: Mesaqa'a (eggplant in tomato sauce) with rice
-    name_ar: مسقعة
-    cuisine: Egyptian
-    meal_types: [lunch, dinner]
-    tags: [vegetarian, vegan]
-    cost_level: low
-    ingredients:
-      - {name: "Eggplant, cooked", fdc_id: 169229, grams: 200, kg: FOODON_00003618}
-      - {name: "Tomato sauce", fdc_id: 169074, grams: 100, kg: tomato sauce}
-      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
-      - {name: "Green bell pepper", fdc_id: 170427, grams: 30, kg: bell pepper}
-      - {name: "Sunflower oil", fdc_id: 171025, grams: 15, kg: sunflower oil}
-      - {name: "White rice, cooked", fdc_id: 169757, grams: 120, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: baba_ghanoug (salt_basis.csv)"}
   - id: eg-bamya
     name: Bamya (okra stew) with rice
     name_ar: بامية باللحمة
@@ -302,34 +243,11 @@ meals:
       - {name: "Tomato sauce", fdc_id: 169074, grams: 100, kg: tomato sauce}
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
-  - id: eg-cheese-tomato-sandwich
-    name: White cheese and tomato sandwich
-    name_ar: ساندوتش جبنة وطماطم
-    cuisine: Egyptian
-    meal_types: [breakfast, snack]
-    tags: [vegetarian]
-    cost_level: low
-    ingredients:
-      - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 80, kg: pita bread, contains: [wheat]}
-      - {name: "White cheese (feta, nearest FDC record)", fdc_id: 173420, grams: 50, kg: feta cheese, contains: [milk]}
-      - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
-      - {name: "Cucumber", fdc_id: 168409, grams: 40, kg: cucumber}
-  - id: eg-ful-egg-sandwich
-    name: Ful and egg sandwich
-    name_ar: ساندوتش فول وبيض
-    cuisine: Egyptian
-    meal_types: [breakfast]
-    tags: [vegetarian]
-    cost_level: low
-    ingredients:
-      - {name: "Fava beans, cooked", fdc_id: 173753, grams: 100, kg: fava bean}
-      - {name: "Boiled egg", fdc_id: 173424, grams: 50, kg: egg}
-      - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 80, kg: pita bread, contains: [wheat]}
-      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.9, kg: salt, note: "Estimate. Basis: bamya, usda_rice (salt_basis.csv)"}
   - id: eg-chicken-shawarma-plate
     name: Chicken shawarma plate
     name_ar: شاورما فراخ
-    cuisine: Egyptian
+    cuisine: Middle Eastern
     meal_types: [lunch, dinner]
     cost_level: medium
     ingredients:
@@ -339,23 +257,11 @@ meals:
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
-  - id: eg-kebda-eskandarani
-    name: Kebda eskandarani (Alexandrian liver) sandwich
-    name_ar: كبدة إسكندراني
-    cuisine: Egyptian
-    meal_types: [lunch, dinner]
-    cost_level: medium
-    ingredients:
-      - {name: "Beef liver, pan-fried", fdc_id: 168627, grams: 120, kg: FOODON_02020913}
-      - {name: "Green bell pepper", fdc_id: 170427, grams: 30, kg: bell pepper}
-      - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
-      - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
-      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
-      - {name: "White bread (pita)", fdc_id: 174915, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: shawarma_chicken (salt_basis.csv)"}
   - id: eg-hummus-plate
     name: Hummus plate with bread and vegetables
     name_ar: طبق حمص
-    cuisine: Egyptian
+    cuisine: Middle Eastern
     meal_types: [dinner, snack]
     tags: [vegetarian, vegan]
     cost_level: low
@@ -365,6 +271,7 @@ meals:
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.2, kg: salt, note: "Estimate. Basis: hummus (salt_basis.csv)"}
 
   # ---- Everyday meals ----------------------------------------------------------------------------------------------
   - id: oatmeal-milk-banana
@@ -402,6 +309,7 @@ meals:
       - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_tuna, fattoush (salt_basis.csv)"}
   - id: chicken-potato-salad
     name: Grilled chicken with baked potato and salad
     cuisine: International
@@ -413,6 +321,7 @@ meals:
       - {name: "Green leaf lettuce", fdc_id: 169249, grams: 50, kg: lettuce}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: fattoush, usda_rate (salt_basis.csv)"}
   - id: beef-stew-rice
     name: Beef and vegetable stew with rice
     cuisine: International
@@ -425,6 +334,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
       - {name: "Tomato sauce", fdc_id: 169074, grams: 60, kg: tomato sauce}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.1, kg: salt, note: "Estimate. Basis: usda_rice, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
   - id: pasta-tomato-sauce
     name: Pasta with tomato sauce and parmesan
     cuisine: Italian
@@ -437,6 +347,7 @@ meals:
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Parmesan, grated", fdc_id: 171247, grams: 15, kg: parmesan cheese (grated), contains: [milk]}
       - {name: "Garlic", fdc_id: 169230, grams: 3, kg: garlic}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_pasta, usda_tomato_sauce (salt_basis.csv)"}
   - id: vegetable-omelette-bread
     name: Vegetable omelette with bread
     cuisine: International
@@ -449,6 +360,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
       - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
   - id: fruit-plate
     name: Fruit plate
     cuisine: International
@@ -463,7 +375,7 @@ meals:
     name: Peanut butter toast with banana
     cuisine: International
     meal_types: [breakfast, snack]
-    tags: [vegetarian]
+    tags: [vegetarian, vegan]
     cost_level: low
     ingredients:
       - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
@@ -479,6 +391,7 @@ meals:
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
       - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 100, kg: yogurt, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.4, kg: salt, note: "Estimate. Basis: usda_rice, usda_mixed_veg (salt_basis.csv)"}
   - id: garlic-shrimp-rice
     name: Garlic shrimp with rice
     cuisine: International
@@ -491,6 +404,7 @@ meals:
       - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
       - {name: "Butter", fdc_id: 173430, grams: 10, kg: butter, contains: [milk]}
       - {name: "Lemon juice", fdc_id: 167747, grams: 5, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.2, kg: salt, note: "Estimate. Basis: usda_rice, usda_rate (salt_basis.csv)"}
   - id: salmon-vegetables
     name: Salmon with vegetables
     cuisine: International
@@ -502,3 +416,1127 @@ meals:
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_mixed_veg, usda_rate (salt_basis.csv)"}
+
+  # ---- Everyday international ----------------------------------------------------------------------------------------
+  - id: porridge-blueberries
+    name: "Porridge with blueberries"
+    cuisine: International
+    meal_types: [breakfast]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Rolled oats", fdc_id: 173904, grams: 50, kg: oats}
+      - {name: "Whole milk", fdc_id: 171265, grams: 200, kg: milk}
+      - {name: "Blueberries", fdc_id: 171711, grams: 80, kg: blueberry}
+      - {name: "Honey", fdc_id: 169640, grams: 10, kg: honey}
+  - id: greek-yogurt-strawberries-walnuts
+    name: "Greek yogurt with strawberries and walnuts"
+    cuisine: International
+    meal_types: [breakfast, snack]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Greek yogurt, plain", fdc_id: 171304, grams: 200, kg: FOODON_00004409, contains: [milk]}
+      - {name: "Strawberries", fdc_id: 167762, grams: 100, kg: strawberry}
+      - {name: "Walnuts", fdc_id: 170187, grams: 20, kg: walnut}
+      - {name: "Honey", fdc_id: 169640, grams: 10, kg: honey}
+  - id: chia-mango-pudding
+    name: "Chia pudding with mango"
+    cuisine: International
+    meal_types: [breakfast, snack]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Whole milk", fdc_id: 171265, grams: 200, kg: milk}
+      - {name: "Chia seeds", fdc_id: 170554, grams: 30, kg: FOODON_00002961}
+      - {name: "Mango", fdc_id: 169910, grams: 100, kg: FOODON_00003538}
+      - {name: "Honey", fdc_id: 169640, grams: 10, kg: honey}
+  - id: avocado-egg-toast
+    name: "Avocado and egg toast"
+    cuisine: International
+    meal_types: [breakfast]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Whole-wheat bread", fdc_id: 172688, grams: 70, kg: bread, contains: [wheat]}
+      - {name: "Avocado", fdc_id: 171705, grams: 70, kg: avocado}
+      - {name: "Boiled egg", fdc_id: 173424, grams: 50, kg: egg}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.7, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: cottage-cheese-pear
+    name: "Cottage cheese with pear and pumpkin seeds"
+    cuisine: International
+    meal_types: [breakfast, snack]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Cottage cheese", fdc_id: 172182, grams: 150, kg: cottage cheese, contains: [milk]}
+      - {name: "Pear", fdc_id: 169118, grams: 150, kg: FOODON_00003041}
+      - {name: "Pumpkin seeds", fdc_id: 170556, grams: 15, kg: pumpkin seed}
+  - id: peanut-butter-oats-banana
+    name: "Peanut butter oats with banana"
+    cuisine: International
+    meal_types: [breakfast]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Rolled oats", fdc_id: 173904, grams: 50, kg: oats}
+      - {name: "Peanut butter", fdc_id: 172470, grams: 20, kg: peanut butter, contains: [peanut]}
+      - {name: "Banana", fdc_id: 173944, grams: 120, kg: banana}
+      - {name: "Ground flaxseed", fdc_id: 169414, grams: 10, kg: flaxseed}
+  - id: apple-almonds
+    name: "Apple with almonds"
+    cuisine: International
+    meal_types: [snack]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Apple", fdc_id: 171688, grams: 180, kg: apple}
+      - {name: "Almonds", fdc_id: 170567, grams: 25, kg: almond}
+  - id: turkey-avocado-sandwich
+    name: "Turkey and avocado sandwich"
+    cuisine: International
+    meal_types: [lunch]
+    cost_level: medium
+    ingredients:
+      - {name: "Whole-wheat bread", fdc_id: 172688, grams: 80, kg: bread, contains: [wheat]}
+      - {name: "Turkey breast, roasted", fdc_id: 174516, grams: 80, kg: FOODON_02020418}
+      - {name: "Avocado", fdc_id: 171705, grams: 50, kg: avocado}
+      - {name: "Green leaf lettuce", fdc_id: 169249, grams: 20, kg: lettuce}
+      - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.5, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: chicken-vegetable-soup
+    name: "Chicken and vegetable soup with bread"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    cost_level: low
+    ingredients:
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 80, kg: chicken}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 100, kg: potato}
+      - {name: "Carrot", fdc_id: 170393, grams: 50, kg: carrot}
+      - {name: "Celery", fdc_id: 169988, grams: 40, kg: celery}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Crusty white bread", fdc_id: 172675, grams: 40, kg: bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato (salt_basis.csv)"}
+  - id: tomato-soup-cheese-toast
+    name: "Tomato soup with cheese toast"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 250, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
+      - {name: "Cheddar cheese", fdc_id: 173414, grams: 30, kg: cheddar cheese, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: roast-turkey-sweet-potato
+    name: "Roast turkey with sweet potato and green beans"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Turkey breast, roasted", fdc_id: 174516, grams: 120, kg: FOODON_02020418}
+      - {name: "Sweet potato, baked", fdc_id: 168483, grams: 200, kg: FOODON_00003445}
+      - {name: "Green beans, cooked", fdc_id: 169141, grams: 120, kg: FOODON_03305806}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_rate, usda_sweet_potato, usda_green_beans (salt_basis.csv)"}
+  - id: baked-cod-potatoes-peas
+    name: "Baked cod with potatoes and peas"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Cod, cooked", fdc_id: 171956, grams: 150, kg: cod, contains: [fish]}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 200, kg: potato}
+      - {name: "Green peas, cooked", fdc_id: 170420, grams: 100, kg: green pea}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.7, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato, usda_peas (salt_basis.csv)"}
+  - id: quinoa-chickpea-bowl
+    name: "Quinoa and chickpea bowl"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Quinoa, cooked", fdc_id: 168917, grams: 180, kg: FOODON_00004188}
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 120, kg: FOODON_03306811}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+      - {name: "Tomato", fdc_id: 170457, grams: 60, kg: FOODON_03301453}
+      - {name: "Avocado", fdc_id: 171705, grams: 50, kg: avocado}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.2, kg: salt, note: "Estimate. Basis: usda_rate, usda_chickpeas, fattoush (salt_basis.csv)"}
+  - id: bean-chilli-rice
+    name: "Two-bean chilli with rice"
+    cuisine: International
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Kidney beans, cooked", fdc_id: 173740, grams: 150, kg: kidney bean}
+      - {name: "Black beans, cooked", fdc_id: 173735, grams: 80, kg: black bean}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 200, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 60, kg: red bell pepper}
+      - {name: "Cumin", fdc_id: 170923, grams: 2, kg: FOODON_00003396}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 120, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.4, kg: salt, note: "Estimate. Basis: usda_kidney_beans, usda_black_beans, usda_rate, usda_rice (salt_basis.csv)"}
+  - id: spinach-mushroom-omelette
+    name: "Spinach and mushroom omelette with toast"
+    cuisine: International
+    meal_types: [breakfast, lunch]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Omelette (eggs)", fdc_id: 172185, grams: 120, kg: egg}
+      - {name: "Spinach, cooked", fdc_id: 168463, grams: 60, kg: spinach}
+      - {name: "Mushrooms", fdc_id: 169251, grams: 60, kg: mushroom}
+      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Multigrain bread", fdc_id: 168013, grams: 40, kg: multigrain bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.5, kg: salt, note: "Estimate. Basis: usda_rate, usda_spinach (salt_basis.csv)"}
+
+  # ---- Italian, Greek and Mediterranean ------------------------------------------------------------------------------
+  - id: lentil-bolognese
+    name: "Lentil bolognese"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Pasta, cooked", fdc_id: 169737, grams: 180, kg: pasta, contains: [wheat]}
+      - {name: "Lentils, cooked", fdc_id: 172421, grams: 120, kg: lentil}
+      - {name: "Tomato sauce", fdc_id: 169074, grams: 150, kg: tomato sauce}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Carrot", fdc_id: 170393, grams: 30, kg: carrot}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.5, kg: salt, note: "Estimate. Basis: usda_pasta, usda_lentils, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
+  - id: beef-bolognese
+    name: "Beef bolognese"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Pasta, cooked", fdc_id: 169737, grams: 180, kg: pasta, contains: [wheat]}
+      - {name: "Ground beef, cooked", fdc_id: 174033, grams: 80, kg: beef}
+      - {name: "Tomato sauce", fdc_id: 169074, grams: 120, kg: tomato sauce}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Carrot", fdc_id: 170393, grams: 30, kg: carrot}
+      - {name: "Parmesan, grated", fdc_id: 171247, grams: 10, kg: parmesan cheese (grated), contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.9, kg: salt, note: "Estimate. Basis: usda_pasta, usda_rate, usda_tomato_sauce (salt_basis.csv)"}
+  - id: caprese-sandwich
+    name: "Mozzarella, tomato and basil sandwich"
+    cuisine: Italian
+    meal_types: [lunch]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Crusty white bread", fdc_id: 172675, grams: 80, kg: bread, contains: [wheat]}
+      - {name: "Mozzarella", fdc_id: 170847, grams: 50, kg: mozzarella cheese, contains: [milk]}
+      - {name: "Tomato", fdc_id: 170457, grams: 80, kg: FOODON_03301453}
+      - {name: "Basil", fdc_id: 172232, grams: 5, kg: FOODON_00003629}
+      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+  - id: minestrone
+    name: "Minestrone"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "White beans, cooked", fdc_id: 175203, grams: 100, kg: white bean}
+      - {name: "Pasta, cooked", fdc_id: 169737, grams: 60, kg: pasta, contains: [wheat]}
+      - {name: "Zucchini, cooked", fdc_id: 169292, grams: 80, kg: zucchini}
+      - {name: "Carrot", fdc_id: 170393, grams: 50, kg: carrot}
+      - {name: "Celery", fdc_id: 169988, grams: 30, kg: celery}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 150, kg: FOODON_03301452}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.9, kg: salt, note: "Estimate. Basis: usda_white_beans, usda_pasta, usda_zucchini, usda_rate (salt_basis.csv)"}
+  - id: chicken-tomato-basil-pasta
+    name: "Chicken, tomato and basil pasta"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Pasta, cooked", fdc_id: 169737, grams: 160, kg: pasta, contains: [wheat]}
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 100, kg: chicken}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 150, kg: FOODON_03301452}
+      - {name: "Basil", fdc_id: 172232, grams: 5, kg: FOODON_00003629}
+      - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_pasta, usda_rate (salt_basis.csv)"}
+  - id: tuna-white-bean-salad
+    name: "Tuna and white bean salad"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Tuna, canned in water", fdc_id: 171986, grams: 90, kg: FOODON_03411269, contains: [fish]}
+      - {name: "White beans, cooked", fdc_id: 175203, grams: 150, kg: white bean}
+      - {name: "Tomato", fdc_id: 170457, grams: 60, kg: FOODON_03301453}
+      - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
+      - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_tuna, usda_white_beans, fattoush (salt_basis.csv)"}
+  - id: ricotta-spinach-pasta
+    name: "Pasta with ricotta and spinach"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Pasta, cooked", fdc_id: 169737, grams: 180, kg: pasta, contains: [wheat]}
+      - {name: "Ricotta", fdc_id: 171248, grams: 80, kg: ricotta cheese, contains: [milk]}
+      - {name: "Spinach, cooked", fdc_id: 168463, grams: 100, kg: spinach}
+      - {name: "Garlic", fdc_id: 169230, grams: 3, kg: garlic}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.2, kg: salt, note: "Estimate. Basis: usda_pasta, usda_spinach (salt_basis.csv)"}
+  - id: mushroom-barley-risotto
+    name: "Mushroom barley risotto"
+    cuisine: Italian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Pearl barley, cooked", fdc_id: 170285, grams: 200, kg: barley}
+      - {name: "Mushrooms", fdc_id: 169251, grams: 100, kg: mushroom}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Parmesan, grated", fdc_id: 171247, grams: 15, kg: parmesan cheese (grated), contains: [milk]}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.0, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: greek-salad-bread
+    name: "Greek salad with bread"
+    cuisine: Greek
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Cucumber", fdc_id: 168409, grams: 120, kg: cucumber}
+      - {name: "Tomato", fdc_id: 170457, grams: 120, kg: FOODON_03301453}
+      - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
+      - {name: "Black olives", fdc_id: 169095, grams: 25, kg: FOODON_00003025}
+      - {name: "Feta cheese", fdc_id: 173420, grams: 40, kg: feta cheese, contains: [milk]}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "White bread (pita)", fdc_id: 174915, grams: 50, kg: pita bread, contains: [wheat]}
+  - id: chicken-souvlaki-rice
+    name: "Chicken souvlaki with rice"
+    cuisine: Greek
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 120, kg: chicken}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Tomato", fdc_id: 170457, grams: 60, kg: FOODON_03301453}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 50, kg: yogurt, contains: [milk]}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Oregano", fdc_id: 171328, grams: 1, kg: FOODON_03301482}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.1, kg: salt, note: "Estimate. Basis: usda_rate, usda_rice, fattoush (salt_basis.csv)"}
+  - id: baked-salmon-asparagus
+    name: "Baked salmon with asparagus and potatoes"
+    cuisine: Mediterranean
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: high
+    ingredients:
+      - {name: "Salmon, cooked", fdc_id: 175168, grams: 130, kg: salmon, contains: [fish]}
+      - {name: "Asparagus, cooked", fdc_id: 168390, grams: 120, kg: asparagus}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 180, kg: potato}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_rate, usda_asparagus, usda_potato (salt_basis.csv)"}
+  - id: ratatouille-couscous
+    name: "Ratatouille with couscous"
+    cuisine: Mediterranean
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Eggplant, cooked", fdc_id: 169229, grams: 120, kg: FOODON_00003618}
+      - {name: "Zucchini, cooked", fdc_id: 169292, grams: 100, kg: zucchini}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 60, kg: red bell pepper}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 150, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Olive oil", fdc_id: 171413, grams: 15, kg: olive oil}
+      - {name: "Couscous, cooked", fdc_id: 169700, grams: 150, kg: couscous, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.8, kg: salt, note: "Estimate. Basis: usda_eggplant, usda_zucchini, usda_rate (salt_basis.csv)"}
+  - id: potato-pepper-frittata
+    name: "Potato and pepper frittata"
+    cuisine: Mediterranean
+    meal_types: [breakfast, lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Omelette (eggs)", fdc_id: 172185, grams: 120, kg: egg}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 120, kg: potato}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 50, kg: red bell pepper}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.9, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato (salt_basis.csv)"}
+  - id: bulgur-roast-vegetable-bowl
+    name: "Bulgur bowl with roast vegetables and tahini"
+    cuisine: Mediterranean
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Bulgur, cooked", fdc_id: 170287, grams: 150, kg: bulgur, contains: [wheat]}
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 120, kg: FOODON_03306811}
+      - {name: "Eggplant, cooked", fdc_id: 169229, grams: 80, kg: FOODON_00003618}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 60, kg: red bell pepper}
+      - {name: "Tahini", fdc_id: 170189, grams: 15, kg: tahini, contains: [sesame]}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.5, kg: salt, note: "Estimate. Basis: usda_rate, usda_chickpeas, usda_eggplant (salt_basis.csv)"}
+
+  # ---- Middle Eastern ------------------------------------------------------------------------------------------------
+  - id: tabbouleh-chickpeas
+    name: "Tabbouleh with chickpeas"
+    cuisine: Middle Eastern
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Bulgur, cooked", fdc_id: 170287, grams: 120, kg: bulgur, contains: [wheat]}
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 100, kg: FOODON_03306811}
+      - {name: "Tomato", fdc_id: 170457, grams: 100, kg: FOODON_03301453}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+      - {name: "Parsley", fdc_id: 170416, grams: 40, kg: parsley}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 20, kg: lemon juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 15, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.0, kg: salt, note: "Estimate. Basis: usda_rate, usda_chickpeas, fattoush (salt_basis.csv)"}
+  - id: mujaddara
+    name: "Mujaddara (lentils and rice) with yogurt"
+    cuisine: Middle Eastern
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Lentils, cooked", fdc_id: 172421, grams: 150, kg: lentil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 120, kg: white rice}
+      - {name: "Onion", fdc_id: 170000, grams: 60, kg: FOODON_03316347}
+      - {name: "Olive oil", fdc_id: 171413, grams: 15, kg: olive oil}
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 60, kg: yogurt, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.5, kg: salt, note: "Estimate. Basis: usda_lentils, usda_rice, usda_rate (salt_basis.csv)"}
+
+  # ---- South Asian ---------------------------------------------------------------------------------------------------
+  - id: dal-rice
+    name: "Dal with rice"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Lentils, cooked", fdc_id: 172421, grams: 180, kg: lentil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 160, kg: white rice}
+      - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Garlic", fdc_id: 169230, grams: 3, kg: garlic}
+      - {name: "Ginger", fdc_id: 169231, grams: 3, kg: ginger}
+      - {name: "Turmeric", fdc_id: 172231, grams: 1, kg: turmeric}
+      - {name: "Cumin", fdc_id: 170923, grams: 2, kg: FOODON_00003396}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.2, kg: salt, note: "Estimate. Basis: usda_lentils, usda_rice, usda_rate (salt_basis.csv)"}
+  - id: chana-masala-roti
+    name: "Chana masala with roti"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 180, kg: FOODON_03306811}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 120, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Roti (chapati)", fdc_id: 171844, grams: 80, kg: chapati, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_chickpeas, usda_rate (salt_basis.csv)"}
+  - id: rajma-rice
+    name: "Rajma (kidney bean curry) with rice"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Kidney beans, cooked", fdc_id: 173740, grams: 180, kg: kidney bean}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 120, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.5, kg: salt, note: "Estimate. Basis: usda_kidney_beans, usda_rate, usda_rice (salt_basis.csv)"}
+  - id: chicken-curry-rice
+    name: "Chicken curry with rice"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 120, kg: chicken}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 50, kg: FOODON_03316347}
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 40, kg: yogurt, contains: [milk]}
+      - {name: "Curry powder", fdc_id: 170924, grams: 4, kg: curry powder}
+      - {name: "Garlic", fdc_id: 169230, grams: 4, kg: garlic}
+      - {name: "Ginger", fdc_id: 169231, grams: 4, kg: ginger}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.0, kg: salt, note: "Estimate. Basis: usda_rate, usda_rice (salt_basis.csv)"}
+  - id: aloo-gobi-roti
+    name: "Aloo gobi with roti"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 120, kg: potato}
+      - {name: "Cauliflower, cooked", fdc_id: 170397, grams: 150, kg: cauliflower}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
+      - {name: "Turmeric", fdc_id: 172231, grams: 1, kg: turmeric}
+      - {name: "Cumin", fdc_id: 170923, grams: 2, kg: FOODON_00003396}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Roti (chapati)", fdc_id: 171844, grams: 80, kg: chapati, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.0, kg: salt, note: "Estimate. Basis: usda_potato, usda_cauliflower, usda_rate (salt_basis.csv)"}
+  - id: spinach-chickpea-curry-naan
+    name: "Spinach and chickpea curry with naan"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Spinach, cooked", fdc_id: 168463, grams: 150, kg: spinach}
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 120, kg: FOODON_03306811}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Naan", fdc_id: 171845, grams: 80, kg: naan, contains: [wheat, milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.4, kg: salt, note: "Estimate. Basis: usda_spinach, usda_chickpeas, usda_rate (salt_basis.csv)"}
+  - id: moong-khichdi
+    name: "Moong dal khichdi"
+    cuisine: South Asian
+    meal_types: [breakfast, lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 130, kg: white rice}
+      - {name: "Mung beans, cooked", fdc_id: 174257, grams: 130, kg: FOODON_03301275}
+      - {name: "Carrot", fdc_id: 170393, grams: 30, kg: carrot}
+      - {name: "Ginger", fdc_id: 169231, grams: 3, kg: ginger}
+      - {name: "Turmeric", fdc_id: 172231, grams: 1, kg: turmeric}
+      - {name: "Butter", fdc_id: 173430, grams: 8, kg: butter, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.3, kg: salt, note: "Estimate. Basis: usda_rice, usda_mung, usda_rate (salt_basis.csv)"}
+  - id: egg-curry-rice
+    name: "Egg curry with rice"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Boiled egg", fdc_id: 173424, grams: 100, kg: egg}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 120, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.1, kg: salt, note: "Estimate. Basis: usda_rate, usda_rice (salt_basis.csv)"}
+  - id: lamb-keema-peas-roti
+    name: "Lamb keema with peas and roti"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    cost_level: high
+    ingredients:
+      - {name: "Ground lamb, cooked", fdc_id: 172544, grams: 100, kg: lamb}
+      - {name: "Green peas, cooked", fdc_id: 170420, grams: 80, kg: green pea}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Roti (chapati)", fdc_id: 171844, grams: 80, kg: chapati, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_rate, usda_peas (salt_basis.csv)"}
+  - id: chicken-tikka-naan
+    name: "Chicken tikka with naan and cucumber"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 130, kg: chicken}
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 50, kg: yogurt, contains: [milk]}
+      - {name: "Paprika", fdc_id: 171329, grams: 2, kg: FOODON_03301223}
+      - {name: "Naan", fdc_id: 171845, grams: 90, kg: naan, contains: [wheat, milk]}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+      - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.4, kg: salt, note: "Estimate. Basis: usda_rate, fattoush (salt_basis.csv)"}
+  - id: vegetable-pulao-raita
+    name: "Vegetable pulao with raita"
+    cuisine: South Asian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 180, kg: white rice}
+      - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 120, kg: mixed vegetables}
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 100, kg: yogurt, contains: [milk]}
+      - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.5, kg: salt, note: "Estimate. Basis: usda_rice, usda_mixed_veg (salt_basis.csv)"}
+  - id: mango-lassi
+    name: "Mango lassi"
+    cuisine: South Asian
+    meal_types: [breakfast, snack]
+    tags: [vegetarian]
+    cost_level: medium
+    ingredients:
+      - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 150, kg: yogurt, contains: [milk]}
+      - {name: "Mango", fdc_id: 169910, grams: 120, kg: FOODON_00003538}
+      - {name: "Whole milk", fdc_id: 171265, grams: 80, kg: milk}
+      - {name: "Honey", fdc_id: 169640, grams: 5, kg: honey}
+
+  # ---- East and Southeast Asian --------------------------------------------------------------------------------------
+  - id: tofu-broccoli-rice
+    name: "Tofu and broccoli stir-fry with rice"
+    cuisine: Chinese
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Tofu, firm", fdc_id: 172475, grams: 150, kg: tofu, contains: [soybean]}
+      - {name: "Broccoli, cooked", fdc_id: 169967, grams: 150, kg: broccoli}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Garlic", fdc_id: 169230, grams: 4, kg: garlic}
+      - {name: "Ginger", fdc_id: 169231, grams: 4, kg: ginger}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 15, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sesame oil", fdc_id: 171016, grams: 5, kg: sesame oil, contains: [sesame]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 5, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 160, kg: white rice}
+  - id: chicken-bok-choy-noodles
+    name: "Chicken and bok choy noodles"
+    cuisine: Chinese
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Egg noodles, cooked", fdc_id: 169732, grams: 180, kg: egg noodle, contains: [wheat, egg]}
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 100, kg: chicken}
+      - {name: "Bok choy, cooked", fdc_id: 170391, grams: 100, kg: FOODON_00003895}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 50, kg: red bell pepper}
+      - {name: "Ginger", fdc_id: 169231, grams: 3, kg: ginger}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 15, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+  - id: beef-broccoli-rice
+    name: "Beef and broccoli with rice"
+    cuisine: Chinese
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Beef chuck, braised", fdc_id: 171204, grams: 90, kg: beef}
+      - {name: "Broccoli, cooked", fdc_id: 169967, grams: 150, kg: broccoli}
+      - {name: "Garlic", fdc_id: 169230, grams: 4, kg: garlic}
+      - {name: "Ginger", fdc_id: 169231, grams: 4, kg: ginger}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 15, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+  - id: egg-fried-rice
+    name: "Egg fried rice with peas"
+    cuisine: Chinese
+    meal_types: [breakfast, lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 200, kg: white rice}
+      - {name: "Scrambled eggs", fdc_id: 172187, grams: 80, kg: egg}
+      - {name: "Green peas, cooked", fdc_id: 170420, grams: 50, kg: green pea}
+      - {name: "Carrot", fdc_id: 170393, grams: 30, kg: carrot}
+      - {name: "Spring onion", fdc_id: 170005, grams: 15, kg: FOODON_00003697}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 12, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+  - id: ginger-cod-rice
+    name: "Steamed cod with ginger and rice"
+    cuisine: Chinese
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Cod, cooked", fdc_id: 171956, grams: 150, kg: cod, contains: [fish]}
+      - {name: "Ginger", fdc_id: 169231, grams: 5, kg: ginger}
+      - {name: "Spring onion", fdc_id: 170005, grams: 15, kg: FOODON_00003697}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 12, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sesame oil", fdc_id: 171016, grams: 3, kg: sesame oil, contains: [sesame]}
+      - {name: "Bok choy, cooked", fdc_id: 170391, grams: 120, kg: FOODON_00003895}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 160, kg: white rice}
+  - id: salmon-soy-honey-rice
+    name: "Soy and honey salmon with rice"
+    cuisine: Japanese
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: high
+    ingredients:
+      - {name: "Salmon, cooked", fdc_id: 175168, grams: 130, kg: salmon, contains: [fish]}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 15, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Honey", fdc_id: 169640, grams: 8, kg: honey}
+      - {name: "Ginger", fdc_id: 169231, grams: 3, kg: ginger}
+      - {name: "Bok choy, cooked", fdc_id: 170391, grams: 120, kg: FOODON_00003895}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+  - id: miso-tofu-soup-rice
+    name: "Miso soup with tofu, rice and cucumber"
+    cuisine: Japanese
+    meal_types: [breakfast, lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Miso paste", fdc_id: 172442, grams: 12, kg: miso, contains: [soybean, wheat]}
+      - {name: "Tofu, firm", fdc_id: 172475, grams: 100, kg: tofu, contains: [soybean]}
+      - {name: "Mushrooms", fdc_id: 169251, grams: 40, kg: mushroom}
+      - {name: "Spring onion", fdc_id: 170005, grams: 10, kg: FOODON_00003697}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+  - id: soba-edamame-bowl
+    name: "Soba noodle bowl with edamame"
+    cuisine: Japanese
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Soba noodles, cooked", fdc_id: 168907, grams: 200, kg: FOODON_03309979, contains: [wheat]}
+      - {name: "Edamame", fdc_id: 168411, grams: 100, kg: edamame, contains: [soybean]}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Spring onion", fdc_id: 170005, grams: 10, kg: FOODON_00003697}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 10, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sesame oil", fdc_id: 171016, grams: 5, kg: sesame oil, contains: [sesame]}
+  - id: bibimbap-style-bowl
+    name: "Rice bowl with beef, egg and vegetables (bibimbap style)"
+    cuisine: Korean
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 180, kg: white rice}
+      - {name: "Ground beef, cooked", fdc_id: 174033, grams: 70, kg: beef}
+      - {name: "Scrambled eggs", fdc_id: 172187, grams: 50, kg: egg}
+      - {name: "Spinach, cooked", fdc_id: 168463, grams: 60, kg: spinach}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Mung bean sprouts", fdc_id: 169137, grams: 50, kg: mung bean sprout}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 10, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sesame oil", fdc_id: 171016, grams: 5, kg: sesame oil, contains: [sesame]}
+  - id: vietnamese-chicken-noodle-salad
+    name: "Rice noodle salad with chicken"
+    cuisine: Vietnamese
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Rice noodles, cooked", fdc_id: 168914, grams: 180, kg: rice noodle}
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 100, kg: chicken}
+      - {name: "Green leaf lettuce", fdc_id: 169249, grams: 40, kg: lettuce}
+      - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 8, kg: FOODON_03000029}
+      - {name: "Lime juice", fdc_id: 168156, grams: 15, kg: lime juice}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 10, kg: soy sauce, contains: [soybean, wheat]}
+  - id: thai-coconut-chicken-curry
+    name: "Coconut chicken curry with rice"
+    cuisine: Thai
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 110, kg: chicken}
+      - {name: "Coconut milk", fdc_id: 170173, grams: 80, kg: coconut milk}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 50, kg: red bell pepper}
+      - {name: "Green beans, cooked", fdc_id: 169141, grams: 60, kg: FOODON_03305806}
+      - {name: "Ginger", fdc_id: 169231, grams: 3, kg: ginger}
+      - {name: "Curry powder", fdc_id: 170924, grams: 3, kg: curry powder}
+      - {name: "Basil", fdc_id: 172232, grams: 5, kg: FOODON_00003629}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.3, kg: salt, note: "Estimate. Basis: usda_rate, usda_green_beans, usda_rice (salt_basis.csv)"}
+  - id: tofu-squash-coconut-curry
+    name: "Tofu and squash coconut curry with rice"
+    cuisine: Thai
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Tofu, firm", fdc_id: 172475, grams: 130, kg: tofu, contains: [soybean]}
+      - {name: "Coconut milk", fdc_id: 170173, grams: 80, kg: coconut milk}
+      - {name: "Butternut squash, baked", fdc_id: 169296, grams: 100, kg: FOODON_00005354}
+      - {name: "Spinach, cooked", fdc_id: 168463, grams: 50, kg: spinach}
+      - {name: "Curry powder", fdc_id: 170924, grams: 4, kg: curry powder}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.7, kg: salt, note: "Estimate. Basis: usda_rate, usda_butternut, usda_spinach, usda_rice (salt_basis.csv)"}
+  - id: shrimp-rice-noodles
+    name: "Stir-fried rice noodles with shrimp"
+    cuisine: Thai
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: high
+    ingredients:
+      - {name: "Rice noodles, cooked", fdc_id: 168914, grams: 180, kg: rice noodle}
+      - {name: "Shrimp, cooked", fdc_id: 175180, grams: 100, kg: shrimp}
+      - {name: "Scrambled eggs", fdc_id: 172187, grams: 50, kg: egg}
+      - {name: "Mung bean sprouts", fdc_id: 169137, grams: 60, kg: mung bean sprout}
+      - {name: "Spring onion", fdc_id: 170005, grams: 15, kg: FOODON_00003697}
+      - {name: "Lime juice", fdc_id: 168156, grams: 15, kg: lime juice}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 12, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+  - id: tempeh-green-beans-rice
+    name: "Tempeh with green beans and rice"
+    cuisine: Indonesian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Tempeh, cooked", fdc_id: 172467, grams: 100, kg: tempeh, contains: [soybean]}
+      - {name: "Green beans, cooked", fdc_id: 169141, grams: 100, kg: FOODON_03305806}
+      - {name: "Garlic", fdc_id: 169230, grams: 4, kg: garlic}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 10, kg: soy sauce, contains: [soybean, wheat]}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 160, kg: white rice}
+  - id: gado-gado-style-salad
+    name: "Vegetables with tofu, egg and peanut sauce (gado-gado style)"
+    cuisine: Indonesian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Tofu, firm", fdc_id: 172475, grams: 80, kg: tofu, contains: [soybean]}
+      - {name: "Boiled egg", fdc_id: 173424, grams: 50, kg: egg}
+      - {name: "Cabbage, cooked", fdc_id: 169976, grams: 80, kg: cabbage}
+      - {name: "Green beans, cooked", fdc_id: 169141, grams: 80, kg: FOODON_03305806}
+      - {name: "Mung bean sprouts", fdc_id: 169137, grams: 50, kg: mung bean sprout}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 100, kg: potato}
+      - {name: "Peanut butter", fdc_id: 172470, grams: 25, kg: peanut butter, contains: [peanut]}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "Soy sauce, reduced sodium", fdc_id: 172473, grams: 8, kg: soy sauce, contains: [soybean, wheat]}
+
+  # ---- Latin American ------------------------------------------------------------------------------------------------
+  - id: rice-beans-plantain
+    name: "Black beans and rice with plantain"
+    cuisine: Caribbean
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Black beans, cooked", fdc_id: 173735, grams: 150, kg: black bean}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Plantain, boiled", fdc_id: 168216, grams: 100, kg: FOODON_00003784}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 30, kg: red bell pepper}
+      - {name: "Garlic", fdc_id: 169230, grams: 3, kg: garlic}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "Lime juice", fdc_id: 168156, grams: 5, kg: lime juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.4, kg: salt, note: "Estimate. Basis: usda_black_beans, usda_rice, usda_rate (salt_basis.csv)"}
+  - id: moqueca-cod
+    name: "Coconut fish stew with rice (moqueca style)"
+    cuisine: Brazilian
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Cod, cooked", fdc_id: 171956, grams: 130, kg: cod, contains: [fish]}
+      - {name: "Coconut milk", fdc_id: 170173, grams: 70, kg: coconut milk}
+      - {name: "Tomato", fdc_id: 170457, grams: 80, kg: FOODON_03301453}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 50, kg: red bell pepper}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 5, kg: FOODON_03000029}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 140, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.6, kg: salt, note: "Estimate. Basis: usda_rate, usda_rice (salt_basis.csv)"}
+  - id: chicken-tacos
+    name: "Chicken tacos"
+    cuisine: Mexican
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Corn tortillas", fdc_id: 173241, grams: 75, kg: FOODON_03307668}
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 100, kg: chicken}
+      - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
+      - {name: "Onion", fdc_id: 170000, grams: 15, kg: FOODON_03316347}
+      - {name: "Avocado", fdc_id: 171705, grams: 40, kg: avocado}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 5, kg: FOODON_03000029}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.2, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: fish-tacos
+    name: "Fish tacos with cabbage"
+    cuisine: Mexican
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Corn tortillas", fdc_id: 173241, grams: 75, kg: FOODON_03307668}
+      - {name: "Tilapia, cooked", fdc_id: 175177, grams: 110, kg: tilapia, contains: [fish]}
+      - {name: "Cabbage, raw", fdc_id: 169975, grams: 50, kg: cabbage}
+      - {name: "Sour cream", fdc_id: 171257, grams: 20, kg: sour cream, contains: [milk]}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 5, kg: FOODON_03000029}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.0, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: bean-cheese-burrito
+    name: "Bean and cheese burrito"
+    cuisine: Mexican
+    meal_types: [lunch, dinner]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Flour tortilla", fdc_id: 175037, grams: 70, kg: FOODON_03307668, contains: [wheat]}
+      - {name: "Pinto beans, cooked", fdc_id: 175200, grams: 120, kg: pinto bean}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 60, kg: white rice}
+      - {name: "Cheddar cheese", fdc_id: 173414, grams: 25, kg: cheddar cheese, contains: [milk]}
+      - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
+      - {name: "Green leaf lettuce", fdc_id: 169249, grams: 20, kg: lettuce}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: usda_pinto_beans, usda_rice (salt_basis.csv)"}
+  - id: chicken-burrito-bowl
+    name: "Chicken burrito bowl"
+    cuisine: Mexican
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 110, kg: chicken}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 130, kg: white rice}
+      - {name: "Black beans, cooked", fdc_id: 173735, grams: 90, kg: black bean}
+      - {name: "Sweetcorn, cooked", fdc_id: 169999, grams: 50, kg: FOODON_00003785}
+      - {name: "Avocado", fdc_id: 171705, grams: 40, kg: avocado}
+      - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.4, kg: salt, note: "Estimate. Basis: usda_rate, usda_rice, usda_black_beans, usda_corn (salt_basis.csv)"}
+  - id: huevos-rancheros
+    name: "Eggs with tortillas, beans and tomato (huevos rancheros)"
+    cuisine: Mexican
+    meal_types: [breakfast, lunch]
+    tags: [vegetarian]
+    cost_level: low
+    ingredients:
+      - {name: "Scrambled eggs", fdc_id: 172187, grams: 100, kg: egg}
+      - {name: "Corn tortillas", fdc_id: 173241, grams: 50, kg: FOODON_03307668}
+      - {name: "Black beans, cooked", fdc_id: 173735, grams: 80, kg: black bean}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 5, kg: FOODON_03000029}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.7, kg: salt, note: "Estimate. Basis: usda_rate, usda_black_beans (salt_basis.csv)"}
+  - id: picadillo-rice
+    name: "Beef picadillo with rice"
+    cuisine: Latin American
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Ground beef, cooked", fdc_id: 174033, grams: 90, kg: beef}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 80, kg: potato}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Green bell pepper", fdc_id: 170427, grams: 30, kg: green bell pepper}
+      - {name: "Raisins", fdc_id: 168165, grams: 10, kg: raisin}
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.4, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato, usda_rice (salt_basis.csv)"}
+  - id: quinoa-black-bean-salad
+    name: "Quinoa and black bean salad"
+    cuisine: Latin American
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Quinoa, cooked", fdc_id: 168917, grams: 170, kg: FOODON_00004188}
+      - {name: "Black beans, cooked", fdc_id: 173735, grams: 110, kg: black bean}
+      - {name: "Sweetcorn, cooked", fdc_id: 169999, grams: 60, kg: FOODON_00003785}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 40, kg: red bell pepper}
+      - {name: "Avocado", fdc_id: 171705, grams: 40, kg: avocado}
+      - {name: "Lime juice", fdc_id: 168156, grams: 15, kg: lime juice}
+      - {name: "Fresh coriander", fdc_id: 169997, grams: 5, kg: FOODON_03000029}
+      - {name: "Olive oil", fdc_id: 171413, grams: 8, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_rate, usda_black_beans, usda_corn (salt_basis.csv)"}
+  - id: peruvian-chicken-potatoes
+    name: "Roast chicken with potatoes and corn (Peruvian style)"
+    cuisine: Peruvian
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 120, kg: chicken}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 180, kg: potato}
+      - {name: "Sweetcorn, cooked", fdc_id: 169999, grams: 60, kg: FOODON_00003785}
+      - {name: "Green leaf lettuce", fdc_id: 169249, grams: 40, kg: lettuce}
+      - {name: "Lime juice", fdc_id: 168156, grams: 10, kg: lime juice}
+      - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.5, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato, usda_corn, fattoush (salt_basis.csv)"}
+  - id: andean-lentil-stew
+    name: "Lentil and sweet potato stew"
+    cuisine: Latin American
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Lentils, cooked", fdc_id: 172421, grams: 150, kg: lentil}
+      - {name: "Sweet potato, baked", fdc_id: 168483, grams: 120, kg: FOODON_00003445}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.2, kg: salt, note: "Estimate. Basis: usda_lentils, usda_sweet_potato, usda_rate (salt_basis.csv)"}
+  - id: tropical-fruit-bowl
+    name: "Papaya, pineapple and mango bowl"
+    cuisine: Latin American
+    meal_types: [breakfast, snack]
+    tags: [vegetarian, vegan]
+    cost_level: medium
+    ingredients:
+      - {name: "Papaya", fdc_id: 169926, grams: 120, kg: FOODON_00003540}
+      - {name: "Pineapple", fdc_id: 169124, grams: 100, kg: pineapple}
+      - {name: "Mango", fdc_id: 169910, grams: 80, kg: FOODON_00003538}
+      - {name: "Lime juice", fdc_id: 168156, grams: 5, kg: lime juice}
+
+  # ---- African (outside Egypt) ---------------------------------------------------------------------------------------
+  - id: jollof-rice-chicken
+    name: "Jollof rice with chicken"
+    cuisine: West African
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "White rice, cooked", fdc_id: 169757, grams: 200, kg: white rice}
+      - {name: "Tomato sauce", fdc_id: 169074, grams: 80, kg: tomato sauce}
+      - {name: "Red bell pepper", fdc_id: 170108, grams: 40, kg: red bell pepper}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 110, kg: chicken}
+      - {name: "Curry powder", fdc_id: 170924, grams: 1, kg: curry powder}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.1, kg: salt, note: "Estimate. Basis: usda_rice, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
+  - id: red-red-plantain
+    name: "Black-eyed pea stew with plantain (red red)"
+    cuisine: West African
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Black-eyed peas, cooked", fdc_id: 173759, grams: 160, kg: black-eyed pea}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 100, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 12, kg: sunflower oil}
+      - {name: "Plantain, boiled", fdc_id: 168216, grams: 130, kg: FOODON_00003784}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_black_eyed, usda_rate (salt_basis.csv)"}
+  - id: peanut-chicken-stew-millet
+    name: "Peanut and chicken stew with millet"
+    cuisine: West African
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Chicken thigh, braised", fdc_id: 172853, grams: 90, kg: chicken}
+      - {name: "Peanut butter", fdc_id: 172470, grams: 30, kg: peanut butter, contains: [peanut]}
+      - {name: "Sweet potato, baked", fdc_id: 168483, grams: 100, kg: FOODON_00003445}
+      - {name: "Collard greens, cooked", fdc_id: 170407, grams: 80, kg: collard greens}
+      - {name: "Canned tomatoes, no salt added", fdc_id: 170138, grams: 80, kg: FOODON_03301452}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Millet, cooked", fdc_id: 168871, grams: 140, kg: millet}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.1, kg: salt, note: "Estimate. Basis: usda_rate, usda_sweet_potato, usda_collards (salt_basis.csv)"}
+  - id: misir-wot-teff
+    name: "Spiced lentil stew with teff (misir wot)"
+    cuisine: Ethiopian
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Lentils, cooked", fdc_id: 172421, grams: 180, kg: lentil}
+      - {name: "Teff, cooked", fdc_id: 168918, grams: 150, kg: teff}
+      - {name: "Onion", fdc_id: 170000, grams: 50, kg: FOODON_03316347}
+      - {name: "Garlic", fdc_id: 169230, grams: 4, kg: garlic}
+      - {name: "Paprika", fdc_id: 171329, grams: 2, kg: FOODON_03301223}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.3, kg: salt, note: "Estimate. Basis: usda_lentils, usda_rate (salt_basis.csv)"}
+  - id: tilapia-greens-yam
+    name: "Tilapia with greens and yam"
+    cuisine: East African
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Tilapia, cooked", fdc_id: 175177, grams: 130, kg: tilapia, contains: [fish]}
+      - {name: "Collard greens, cooked", fdc_id: 170407, grams: 120, kg: collard greens}
+      - {name: "Yam, cooked", fdc_id: 170072, grams: 160, kg: yam}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 5, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.7, kg: salt, note: "Estimate. Basis: usda_rate, usda_collards, usda_yam (salt_basis.csv)"}
+  - id: chickpea-tagine-couscous
+    name: "Chickpea tagine with couscous"
+    cuisine: Moroccan
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Chickpeas, cooked", fdc_id: 173757, grams: 140, kg: FOODON_03306811}
+      - {name: "Carrot", fdc_id: 170393, grams: 60, kg: carrot}
+      - {name: "Sweet potato, baked", fdc_id: 168483, grams: 80, kg: FOODON_00003445}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Raisins", fdc_id: 168165, grams: 10, kg: raisin}
+      - {name: "Cinnamon", fdc_id: 171320, grams: 1, kg: cinnamon}
+      - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
+      - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
+      - {name: "Couscous, cooked", fdc_id: 169700, grams: 160, kg: couscous, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.9, kg: salt, note: "Estimate. Basis: usda_chickpeas, usda_rate, usda_sweet_potato (salt_basis.csv)"}
+
+  # ---- Northern and Eastern European ---------------------------------------------------------------------------------
+  - id: mackerel-beetroot-rye
+    name: "Mackerel with beetroot and rye bread"
+    cuisine: Nordic
+    meal_types: [lunch, dinner]
+    tags: [fish]
+    cost_level: medium
+    ingredients:
+      - {name: "Mackerel, cooked", fdc_id: 175120, grams: 90, kg: mackerel, contains: [fish]}
+      - {name: "Beetroot, cooked", fdc_id: 169146, grams: 100, kg: FOODON_03317254}
+      - {name: "Rye bread", fdc_id: 172684, grams: 60, kg: FOODON_00002214, contains: [wheat]}
+      - {name: "Green leaf lettuce", fdc_id: 169249, grams: 30, kg: lettuce}
+      - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.1, kg: salt, note: "Estimate. Basis: usda_rate, usda_beets (salt_basis.csv)"}
+  - id: borscht-rye
+    name: "Borscht with beef, sour cream and rye bread"
+    cuisine: Eastern European
+    meal_types: [lunch, dinner]
+    cost_level: medium
+    ingredients:
+      - {name: "Beetroot, cooked", fdc_id: 169146, grams: 150, kg: FOODON_03317254}
+      - {name: "Cabbage, cooked", fdc_id: 169976, grams: 60, kg: cabbage}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 80, kg: potato}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Beef chuck, braised", fdc_id: 171204, grams: 60, kg: beef}
+      - {name: "Sour cream", fdc_id: 171257, grams: 20, kg: sour cream, contains: [milk]}
+      - {name: "Rye bread", fdc_id: 172684, grams: 40, kg: FOODON_00002214, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.5, kg: salt, note: "Estimate. Basis: usda_beets, usda_cabbage, usda_rate, usda_potato (salt_basis.csv)"}
+  - id: buckwheat-mushrooms
+    name: "Buckwheat with mushrooms and onion"
+    cuisine: Eastern European
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Buckwheat, cooked", fdc_id: 170686, grams: 200, kg: buckwheat groat}
+      - {name: "Mushrooms", fdc_id: 169251, grams: 100, kg: mushroom}
+      - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
+      - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
+  - id: shepherds-pie
+    name: "Shepherd's pie"
+    cuisine: British
+    meal_types: [lunch, dinner]
+    cost_level: high
+    ingredients:
+      - {name: "Ground lamb, cooked", fdc_id: 172544, grams: 90, kg: lamb}
+      - {name: "Potatoes, boiled", fdc_id: 170440, grams: 220, kg: potato}
+      - {name: "Green peas, cooked", fdc_id: 170420, grams: 50, kg: green pea}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Butter", fdc_id: 173430, grams: 8, kg: butter, contains: [milk]}
+      - {name: "Whole milk", fdc_id: 171265, grams: 30, kg: milk}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_rate, usda_potato, usda_peas (salt_basis.csv)"}
+  - id: split-pea-soup-rye
+    name: "Split pea soup with rye bread"
+    cuisine: Nordic
+    meal_types: [lunch, dinner]
+    tags: [vegetarian, vegan]
+    cost_level: low
+    ingredients:
+      - {name: "Split peas, cooked", fdc_id: 172429, grams: 200, kg: split pea}
+      - {name: "Carrot", fdc_id: 170393, grams: 40, kg: carrot}
+      - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
+      - {name: "Celery", fdc_id: 169988, grams: 30, kg: celery}
+      - {name: "Sunflower oil", fdc_id: 171025, grams: 5, kg: sunflower oil}
+      - {name: "Rye bread", fdc_id: 172684, grams: 50, kg: FOODON_00002214, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_split_peas, usda_rate (salt_basis.csv)"}

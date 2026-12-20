@@ -272,11 +272,12 @@ def test_todays_meals_count_towards_the_daily_level(client: TestClient) -> None:
 
 
 def test_a_change_during_the_check_runs_everything_again(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    """FR39: the peanut meal would win; a peanut allergy saved while the checks run must stop it."""
+    """FR39: a peanut meal would win; a peanut allergy saved while the checks run must stop it."""
     from app.recommend.coordinator import Coordinator
 
     h = person(client, preferences={"like": ["peanut", "chicken"]})
-    assert ask(client, h)["meal"]["name"] == PEANUT_MEAL
+    winner = ask(client, h)["meal"]["name"]
+    assert "peanut" in winner.lower()
     rows("UPDATE recommendation SET created_at = now() - interval '9 days'")  # no variety penalty for the second ask
     original, calls = Coordinator.select, []
 
@@ -310,8 +311,8 @@ def test_a_change_during_the_check_runs_everything_again(client: TestClient, mon
 
     monkeypatch.setattr(Coordinator, "select", slow)
     rec = ask(client, h)
-    assert calls[0] == PEANUT_MEAL and len(calls) == 2
-    assert rec["status"] == "RELEASED" and rec["meal"]["name"] != PEANUT_MEAL
+    assert calls[0] == winner and len(calls) == 2
+    assert rec["status"] == "RELEASED" and "peanut" not in rec["meal"]["name"].lower()
     changed = rows("SELECT detail->'numbers' FROM safety_check WHERE recommendation_id = :r AND check_type = "
                    "'twin_version' AND result = 'UNRESOLVED'", r=rec["recommendation_id"])  # fmt: skip
     assert changed[0][0]["changed"] is True and changed[0][0]["current"] == rec["twin_version"]

@@ -6,6 +6,7 @@ import type { MealIn } from '@humantwin/api-client';
 import { MealForm } from '@/components/meal';
 import { Page, Txt } from '@/components/ui';
 import { duplicateQuestion } from '@/lib/meals';
+import { allergyQuestion } from '@/lib/photo';
 import { useAddMeal, useIdempotencyKey } from '@/lib/queries';
 
 export default function AddMealScreen() {
@@ -44,7 +45,8 @@ export default function AddMealScreen() {
       <MealForm
         submitLabel="Confirm meal"
         busy={add.isPending}
-        error={duplicate ? undefined : add.error?.message}
+        error={duplicate || allergyQuestion(add.error) ? undefined : add.error?.message}
+        question={allergyQuestion(add.error)}
         onSubmit={save}
       />
       {duplicate ? (

@@ -14,7 +14,8 @@ import asyncio
 import logging
 import uuid
 from datetime import UTC, datetime, timedelta
-from typing import Any, Literal, Self
+from decimal import Decimal
+from typing import Any, Literal, Self, cast
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field, model_validator
@@ -23,14 +24,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.analyzer.adapters import get_analyzer
 from app.analyzer.base import UNCERTAINTY_NOTE
-from app.analyzer.mapping import allergy_flags, catalogue_contains, with_chosen
+from app.analyzer.mapping import allergy_flags
 from app.auth.deps import DB, Me
 from app.common.errors import ApiError
 from app.common.idempotency import require_idempotency_key, run_once
 from app.core.config import get_settings
-from app.db.models import Allergy, Food, FoodItem, Meal, MealAnalysis
+from app.db.models import Food, FoodItem, Meal, MealAnalysis
 from app.jobs import queue
 from app.kg.bridge import get_allergens, get_kg
+from app.meals.allergy import CONFIRMED, ToCheck, catalogue_links, require_confirmation, typed_food, user_allergies
 from app.meals.router import (
     ERRORS,
     MealIn,
@@ -43,7 +45,6 @@ from app.meals.router import (
 )
 from app.media.quality import MAX_BYTES, check_photo
 from app.media.storage import StorageService
-from app.profile.router import health_profile
 from app.twin.service import Source, record_change
 
 router = APIRouter(prefix="/api/v1/photo-meals", tags=["photo meals"])
@@ -142,9 +143,6 @@ class PhotoItemIn(MealItemIn):
 class PhotoConfirmIn(MealIn):
     items: list[PhotoItemIn] = Field(min_length=1, max_length=30)  # type: ignore[assignment]
     decisions: list[CandidateDecision] = Field(default_factory=list)
-    allergy_confirmed: bool = Field(
-        False, description="The user has seen the allergy prompt for these foods and confirms them anyway"
-    )
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -173,17 +171,19 @@ async def _latest(db: AsyncSession, meal_id: uuid.UUID) -> MealAnalysis | None:
     return a
 
 
-async def _allergies(db: AsyncSession, user_id: uuid.UUID) -> tuple[str, list[str], list[str]]:
-    """(declared status, KG allergen groups, the names the user wrote, including ones the graph does not cover)."""
-    profile = await health_profile(db, user_id)
-    rows = (
-        await db.scalars(select(Allergy).where(Allergy.profile_id == profile.profile_id, Allergy.valid_to.is_(None)))
-    ).all()
-    return (
-        profile.allergies_declared,
-        sorted({a.kg_group for a in rows if a.kg_group}),
-        sorted({a.allergen for a in rows}),
-    )
+def _photo_items(
+    resolved: list[tuple[MealItemIn, Food, Decimal, str]],
+) -> list[tuple[PhotoItemIn, Food, Decimal, str]]:
+    return cast(list[tuple[PhotoItemIn, Food, Decimal, str]], resolved)
+
+
+def _kept(candidate: dict[str, Any], food: Food | None, links: dict[str, dict[str, str]]) -> ToCheck:
+    """A kept prediction: its own words and ingredients, plus those of the FDC record the user chose."""
+    known = dict(zip(candidate.get("contains_kg", []), candidate.get("contains", []), strict=False))
+    record = typed_food(food, links) if food else ToCheck("")
+    known |= dict(zip(record.contains_kg, record.contains, strict=True))
+    name = candidate["predicted_name"]
+    return ToCheck(name, list(known), list(known.values()), f"{name}, {record.words}")
 
 
 async def _expire_lost_job(db: AsyncSession, a: MealAnalysis) -> None:
@@ -205,7 +205,7 @@ async def _analysis_out(db: AsyncSession, user_id: uuid.UUID, a: MealAnalysis) -
     allergy: AllergyNote | None = None
     flags: dict[int, list[dict[str, Any]]] = {}
     if a.status == "done" and candidates:
-        declared, groups, allergens = await _allergies(db, user_id)
+        declared, groups, allergens = await user_allergies(db, user_id)
         kg = get_kg()
         if declared == "unknown":
             allergy = AllergyNote(
@@ -395,7 +395,7 @@ async def confirm(
     draft_id: uuid.UUID, body: PhotoConfirmIn, me: Me, db: DB, key: str = Depends(require_idempotency_key)
 ) -> MealSavedOut:
     """Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
-    Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+    Rejected candidates are excluded. If the user has any allergy on file, the request must carry
     `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
     which foods may contain an allergen, and which could not be checked.
     """
@@ -411,29 +411,17 @@ async def confirm(
         if not linked <= indexes or not {d.index for d in body.decisions} <= indexes:
             raise ApiError(422, "unknown_candidate", "An item refers to a candidate that this analysis did not list.")
         accepted = linked | {d.index for d in body.decisions if d.decision == "accepted"}
-        if a is not None and accepted and not body.allergy_confirmed:
-            # Asked whenever the user has an allergy, not only on a match: the graph never clears a predicted food
-            # (UNABLE_TO_CLEAR_ALLERGEN_RISK). Matches are checked again on the records the user chose.
-            _, groups, allergens = await _allergies(db, me.user_id)
-            if allergens:
-                kg = get_kg()
-                ids = [i.food_id for i in body.items if i.candidate_index is not None]
-                foods = (await db.scalars(select(Food).where(Food.food_id.in_(ids)))).all()
-                fdc = {f.food_id: f.source_id for f in foods}
-                chosen = {
-                    i.candidate_index: fdc.get(i.food_id, "") for i in body.items if i.candidate_index is not None
-                }
-                checked = with_chosen(candidates, chosen, await catalogue_contains(db))
-                flags = await asyncio.to_thread(allergy_flags, kg, checked, groups) if groups and kg.ok else {}
-                found = sorted({f["allergen"] for i, fl in flags.items() if i in accepted for f in fl})
-                rest = ", ".join(c["predicted_name"] for c in candidates if c["index"] in accepted - flags.keys())
-                message = f"Foods you kept may contain {', '.join(found)}. " if found else ""
-                if rest:
-                    message += f"Not checked for {', '.join(allergens)}: {rest}. "
-                raise ApiError(
-                    409, "allergy_confirmation_needed", message + "Have you checked that this is what you ate?"
-                )
         resolved = await _resolve_items(db, body)
+        # Asked whenever the user has an allergy, not only on a match: the graph never clears a food
+        # (UNABLE_TO_CLEAR_ALLERGEN_RISK). Kept predictions are checked with the record the user chose, and foods
+        # added by hand like typed ones.
+        links = await catalogue_links(db)
+        by_index = {c["index"]: c for c in candidates}
+        chosen = {i.candidate_index: f for i, f, _, _ in _photo_items(resolved) if i.candidate_index is not None}
+        foods = [_kept(by_index[n], chosen.get(n), links) for n in sorted(accepted)]
+        by_hand = {f.food_id: f for i, f, _, _ in _photo_items(resolved) if i.candidate_index is None}
+        foods += [typed_food(f, links) for f in by_hand.values()]
+        asked = await require_confirmation(db, me.user_id, foods, body.allergy_confirmed)
         if not body.confirm_new:
             await refuse_duplicate(db, me.user_id, body.meal_time, {i.food_id for i in body.items})
         meal.meal_time, meal.local_date, meal.meal_type = body.meal_time, body.meal_time.date(), body.meal_type
@@ -451,7 +439,8 @@ async def confirm(
                 "allergy_confirmed": body.allergy_confirmed,
                 "confirmed_at": datetime.now(UTC).isoformat(),
             }
-        state = await record_change(db, me.user_id, "Meal added from photo", [Source("meal", meal.meal_id)], force=True)
+        reason = "Meal added from photo" + (f" ({CONFIRMED})" if asked else "")
+        state = await record_change(db, me.user_id, reason, [Source("meal", meal.meal_id)], force=True)
         return MealSavedOut(twin_version=state.version if state else None, meal=await _meal_out(db, meal, food_items))
 
     return await run_once(

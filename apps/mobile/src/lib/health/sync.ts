@@ -31,6 +31,11 @@ export async function loadHealth(userId: string): Promise<HealthState> {
 }
 export const saveHealth = (userId: string, s: HealthState) => SecureStore.setItemAsync(key(userId), JSON.stringify(s));
 
+/** After the account is deleted: this phone forgets that it was connected. */
+export async function forgetHealth(userId: string) {
+  if (Platform.OS !== 'web') await SecureStore.deleteItemAsync(key(userId));
+}
+
 export function windowStart(state: HealthState, now: Date): Date {
   const days = state.lastSync ? LATER_DAYS : FIRST_DAYS;
   const gap = state.lastSync ? Math.ceil((now.getTime() - Date.parse(state.lastSync)) / 86_400_000) : 0;

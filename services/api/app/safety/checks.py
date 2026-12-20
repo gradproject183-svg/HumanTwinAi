@@ -20,8 +20,11 @@ Verdict = Literal["RELEASED", "WITHHELD", "NEEDS_INFORMATION", "INCOMPLETE"]
 OK = ("PASSED", "NOT_APPLICABLE")
 MAX_KG_MEDICINES = 10  # the graph's own limit per request
 MAX_KG_ITEMS = 30
-# FoodData Central values are for the food as recorded, mostly cooked without salt, and recipes do not list salt
-SALT_NOTE = "Salt added while cooking or at the table is not counted; with it, the real sodium is higher."
+# Recipe salt is estimated (docs/evaluation/recipe_salt.md). Foods a user logs are FDC records, mostly without salt.
+SALT_NOTE = (
+    "The salt in this recipe is an estimate. Salt you add yourself, here or to the meals you logged, is not counted, "
+    "so the real sodium can be higher."
+)
 WEIGHT_GOALS = ("weight_loss", "weight_maintenance")
 
 # Where the user can add what is missing (the app turns it into a button)

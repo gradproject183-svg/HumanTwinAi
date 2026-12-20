@@ -50,9 +50,14 @@ function PreferencesEditor({ saved }: { saved: Profile }) {
       <Card>
         <Txt variant="heading">Preferences</Txt>
         <Txt variant="caption">These only change the order of suitable meals.</Txt>
-        <ChipInput label="Foods I like" placeholder="e.g. koshari" items={prefs.like} onChange={set('like')} />
+        <ChipInput label="Foods I like" placeholder="e.g. pasta" items={prefs.like} onChange={set('like')} />
         <ChipInput label="Foods I don't like" placeholder="e.g. okra" items={prefs.dislike} onChange={set('dislike')} />
-        <ChipInput label="Cuisines" placeholder="e.g. Egyptian" items={prefs.cuisine} onChange={set('cuisine')} />
+        <ChipInput
+          label="Cuisines"
+          placeholder="e.g. Italian, Mexican"
+          items={prefs.cuisine}
+          onChange={set('cuisine')}
+        />
         <ChipInput
           label="Foods I can get easily"
           placeholder="e.g. lentils"

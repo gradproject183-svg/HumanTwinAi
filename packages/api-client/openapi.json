@@ -1217,6 +1217,22 @@
         "title": "DeclaredList",
         "type": "object"
       },
+      "DeleteAccountIn": {
+        "properties": {
+          "password": {
+            "description": "The account's password, asked again",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "DeleteAccountIn",
+        "type": "object"
+      },
       "DrugRef": {
         "properties": {
           "drug_id": {
@@ -2880,6 +2896,12 @@
       },
       "MealIn": {
         "properties": {
+          "allergy_confirmed": {
+            "default": false,
+            "description": "The user has seen the allergy question for these foods and confirms them anyway",
+            "title": "Allergy Confirmed",
+            "type": "boolean"
+          },
           "confirm_new": {
             "default": false,
             "description": "The user was told the same meal is already logged around this time and says it is another",
@@ -3718,7 +3740,7 @@
         "properties": {
           "allergy_confirmed": {
             "default": false,
-            "description": "The user has seen the allergy prompt for these foods and confirms them anyway",
+            "description": "The user has seen the allergy question for these foods and confirms them anyway",
             "title": "Allergy Confirmed",
             "type": "boolean"
           },
@@ -4102,6 +4124,87 @@
           "totals"
         ],
         "title": "PreviewOut",
+        "type": "object"
+      },
+      "PrivacyOut": {
+        "properties": {
+          "contact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who to ask about personal data, or null when the team has not set it",
+            "title": "Contact"
+          },
+          "draft_photo_hours": {
+            "description": "Photos of meals never confirmed are deleted after this",
+            "title": "Draft Photo Hours",
+            "type": "integer"
+          },
+          "photo_analysis": {
+            "description": "Where a meal photo is analysed",
+            "enum": [
+              "off",
+              "own_server",
+              "cloud"
+            ],
+            "title": "Photo Analysis",
+            "type": "string"
+          },
+          "photo_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The outside company that receives photos, if any",
+            "title": "Photo Provider"
+          },
+          "sentence_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The outside company that receives such sentences, if any",
+            "title": "Sentence Provider"
+          },
+          "sentence_reading": {
+            "description": "Where a quick-add sentence goes when the fixed rules cannot read it",
+            "enum": [
+              "off",
+              "own_server",
+              "cloud"
+            ],
+            "title": "Sentence Reading",
+            "type": "string"
+          },
+          "updated": {
+            "description": "Date of this version of the notice",
+            "title": "Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updated",
+          "photo_analysis",
+          "photo_provider",
+          "sentence_reading",
+          "sentence_provider",
+          "draft_photo_hours",
+          "contact"
+        ],
+        "title": "PrivacyOut",
         "type": "object"
       },
       "ProductOption": {
@@ -6597,6 +6700,86 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/account/delete": {
+      "post": {
+        "description": "Delete the signed-in account and everything recorded for it, now and for good. Needs the password again.\nA wrong password is 403, so the app does not treat it as an ended session.",
+        "operationId": "delete_account_api_v1_account_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Account",
+        "tags": [
+          "account"
+        ]
+      }
+    },
     "/api/v1/assistant/quick-add": {
       "post": {
         "description": "Understand a sentence: fixed rules, then the language model if one is set up. Saves nothing.\n\nThe model gets only the sentence. Every number it returns must be in the sentence, or nothing is proposed.",
@@ -8138,7 +8321,7 @@
         ]
       },
       "post": {
-        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The\nsame foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`.",
+        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.\nTwo questions may come first, and nothing is saved until they are answered: 409 allergy_confirmation_needed when\nthe user has any allergy on file (answer: `allergy_confirmed: true`), then 409 duplicate_meal when the same foods\nare already logged around this time (answer: `confirm_new: true`).",
         "operationId": "add_meal_api_v1_meals_post",
         "parameters": [
           {
@@ -8504,7 +8687,7 @@
         ]
       },
       "put": {
-        "description": "Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are\nrecalculated once and the twin gets a new version. A retry with the same key changes nothing.",
+        "description": "Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are\nrecalculated once and the twin gets a new version. A retry with the same key changes nothing. Foods that were not\nin the meal before need the allergy question answered, as when adding a meal (409 allergy_confirmation_needed).",
         "operationId": "correct_meal_api_v1_meals__meal_id__put",
         "parameters": [
           {
@@ -9713,7 +9896,7 @@
     },
     "/api/v1/photo-meals/{draft_id}/confirm": {
       "post": {
-        "description": "Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.\nRejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry\n`allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:\nwhich foods may contain an allergen, and which could not be checked.",
+        "description": "Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.\nRejected candidates are excluded. If the user has any allergy on file, the request must carry\n`allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:\nwhich foods may contain an allergen, and which could not be checked.",
         "operationId": "confirm_api_v1_photo_meals__draft_id__confirm_post",
         "parameters": [
           {
@@ -9823,6 +10006,28 @@
         "summary": "Confirm",
         "tags": [
           "photo meals"
+        ]
+      }
+    },
+    "/api/v1/privacy": {
+      "get": {
+        "description": "The facts of the privacy notice that depend on this server's settings. No sign-in needed.",
+        "operationId": "privacy_api_v1_privacy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Privacy",
+        "tags": [
+          "account"
         ]
       }
     },

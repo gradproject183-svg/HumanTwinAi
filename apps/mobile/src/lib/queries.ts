@@ -38,6 +38,11 @@ export const keys = {
   progress: ['progress'] as const,
 };
 
+/** Facts of the privacy notice that depend on the server's settings. Works signed out too. */
+export function usePrivacy() {
+  return useQuery({ queryKey: ['privacy'] as const, queryFn: async () => unwrap(await api.GET('/api/v1/privacy')) });
+}
+
 export function useProfile() {
   return useQuery({ queryKey: keys.profile, queryFn: async () => unwrap(await api.GET('/api/v1/profile')) });
 }

@@ -73,12 +73,15 @@ function Routes() {
         <Stack.Screen name="meals/add" options={{ title: 'Add a meal' }} />
         <Stack.Screen name="meals/photo" options={{ title: 'Meal from a photo' }} />
         <Stack.Screen name="meals/[id]" options={{ title: 'Meal' }} />
+        <Stack.Screen name="delete-account" options={{ title: 'Delete my account' }} />
         <Stack.Screen name="records/add" options={{ title: 'Add a record' }} />
         <Stack.Screen name="records/[id]" options={{ title: 'Record' }} />
         <Stack.Screen name="phone-health" options={{ title: 'Phone health data' }} />
         <Stack.Screen name="progress" options={{ title: 'Progress' }} />
         <Stack.Screen name="twin/history" options={{ title: 'Twin history' }} />
       </Stack.Protected>
+      {/* In a folder on purpose: a top-level "privacy" route became the landing page for signed-out people. */}
+      <Stack.Screen name="legal/privacy" options={{ title: 'Privacy' }} />
       <Stack.Screen name="connection" options={{ title: 'Connection' }} />
     </Stack>
   );

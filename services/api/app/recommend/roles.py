@@ -60,6 +60,8 @@ class CataloguePlanner:
             by_meal[r.catalogue_meal_id].append(r)
         out = []
         for m in meals:
+            if (m.tags or {}).get("retired"):
+                continue
             kg = {(x.get("ingredient"), x.get("kg_id")): x for x in (m.kg_ingredients or [])}
             items = []
             for r in by_meal.get(m.catalogue_meal_id, []):

@@ -7,6 +7,7 @@ import { MealForm, NutrientTable, SourceLink, StatusPill, TotalsSummary } from '
 import { PhotoPreview } from '@/components/photo';
 import { Card, Page, Txt } from '@/components/ui';
 import { draftFromMeal, mealClock, mealTypeLabel, describeNutrient } from '@/lib/meals';
+import { allergyQuestion } from '@/lib/photo';
 import { useCorrectMeal, useDeleteMeal, useIdempotencyKey, useMeal } from '@/lib/queries';
 import { colors, space } from '@/theme/tokens';
 
@@ -32,7 +33,8 @@ export default function MealScreen() {
           initial={{ meal_type: m.meal_type, when: new Date(m.meal_time), items: draftFromMeal(m) }}
           submitLabel="Save correction"
           busy={correct.isPending}
-          error={correct.error?.message}
+          error={allergyQuestion(correct.error) ? undefined : correct.error?.message}
+          question={allergyQuestion(correct.error)}
           onSubmit={async (body) => {
             const r = await correct.mutateAsync({ id: m.meal_id, body, key: idem.key }).catch(() => null);
             if (r) {

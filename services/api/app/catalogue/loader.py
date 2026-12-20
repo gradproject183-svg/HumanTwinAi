@@ -7,6 +7,8 @@ Usage (from services/api, with the .env loaded and FDC loaded first):
 A meal is loaded only if every ingredient's FDC id exists in `food` and every KG name (and each `contains` name)
 resolves to exactly one knowledge-graph entity. Otherwise the meal is rejected and the report says why; nothing is
 guessed. Loading is an upsert by the meal's id (slug), so catalogue_meal_ids stay stable for recommendations.
+A meal that the file no longer lists is retired: its row stays, because earlier suggestions and logged meals point to
+it, but it is never suggested or listed again. Putting it back in the file brings it back.
 """
 
 import argparse
@@ -33,7 +35,7 @@ class Report:
     rejected: list[Problem] = field(default_factory=list)
     aliases_loaded: int = 0
     aliases_rejected: list[str] = field(default_factory=list)
-    not_in_file: list[str] = field(default_factory=list)  # meals in the database that the file no longer lists
+    not_in_file: list[str] = field(default_factory=list)  # in the database, no longer in the file: retired
 
     def text(self) -> str:
         lines = [f"Meals loaded: {len(self.loaded)}", f"Meals rejected: {len(self.rejected)}"]
@@ -43,7 +45,7 @@ class Report:
         lines.append(f"Aliases loaded: {self.aliases_loaded}; rejected: {len(self.aliases_rejected)}")
         lines += [f"  - {a}" for a in self.aliases_rejected]
         if self.not_in_file:
-            lines.append(f"In the database but no longer in the file (left unchanged): {', '.join(self.not_in_file)}")
+            lines.append(f"Retired (kept for the history, never suggested): {', '.join(self.not_in_file)}")
         return "\n".join(lines)
 
 
@@ -130,7 +132,9 @@ async def load_aliases(db: AsyncSession, report: Report, path: Path = ALIASES_FI
     await db.flush()
 
 
-async def load_meals(db: AsyncSession, kg: KnowledgeGraph | None, report: Report, path: Path = MEALS_FILE) -> None:
+async def load_meals(
+    db: AsyncSession, kg: KnowledgeGraph | None, report: Report, path: Path = MEALS_FILE, *, retire: bool = False
+) -> None:
     entries, problems = read_meals(path)
     report.rejected += problems
     foods = await _food_ids(db, {str(i.fdc_id) for e in entries for i in e.ingredients})
@@ -175,8 +179,12 @@ async def load_meals(db: AsyncSession, kg: KnowledgeGraph | None, report: Report
             )
         report.loaded.append(entry.id)
     listed = {e.id for e in entries} | {p.meal for p in problems}
-    in_db = (await db.scalars(select(CatalogueMeal.slug).where(CatalogueMeal.slug.is_not(None)))).all()
-    report.not_in_file = sorted(s for s in in_db if s and s not in listed)
+    if retire:
+        for meal in (await db.scalars(select(CatalogueMeal).where(CatalogueMeal.slug.is_not(None)))).all():
+            if meal.slug and meal.slug not in listed:
+                meal.tags = {**(meal.tags or {}), "retired": True}
+                report.not_in_file.append(meal.slug)
+        report.not_in_file.sort()
     await db.flush()
 
 
@@ -185,7 +193,7 @@ async def load_all(
 ) -> Report:
     report = Report()
     await load_aliases(db, report, aliases)
-    await load_meals(db, kg, report, meals)
+    await load_meals(db, kg, report, meals, retire=True)
     return report
 
 

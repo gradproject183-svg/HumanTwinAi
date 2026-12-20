@@ -1,9 +1,11 @@
-import { useRouter } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { Pressable } from 'react-native';
 
 import { Button, Field, FormError } from '@/components/form';
-import { Screen } from '@/components/ui';
+import { Screen, Txt } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { colors, minTouch } from '@/theme/tokens';
 
 export default function SignUpScreen() {
   const { signUp } = useAuth();
@@ -52,6 +54,16 @@ export default function SignUpScreen() {
         value={password}
         onChangeText={setPassword}
       />
+      <Link href="/legal/privacy" asChild>
+        <Pressable
+          testID="privacy-link"
+          accessibilityRole="link"
+          style={{ minHeight: minTouch, justifyContent: 'center' }}>
+          <Txt variant="bodySmall" style={{ color: colors.twin }}>
+            Before you start: what the app stores about you, and how to delete it
+          </Txt>
+        </Pressable>
+      </Link>
       <FormError message={error} />
       <Button
         testID="sign-up"

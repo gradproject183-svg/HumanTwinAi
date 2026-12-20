@@ -21,6 +21,7 @@ from app.auth.deps import DB, Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key, run_once
 from app.db.models import Food, FoodItem, FoodPortion, Meal, User
+from app.meals.allergy import CONFIRMED, catalogue_links, require_confirmation, typed_food
 from app.media.storage import StorageService
 from app.nutrition.calculator import Item, summary
 from app.nutrition.intake import calc_items, current_meals, day_totals, items_by_meal
@@ -72,6 +73,9 @@ class MealItemsIn(BaseModel):
 class MealIn(MealItemsIn):
     meal_time: AwareDatetime = Field(description="When it was eaten, with the time-zone offset of the phone")
     meal_type: MealType | None = None
+    allergy_confirmed: bool = Field(
+        False, description="The user has seen the allergy question for these foods and confirms them anyway"
+    )
     confirm_new: bool = Field(
         False, description="The user was told the same meal is already logged around this time and says it is another"
     )
@@ -277,6 +281,14 @@ def _food_items(meal: Meal, resolved: list[tuple[MealItemIn, Food, Decimal, str]
     ]
 
 
+async def _allergy_check(db: AsyncSession, user_id: uuid.UUID, body: MealIn, foods: Sequence[Food]) -> str:
+    """Ask the allergy question for these foods (409) unless it was answered. Returns the note for the twin reason."""
+    distinct = list({f.food_id: f for f in foods}.values())
+    links = await catalogue_links(db) if distinct else {}
+    asked = await require_confirmation(db, user_id, [typed_food(f, links) for f in distinct], body.allergy_confirmed)
+    return f" ({CONFIRMED})" if asked else ""
+
+
 async def refuse_duplicate(db: AsyncSession, user_id: uuid.UUID, at: datetime, food_ids: set[uuid.UUID]) -> None:
     """The same foods already logged around this time: ask before counting them twice (alternative flow "Detect
     Duplicate Meal"). Grams may differ, since the same plate is often entered once by photo and once by hand."""
@@ -333,11 +345,14 @@ async def preview_meal(body: MealItemsIn, me: Me, db: DB) -> PreviewOut:
 
 @router.post("/meals", status_code=201, response_model=MealSavedOut, responses=ERRORS)
 async def add_meal(body: MealIn, me: Me, db: DB, key: str = Depends(require_idempotency_key)) -> MealSavedOut:
-    """Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The
-    same foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`."""
+    """Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+    Two questions may come first, and nothing is saved until they are answered: 409 allergy_confirmation_needed when
+    the user has any allergy on file (answer: `allergy_confirmed: true`), then 409 duplicate_meal when the same foods
+    are already logged around this time (answer: `confirm_new: true`)."""
 
     async def work() -> MealSavedOut:
         resolved = await _resolve_items(db, body)
+        note = await _allergy_check(db, me.user_id, body, [food for _, food, _, _ in resolved])
         if not body.confirm_new:
             await refuse_duplicate(db, me.user_id, body.meal_time, {i.food_id for i in body.items})
         meal = _new_meal(me.user_id, body, key)
@@ -345,7 +360,7 @@ async def add_meal(body: MealIn, me: Me, db: DB, key: str = Depends(require_idem
         await db.flush()
         food_items = _food_items(meal, resolved)
         db.add_all(food_items)
-        state = await record_change(db, me.user_id, "Meal added", [Source("meal", meal.meal_id)], force=True)
+        state = await record_change(db, me.user_id, f"Meal added{note}", [Source("meal", meal.meal_id)], force=True)
         return MealSavedOut(twin_version=state.version if state else None, meal=await _meal_out(db, meal, food_items))
 
     return await run_once(
@@ -409,7 +424,8 @@ async def correct_meal(
     meal_id: uuid.UUID, body: MealIn, me: Me, db: DB, key: str = Depends(require_idempotency_key)
 ) -> MealSavedOut:
     """Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are
-    recalculated once and the twin gets a new version. A retry with the same key changes nothing."""
+    recalculated once and the twin gets a new version. A retry with the same key changes nothing. Foods that were not
+    in the meal before need the allergy question answered, as when adding a meal (409 allergy_confirmation_needed)."""
 
     async def work() -> MealSavedOut:
         old = await _mine(db, me.user_id, meal_id)
@@ -418,6 +434,10 @@ async def correct_meal(
         if old.replaced_by is not None:
             raise ApiError(409, "already_replaced", "This meal was already corrected. Edit the newest one.")
         resolved = await _resolve_items(db, body)
+        before = {fi.food_id for fi in (await items_by_meal(db, [old.meal_id])).get(old.meal_id, [])}
+        note = await _allergy_check(
+            db, me.user_id, body, [food for _, food, _, _ in resolved if food.food_id not in before]
+        )
         new = _new_meal(me.user_id, body, key)
         new.source, new.photo_key = old.source, old.photo_key  # a corrected photo meal keeps its photo
         db.add(new)
@@ -426,7 +446,11 @@ async def correct_meal(
         db.add_all(food_items)
         old.replaced_by = new.meal_id
         state = await record_change(
-            db, me.user_id, "Meal corrected", [Source("meal", old.meal_id), Source("meal", new.meal_id)], force=True
+            db,
+            me.user_id,
+            f"Meal corrected{note}",
+            [Source("meal", old.meal_id), Source("meal", new.meal_id)],
+            force=True,
         )
         return MealSavedOut(twin_version=state.version if state else None, meal=await _meal_out(db, new, food_items))
 

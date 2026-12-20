@@ -4,6 +4,27 @@
  */
 
 export interface paths {
+    "/api/v1/account/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete Account
+         * @description Delete the signed-in account and everything recorded for it, now and for good. Needs the password again.
+         *     A wrong password is 403, so the app does not treat it as an ended session.
+         */
+        post: operations["delete_account_api_v1_account_delete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assistant/quick-add": {
         parameters: {
             query?: never;
@@ -348,8 +369,10 @@ export interface paths {
         put?: never;
         /**
          * Add Meal
-         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The
-         *     same foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`.
+         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+         *     Two questions may come first, and nothing is saved until they are answered: 409 allergy_confirmation_needed when
+         *     the user has any allergy on file (answer: `allergy_confirmed: true`), then 409 duplicate_meal when the same foods
+         *     are already logged around this time (answer: `confirm_new: true`).
          */
         post: operations["add_meal_api_v1_meals_post"];
         delete?: never;
@@ -393,7 +416,8 @@ export interface paths {
         /**
          * Correct Meal
          * @description Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are
-         *     recalculated once and the twin gets a new version. A retry with the same key changes nothing.
+         *     recalculated once and the twin gets a new version. A retry with the same key changes nothing. Foods that were not
+         *     in the meal before need the allergy question answered, as when adding a meal (409 allergy_confirmation_needed).
          */
         put: operations["correct_meal_api_v1_meals__meal_id__put"];
         post?: never;
@@ -594,11 +618,31 @@ export interface paths {
         /**
          * Confirm
          * @description Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
-         *     Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+         *     Rejected candidates are excluded. If the user has any allergy on file, the request must carry
          *     `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
          *     which foods may contain an allergen, and which could not be checked.
          */
         post: operations["confirm_api_v1_photo_meals__draft_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Privacy
+         * @description The facts of the privacy notice that depend on this server's settings. No sign-in needed.
+         */
+        get: operations["privacy_api_v1_privacy_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1349,6 +1393,14 @@ export interface components {
             /** Items */
             items?: string[];
         };
+        /** DeleteAccountIn */
+        DeleteAccountIn: {
+            /**
+             * Password
+             * @description The account's password, asked again
+             */
+            password: string;
+        };
         /** DrugRef */
         DrugRef: {
             /** Drug Id */
@@ -1976,6 +2028,12 @@ export interface components {
         /** MealIn */
         MealIn: {
             /**
+             * Allergy Confirmed
+             * @description The user has seen the allergy question for these foods and confirms them anyway
+             * @default false
+             */
+            allergy_confirmed: boolean;
+            /**
              * Confirm New
              * @description The user was told the same meal is already logged around this time and says it is another
              * @default false
@@ -2272,7 +2330,7 @@ export interface components {
         PhotoConfirmIn: {
             /**
              * Allergy Confirmed
-             * @description The user has seen the allergy prompt for these foods and confirms them anyway
+             * @description The user has seen the allergy question for these foods and confirms them anyway
              * @default false
              */
             allergy_confirmed: boolean;
@@ -2411,6 +2469,46 @@ export interface components {
             /** Items */
             items: components["schemas"]["MealItemOut"][];
             totals: components["schemas"]["TotalsOut"];
+        };
+        /** PrivacyOut */
+        PrivacyOut: {
+            /**
+             * Contact
+             * @description Who to ask about personal data, or null when the team has not set it
+             */
+            contact: string | null;
+            /**
+             * Draft Photo Hours
+             * @description Photos of meals never confirmed are deleted after this
+             */
+            draft_photo_hours: number;
+            /**
+             * Photo Analysis
+             * @description Where a meal photo is analysed
+             * @enum {string}
+             */
+            photo_analysis: "off" | "own_server" | "cloud";
+            /**
+             * Photo Provider
+             * @description The outside company that receives photos, if any
+             */
+            photo_provider: string | null;
+            /**
+             * Sentence Provider
+             * @description The outside company that receives such sentences, if any
+             */
+            sentence_provider: string | null;
+            /**
+             * Sentence Reading
+             * @description Where a quick-add sentence goes when the fixed rules cannot read it
+             * @enum {string}
+             */
+            sentence_reading: "off" | "own_server" | "cloud";
+            /**
+             * Updated
+             * @description Date of this version of the notice
+             */
+            updated: string;
         };
         /** ProductOption */
         ProductOption: {
@@ -3328,6 +3426,73 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    delete_account_api_v1_account_delete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     quick_add_api_v1_assistant_quick_add_post: {
         parameters: {
             query?: never;
@@ -5599,6 +5764,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    privacy_api_v1_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyOut"];
                 };
             };
         };

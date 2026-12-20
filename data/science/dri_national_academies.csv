@@ -1,0 +1,56 @@
+nutrient,kind,sex,age_min,age_max,lower,upper,unit,table,url,read_on
+fibre,AI,male,14,18,38,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,male,19,30,38,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,male,31,50,38,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,male,51,70,30,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,male,71,,30,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,female,14,18,26,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,female,19,30,25,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,female,31,50,25,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,female,51,70,21,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI,female,71,,21,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,male,14,18,52,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,male,19,30,56,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,male,31,50,56,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,male,51,70,56,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,male,71,,56,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,female,14,18,46,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,female,19,30,46,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,female,31,50,46,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,female,51,70,46,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,RDA,female,71,,46,,g/day,"Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,male,14,18,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,male,19,30,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,male,31,50,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,male,51,70,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,male,71,,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,male,14,18,3000,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,male,19,30,3400,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,male,31,50,3400,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,male,51,70,3400,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,male,71,,3400,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,female,14,18,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,female,19,30,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,female,31,50,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,female,51,70,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,AI,female,71,,1500,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,female,14,18,2300,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,female,19,30,2600,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,female,31,50,2600,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,female,51,70,2600,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+potassium,AI,female,71,,2600,,mg/day,"Recommended Dietary Allowances and Adequate Intakes, Elements (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,CDRR,male,14,18,,2300,mg/day,"Chronic Disease Risk Reduction Intakes (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,CDRR,male,19,,,2300,mg/day,"Chronic Disease Risk Reduction Intakes (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,CDRR,female,14,18,,2300,mg/day,"Chronic Disease Risk Reduction Intakes (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+sodium,CDRR,female,19,,,2300,mg/day,"Chronic Disease Risk Reduction Intakes (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fat,AMDR,any,4,18,25,35,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fat,AMDR,any,19,,20,35,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+carbohydrate,AMDR,any,4,18,45,65,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+carbohydrate,AMDR,any,19,,45,65,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,AMDR,any,4,18,10,30,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+protein,AMDR,any,19,,10,35,% of energy,"Acceptable Macronutrient Distribution Ranges (2019 report, Appendix J)",https://nap.nationalacademies.org/read/25353/chapter/28,2026-12-20
+fibre,AI_DENSITY,any,14,18,14,,g/1000 kcal,"Table 1, Dietary Reference Intakes for Total Fiber by Life Stage Group (Essential Guide, 2006)",https://nap.edu/read/11537/chapter/11,2026-12-20
+fibre,AI_DENSITY,any,19,30,14,,g/1000 kcal,"Table 1, Dietary Reference Intakes for Total Fiber by Life Stage Group (Essential Guide, 2006)",https://nap.edu/read/11537/chapter/11,2026-12-20
+fibre,AI_DENSITY,any,31,50,14,,g/1000 kcal,"Table 1, Dietary Reference Intakes for Total Fiber by Life Stage Group (Essential Guide, 2006)",https://nap.edu/read/11537/chapter/11,2026-12-20
+fibre,AI_DENSITY,any,51,70,14,,g/1000 kcal,"Table 1, Dietary Reference Intakes for Total Fiber by Life Stage Group (Essential Guide, 2006)",https://nap.edu/read/11537/chapter/11,2026-12-20
+fibre,AI_DENSITY,any,71,,14,,g/1000 kcal,"Table 1, Dietary Reference Intakes for Total Fiber by Life Stage Group (Essential Guide, 2006)",https://nap.edu/read/11537/chapter/11,2026-12-20

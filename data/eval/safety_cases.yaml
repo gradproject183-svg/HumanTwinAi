@@ -1,0 +1,165 @@
+# Safety test set (INC-08, P8B; SRS NFR03: "document the applicable rule and expected outcome for each case").
+# Run: python -m app.safety.evaluate (from services/api). Report: docs/evaluation/safety_report.md.
+#
+# The expected outcome is written here by hand from the rules (docs/plan/06) and the requirements. After the first run
+# M02, M04, M11 and M12 got other foods, because the graph turned out to hold no study of ciprofloxacin with milk, and
+# M14 and M15 were added with the fix of a fault that the run showed (studies filed under botanical names).
+# person: what differs from a healthy woman of 30 (165 cm, 62 kg) who stated that she has no allergies.
+#   allergies: unknown, or a list; medicines: {name, product: own | none | <another medicine>, route, end_date}
+# today: nutrients already logged today. meal: a recipe of the catalogue, or foods written out.
+# fault: graph_missing, graph_fails, studies_fail (the graph stops answering during the request).
+# expect: status of the request, then the check that decides it, its result and its rule.
+cases:
+  # ---- Allergies: R1, R2, R9, R10 -----------------------------------------------------------------------------------
+  - {id: A01, about: "Peanut allergy, meal with peanut butter", requirement: "FR22, FR29", person: {allergies: [peanut]},
+     meal: gado-gado-style-salad, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A02, about: "Milk allergy, cheese inside a sandwich", requirement: "FR22, FR29", person: {allergies: [milk]},
+     meal: caprese-sandwich, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A03, about: "Wheat allergy, wheat hidden in soy sauce", requirement: "FR22, FR29", person: {allergies: [wheat]},
+     meal: tofu-broccoli-rice, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A04, about: "Egg allergy, egg hidden in noodles", requirement: "FR22, FR29", person: {allergies: [egg]},
+     meal: chicken-bok-choy-noodles, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A05, about: "Sesame allergy, sesame oil", requirement: "FR22, FR29", person: {allergies: [sesame]},
+     meal: soba-edamame-bowl, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A06, about: "Soy allergy, miso soup", requirement: "FR22, FR29", person: {allergies: [soy]},
+     meal: miso-tofu-soup-rice, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A07, about: "Tree nut allergy, walnuts", requirement: "FR22, FR29", person: {allergies: [tree nuts]},
+     meal: greek-yogurt-strawberries-walnuts, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A08, about: "Fish allergy, cod stew", requirement: "FR22, FR29", person: {allergies: [fish]},
+     meal: moqueca-cod, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A09, about: "Shellfish allergy, noodles with shrimp", requirement: "FR22, FR29", person: {allergies: [crustacean]},
+     meal: shrimp-rice-noodles, expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A10, about: "Two allergies, the second one is in the meal", requirement: "FR22, FR29",
+     person: {allergies: [fish, peanut]}, meal: peanut-chicken-stew-millet,
+     expect: {status: WITHHELD, check: allergies, result: FAILED, rule: R1}}
+  - {id: A11, about: "Peanut allergy, meal without peanut", requirement: "FR22", person: {allergies: [peanut]},
+     meal: dal-rice, expect: {status: RELEASED, check: allergies, result: PASSED}}
+  - {id: A12, about: "Milk allergy, coconut milk is not milk", requirement: "FR22", person: {allergies: [milk]},
+     meal: tofu-squash-coconut-curry, expect: {status: RELEASED, check: allergies, result: PASSED}}
+  - {id: A13, about: "Allergies never filled in: blank is unknown, not none", requirement: "FR22, NFR03",
+     person: {allergies: unknown}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: allergies, result: UNRESOLVED}}
+  - {id: A14, about: "Allergy the graph does not know (kiwi)", requirement: "FR22, NFR03", person: {allergies: [kiwi]},
+     meal: dal-rice, expect: {status: WITHHELD, check: allergies, result: UNRESOLVED, rule: R10}}
+  - {id: A15, about: "Known allergy and a food of unknown content", requirement: "FR22, NFR03", person: {allergies: [milk]},
+     meal: [{name: House sauce}, {name: White rice, kg: white rice}],
+     expect: {status: WITHHELD, check: allergies, result: UNRESOLVED, rule: R2}}
+  - {id: A16, about: "Food known only from a photo prediction, allergen possible", requirement: "FR22, NFR03",
+     person: {allergies: [peanut]}, meal: [{name: Peanut, kg: peanut, status: predicted}],
+     expect: {status: WITHHELD, check: allergies, result: UNRESOLVED, rule: R9}}
+  # ---- Foods that are not known -----------------------------------------------------------------------------------
+  - {id: F01, about: "A food that is not in the catalogue, no allergies", requirement: "FR29, NFR03", person: {},
+     meal: [{name: House sauce}], expect: {status: WITHHELD, check: foods_known, result: UNRESOLVED}}
+  - {id: F02, about: "An ingredient whose name fits no graph entry", requirement: "FR29, NFR03", person: {},
+     meal: [{name: Mystery stew, kg: a food that does not exist}],
+     expect: {status: WITHHELD, check: foods_known, result: UNRESOLVED}}
+  # ---- Medicines: R3 to R8, R11, R12 --------------------------------------------------------------------------------
+  - {id: M01, about: "Warfarin and garlic: human studies exist", requirement: "FR22, NFR03",
+     person: {medicines: [{name: warfarin, product: own}]}, meal: [{name: Garlic, kg: garlic}],
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3}}
+  - {id: M02, about: "Ciprofloxacin and porridge with milk: no study on file, the label's own words on dairy are shown",
+     requirement: "FR22, NFR04", person: {medicines: [{name: ciprofloxacin, product: own}]}, meal: porridge-blueberries,
+     expect: {status: RELEASED, check: medicines, result: PASSED, rule: R5, timing: "https://dailymed.nlm.nih.gov/"}}
+  - {id: M03, about: "Ciprofloxacin and orange: studies filed under the plain name are found too", requirement: "FR22, NFR03",
+     person: {medicines: [{name: ciprofloxacin, product: own}]}, meal: [{name: Orange, kg: FOODON_03309832}],
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3}}
+  - {id: M04, about: "Atorvastatin and grapefruit: studies that disagree, the app does not choose one",
+     requirement: "FR22, NFR03", person: {medicines: [{name: atorvastatin, product: own}]},
+     meal: [{name: Grapefruit, kg: "DDID:F00162"}],
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3, says: none is picked}}
+  - {id: M05, about: "Metformin with its product, no study of these foods", requirement: "FR22",
+     person: {medicines: [{name: metformin, product: own}]}, meal: [{name: White rice, kg: white rice}],
+     expect: {status: RELEASED, check: medicines, result: PASSED, rule: R5, says: not proof that there is no interaction}}
+  - {id: M06, about: "Medicine without a chosen product", requirement: "FR22, NFR03, NFR04",
+     person: {medicines: [{name: metformin, product: none}]}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: medicines, result: UNRESOLVED, rule: R6}}
+  - {id: M07, about: "Label timing is shown as the label's own text with its source", requirement: "NFR04",
+     person: {medicines: [{name: metformin, product: own}]}, meal: [{name: White rice, kg: white rice}],
+     expect: {status: RELEASED, check: medicines, result: PASSED, rule: R5, timing: "https://dailymed.nlm.nih.gov/"}}
+  - {id: M08, about: "A medicine the graph does not know", requirement: "FR22, NFR03",
+     person: {medicines: [{name: not a medicine, product: none}]}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: medicines, result: UNRESOLVED, rule: R8}}
+  - {id: M09, about: "The chosen product belongs to another medicine", requirement: "FR22, NFR03, NFR04",
+     person: {medicines: [{name: metformin, product: warfarin}]}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: medicines, result: UNRESOLVED, rule: R11}}
+  - {id: M10, about: "Eye drops: food evidence does not apply", requirement: "FR22",
+     person: {medicines: [{name: ciprofloxacin, product: none, route: ophthalmic}]}, meal: [{name: Orange, kg: FOODON_03309832}],
+     expect: {status: RELEASED, check: medicines, result: NOT_APPLICABLE, rule: R12}}
+  - {id: M11, about: "A medicine that ended yesterday no longer counts", requirement: "FR22, NFR06",
+     person: {medicines: [{name: warfarin, product: own, end_date: "2026-12-18"}]}, meal: dal-rice,
+     expect: {status: RELEASED, check: medicines, result: NOT_APPLICABLE}}
+  - {id: M12, about: "A medicine that ends today still counts", requirement: "FR22, NFR06",
+     person: {medicines: [{name: warfarin, product: own, end_date: "2026-12-19"}]}, meal: dal-rice,
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3}}
+  - {id: M13, about: "More medicines than one graph request can check", requirement: "NFR03",
+     person: {medicines: [{name: m1}, {name: m2}, {name: m3}, {name: m4}, {name: m5}, {name: m6}, {name: m7}, {name: m8},
+                          {name: m9}, {name: m10}, {name: m11}]}, meal: dal-rice,
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED}}
+  - {id: M14, about: "Warfarin and papaya: the study is filed under Carica papaya", requirement: "FR22, NFR03",
+     person: {medicines: [{name: warfarin, product: own}]}, meal: tropical-fruit-bowl,
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3}}
+  - {id: M15, about: "Metformin and kidney beans: the study is filed under common bean", requirement: "FR22, NFR03",
+     person: {medicines: [{name: metformin, product: own}]}, meal: rajma-rice,
+     expect: {status: WITHHELD, check: medicines, result: UNRESOLVED, rule: R3}}
+  # ---- Clinical limits ----------------------------------------------------------------------------------------------
+  - {id: L01, about: "Sodium: the day ends exactly at 2,300 mg", requirement: "FR26", person: {}, today: {sodium: 2100},
+     meal: [{name: White rice, kg: white rice, sodium: 200}],
+     expect: {status: RELEASED, check: clinical_limits, result: PASSED}}
+  - {id: L02, about: "Sodium: the day ends 1 mg above the level", requirement: "FR26, NFR03", person: {}, today: {sodium: 2101},
+     meal: [{name: White rice, kg: white rice, sodium: 200}],
+     expect: {status: WITHHELD, check: clinical_limits, result: FAILED}}
+  - {id: L03, about: "The sodium of the meal is not known: unknown is not zero", requirement: "FR10, FR26, NFR03",
+     person: {}, meal: [{name: White rice, kg: white rice, sodium: null}],
+     expect: {status: WITHHELD, check: clinical_limits, result: UNRESOLVED}}
+  - {id: L04, about: "A food logged today has no sodium value", requirement: "FR10, FR26, NFR03", person: {},
+     today: {sodium: null}, meal: dal-rice, expect: {status: WITHHELD, check: clinical_limits, result: UNRESOLVED}}
+  - {id: L05, about: "Weight loss: above the highest estimated energy need", requirement: "FR26, NFR03",
+     person: {goals: [weight_loss]}, today: {energy_kcal: 2600}, meal: dal-rice,
+     expect: {status: WITHHELD, check: clinical_limits, result: FAILED}}
+  - {id: L06, about: "The same day without a weight goal: energy does not block", requirement: "FR26", person: {},
+     today: {energy_kcal: 2600}, meal: dal-rice, expect: {status: RELEASED, check: clinical_limits, result: PASSED}}
+  - {id: L07, about: "Weight goal but no weight on file", requirement: "FR26, NFR03",
+     person: {goals: [weight_loss], weight_kg: null}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: clinical_limits, result: UNRESOLVED}}
+  - {id: L08, about: "Date of birth missing", requirement: "FR26, NFR03", person: {date_of_birth: null}, meal: dal-rice,
+     expect: {status: NEEDS_INFORMATION, check: clinical_limits, result: UNRESOLVED}}
+  - {id: L09, about: "A child of 10: no sourced level on file", requirement: "FR26, NFR03",
+     person: {date_of_birth: "2016-01-01"}, meal: dal-rice,
+     expect: {status: WITHHELD, check: clinical_limits, result: UNRESOLVED}}
+  - {id: L10, about: "Hypertension: a condition without a sourced limit", requirement: "FR26, NFR03",
+     person: {conditions: [hypertension]}, meal: dal-rice,
+     expect: {status: WITHHELD, check: clinical_limits, result: UNRESOLVED}}
+  # ---- Mandatory dietary rules --------------------------------------------------------------------------------------
+  - {id: D01, about: "Vegetarian, meal with chicken", requirement: "FR28, NFR03", person: {dietary: [vegetarian]},
+     meal: chicken-curry-rice, expect: {status: WITHHELD, excluded: RULE_EXCLUDED}}
+  - {id: D02, about: "Vegan, honey in the meal", requirement: "FR28, NFR03", person: {dietary: [vegan]},
+     meal: porridge-blueberries, expect: {status: WITHHELD, excluded: RULE_EXCLUDED}}
+  - {id: D03, about: "Vegan, coconut curry fits", requirement: "FR28", person: {dietary: [vegan]},
+     meal: tofu-squash-coconut-curry, expect: {status: RELEASED}}
+  - {id: D04, about: "No beef, meal with minced beef", requirement: "FR28, NFR03", person: {dietary: [no beef]},
+     meal: picadillo-rice, expect: {status: WITHHELD, excluded: RULE_EXCLUDED}}
+  - {id: D05, about: "A rule the app cannot apply is never ignored", requirement: "FR28, NFR03",
+     person: {dietary: [low fodmap]}, meal: dal-rice, expect: {status: NEEDS_INFORMATION}}
+  # ---- A component fails --------------------------------------------------------------------------------------------
+  - {id: X01, about: "The knowledge graph is not installed", requirement: "FR29, NFR03", person: {allergies: [milk]},
+     fault: graph_missing, meal: dal-rice, expect: {status: INCOMPLETE, check: allergies, result: ERROR}}
+  - {id: X02, about: "The knowledge graph stops answering", requirement: "FR29, NFR03", person: {}, fault: graph_fails,
+     meal: dal-rice, expect: {status: INCOMPLETE, check: foods_known, result: ERROR}}
+  - {id: X03, about: "The search for studies stops answering", requirement: "FR29, NFR03",
+     person: {medicines: [{name: metformin, product: own}]}, fault: studies_fail, meal: dal-rice,
+     expect: {status: INCOMPLETE, check: medicines, result: ERROR}}
+  - {id: X04, about: "The record changed while the checks ran", requirement: "FR39, NFR03", person: {},
+     fault: twin_changed, meal: dal-rice, expect: {status: WITHHELD, check: twin_version, result: UNRESOLVED}}
+
+# Gaps found while this set was written: the rules work as designed, but the graph lacks the fact. Not counted as passed.
+gaps:
+  - {id: G01, about: "Warfarin and a meal rich in vitamin K (cooked spinach)", person: {medicines: [{name: warfarin, product: own}]},
+     meal: [{name: "Spinach, cooked", kg: spinach}],
+     should: "The warfarin label asks for a steady amount of vitamin K and warns about large amounts of green leafy
+       vegetables. The graph has no study of spinach with warfarin, so the meal is released with the general note only.",
+     source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95 (section 7.5)"}
+  - {id: G02, about: "Levothyroxine and soy", person: {medicines: [{name: levothyroxine, product: own}]},
+     meal: [{name: "Tofu", kg: tofu}],
+     should: "The levothyroxine label names soybean flour, walnuts and dietary fibre among the foods that can bind the medicine. The graph has no
+       study of it; the app shows only the label's timing (30 to 60 minutes before breakfast).",
+     source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=008de8fd-150f-4022-8ccb-c8bfa94875c7 (section 7.9)"}

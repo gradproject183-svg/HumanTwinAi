@@ -1,8 +1,12 @@
-"""The curated data files in data/catalogue: meals.yaml (the meal catalogue) and food_aliases.csv (food names)."""
+"""The curated data files in data/catalogue: meals.yaml (the meal catalogue), food_aliases.csv (food names) and
+reviews.csv (who approved which recipe; written by app.catalogue.review)."""
 
 import csv
+import hashlib
+import json
+from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -13,6 +17,8 @@ from app.db.models.enums import ALIAS_LANGUAGES, COST_LEVELS, MEAL_TYPES
 CATALOGUE_DIR = REPO_ROOT / "data" / "catalogue"
 MEALS_FILE = CATALOGUE_DIR / "meals.yaml"
 ALIASES_FILE = CATALOGUE_DIR / "food_aliases.csv"
+REVIEWS_FILE = CATALOGUE_DIR / "reviews.csv"
+DECISIONS = ("approve", "change", "reject")
 SUBSET_EXTRA = REPO_ROOT / "data" / "fdc" / "subset_extra.txt"
 
 
@@ -74,13 +80,49 @@ class AliasRow(BaseModel):
         return v
 
 
+class Review(BaseModel):
+    """One person's decision on one recipe, as it was then."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    meal_id: str
+    code: str
+    decision: Literal["approve", "change", "reject"]
+    reviewer: str = Field(min_length=1, max_length=200)
+    role: str = Field(min_length=1, max_length=200)
+    reviewed_on: date
+    comment: str = Field(default="", max_length=2000)
+
+
+REVIEW_FIELDS = list(Review.model_fields)
+
+
 class Problem(BaseModel):
     meal: str
     reasons: list[str]
 
 
-def read_meals(path: Path = MEALS_FILE) -> tuple[list[CatalogueEntry], list[Problem]]:
-    """Parse the YAML. Entries that are malformed are returned as problems, not raised."""
+def fingerprint(entry: CatalogueEntry) -> str:
+    """A short code for everything a reviewer judges. It changes when the recipe does, which ends the approval."""
+    judged = [entry.name, sorted(entry.meal_types), [
+        [i.name, i.fdc_id, i.grams, i.kg, sorted(i.contains)] for i in entry.ingredients
+    ]]  # fmt: skip
+    return hashlib.sha256(json.dumps(judged, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def read_reviews(path: Path = REVIEWS_FILE) -> list[Review]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as fh:
+        return [Review.model_validate(row) for row in csv.DictReader(fh)]
+
+
+def read_meals(path: Path = MEALS_FILE, reviews: Path = REVIEWS_FILE) -> tuple[list[CatalogueEntry], list[Problem]]:
+    """Parse the YAML. Entries that are malformed are returned as problems, not raised.
+
+    A recipe is reviewed when its newest decision in reviews.csv is an approval of this exact version.
+    """
+    latest = {r.meal_id: r for r in read_reviews(reviews)}
     doc: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     defaults = doc.get("defaults") or {}
     entries: list[CatalogueEntry] = []
@@ -98,6 +140,9 @@ def read_meals(path: Path = MEALS_FILE) -> tuple[list[CatalogueEntry], list[Prob
             problems.append(Problem(meal=entry.id, reasons=["duplicate id"]))
             continue
         seen.add(entry.id)
+        decision = latest.get(entry.id)
+        if decision and decision.decision == "approve" and decision.code == fingerprint(entry):
+            entry.reviewed = True
         entries.append(entry)
     return entries, problems
 

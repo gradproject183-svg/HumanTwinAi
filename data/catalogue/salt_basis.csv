@@ -1,0 +1,48 @@
+basis,kind,sodium_mg_per_100g,low,high,description,source
+ful,measured,494.4,272,960,"Foul moudamas: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+falafel,measured,620,520,760,"Falafel: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+molokhia,measured,405.6,280,668,"Yakhnet mloukhie: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+kousa_mahshi,measured,460.8,280,704,"Koussa mihchi: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+sayadeya,measured,460,320,600,"Sayadieh: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+baba_ghanoug,measured,346.4,252,480,"Baba ghanouj: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+moussaka,measured,451.2,240,760,"Mousaka batinjen: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+bamya,measured,400,280,600,"Yakhnet bemieh: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+hummus,measured,328,240,400,"Hummus bi tahini: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+shawarma_chicken,measured,444.8,320,560,"Shawarma djeij: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+kofta,measured,428,320,500,"Kafta w batata, nearest measured dish: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+fattoush,measured,292,120,520,"Fattoush, nearest measured salad: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+usda_rice,usda,382,,,"White rice, cooked, with salt; SR28 20545, 1 data point",https://fdc.nal.usda.gov/
+usda_pasta,usda,131,,,"Pasta, cooked, with added salt; SR28 20521, mean of 5 data points",https://fdc.nal.usda.gov/
+usda_lentils,usda,238,,,"Lentils, cooked, with salt; SR28 16370, calculated by USDA",https://fdc.nal.usda.gov/
+usda_chickpeas,usda,243,,,"Chickpeas, cooked, with salt; SR28 16357, calculated by USDA",https://fdc.nal.usda.gov/
+usda_fava,usda,241,,,"Broad beans, cooked, with salt; SR28 16353, calculated by USDA",https://fdc.nal.usda.gov/
+usda_jute,usda,247,,,"Jute leaves, cooked, with salt; SR28 11789, calculated by USDA",https://fdc.nal.usda.gov/
+usda_mixed_veg,usda,271,,,"Mixed vegetables, cooked, with salt; SR28 11894, calculated by USDA",https://fdc.nal.usda.gov/
+usda_tomato_sauce,usda,474,,,"Tomato sauce, canned (regular); SR28 11549, mean of 12 data points",https://fdc.nal.usda.gov/
+usda_tuna,usda,247,,,"Tuna, canned in water, drained (regular); SR28 15121, mean of 24 data points",https://fdc.nal.usda.gov/
+usda_rate,rate,,,,"USDA adds 236 mg of sodium (0.6 g of salt) per 100 g in its calculated ""with salt"" records; used here for foods with no such record",https://fdc.nal.usda.gov/
+usda_potato,usda,241,,,"Potatoes, boiled, with salt; SR28 11833, calculated by USDA",https://fdc.nal.usda.gov/
+usda_sweet_potato,usda,246,,,"Sweet potato, baked, with salt; SR28 11875, calculated by USDA",https://fdc.nal.usda.gov/
+usda_green_beans,usda,239,,,"Green beans, cooked, with salt; SR28 11723, calculated by USDA",https://fdc.nal.usda.gov/
+usda_peas,usda,239,,,"Green peas, cooked, with salt; SR28 11811, calculated by USDA",https://fdc.nal.usda.gov/
+usda_kidney_beans,usda,238,,,"Kidney beans, cooked, with salt; SR28 16328, calculated by USDA",https://fdc.nal.usda.gov/
+usda_black_beans,usda,237,,,"Black beans, cooked, with salt; SR28 16315, calculated by USDA",https://fdc.nal.usda.gov/
+usda_spinach,usda,306,,,"Spinach, cooked, with salt; SR28 11854, calculated by USDA",https://fdc.nal.usda.gov/
+usda_white_beans,usda,242,,,"White beans, cooked, with salt; SR28 16350, calculated by USDA",https://fdc.nal.usda.gov/
+usda_zucchini,usda,239,,,"Zucchini, cooked, with salt; SR28 11861, calculated by USDA",https://fdc.nal.usda.gov/
+usda_asparagus,usda,240,,,"Asparagus, cooked, with salt; SR28 11705, calculated by USDA",https://fdc.nal.usda.gov/
+usda_eggplant,usda,239,,,"Eggplant, cooked, with salt; SR28 11783, calculated by USDA",https://fdc.nal.usda.gov/
+usda_cauliflower,usda,242,,,"Cauliflower, cooked, with salt; SR28 11761, calculated by USDA",https://fdc.nal.usda.gov/
+usda_mung,usda,238,,,"Mung beans, cooked, with salt; SR28 16381, calculated by USDA",https://fdc.nal.usda.gov/
+usda_broccoli,usda,262,,,"Broccoli, cooked, with salt; SR28 11742, calculated by USDA",https://fdc.nal.usda.gov/
+usda_egg_noodles,usda,165,,,"Egg noodles, cooked, with salt; SR28 20310, 1 data point",https://fdc.nal.usda.gov/
+usda_bok_choy,usda,270,,,"Bok choy, cooked, with salt; SR28 11754, calculated by USDA",https://fdc.nal.usda.gov/
+usda_butternut,usda,240,,,"Butternut squash, baked, with salt; SR28 11866, calculated by USDA",https://fdc.nal.usda.gov/
+usda_cabbage,usda,255,,,"Cabbage, cooked, with salt; SR28 11751, calculated by USDA",https://fdc.nal.usda.gov/
+usda_pinto_beans,usda,238,,,"Pinto beans, cooked, with salt; SR28 16343, calculated by USDA",https://fdc.nal.usda.gov/
+usda_corn,usda,253,,,"Sweetcorn, cooked, with salt; SR28 11770, calculated by USDA",https://fdc.nal.usda.gov/
+usda_black_eyed,usda,240,,,"Black-eyed peas, cooked, with salt; SR28 16363, calculated by USDA",https://fdc.nal.usda.gov/
+usda_collards,usda,252,,,"Collard greens, cooked, with salt; SR28 11768, calculated by USDA",https://fdc.nal.usda.gov/
+usda_yam,usda,244,,,"Yam, cooked, with salt; SR28 11897, calculated by USDA",https://fdc.nal.usda.gov/
+usda_beets,usda,285,,,"Beetroot, cooked, with salt; SR28 11734, calculated by USDA",https://fdc.nal.usda.gov/
+usda_split_peas,usda,238,,,"Split peas, cooked, with salt; SR28 16386, calculated by USDA",https://fdc.nal.usda.gov/

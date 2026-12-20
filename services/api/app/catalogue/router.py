@@ -60,6 +60,8 @@ async def list_catalogue(me: Me, db: DB) -> list[CatalogueMealOut]:
     values = await per_100g(db, foods.keys())
     out = []
     for m in meals:
+        if (m.tags or {}).get("retired"):
+            continue
         kg = {(x.get("ingredient"), x.get("kg_id")): x for x in (m.kg_ingredients or [])}
         items, calc = [], []
         for r in by_meal.get(m.catalogue_meal_id, []):

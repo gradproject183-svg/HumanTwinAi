@@ -60,6 +60,7 @@ export type PhotoItemIn = S["PhotoItemIn"];
 export type AnalyzerInfo = S["AnalyzerInfo"];
 export type Recommendation = S["RecommendationOut"];
 export type RecommendationCheck = S["CheckOut"];
+export type Privacy = S["PrivacyOut"];
 export type RecommendationAsk = S["AskIn"];
 export type DailyRecord = S["RecordOut"];
 export type DailyRecordDetail = S["RecordDetailOut"];

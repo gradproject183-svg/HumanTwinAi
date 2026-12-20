@@ -147,6 +147,12 @@ export default function PhotoMealScreen() {
     );
   }
 
+  const changeAdded = (next: DraftItem[]) => {
+    setAskAllergy(null); // a changed food needs the questions again
+    setDuplicate(null);
+    setAdded(next);
+  };
+
   // ---- 1. take or choose a photo ----
   if (!draftId || busy) {
     const info = analyzer.data;
@@ -252,12 +258,12 @@ export default function PhotoMealScreen() {
               key={`${item.food_id}-${i}`}
               item={item}
               index={100 + i}
-              onChange={(next) => setAdded(added.map((x, j) => (j === i ? next : x)))}
-              onRemove={() => setAdded(added.filter((_, j) => j !== i))}
+              onChange={(next) => changeAdded(added.map((x, j) => (j === i ? next : x)))}
+              onRemove={() => changeAdded(added.filter((_, j) => j !== i))}
             />
           ))}
           <FoodSearch
-            onPick={(h) => setAdded([...added, { food_id: h.food_id, name: h.name, fdc_id: h.fdc_id, grams: 100 }])}
+            onPick={(h) => changeAdded([...added, { food_id: h.food_id, name: h.name, fdc_id: h.fdc_id, grams: 100 }])}
           />
         </Card>
       ) : null}
