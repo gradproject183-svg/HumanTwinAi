@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-19
 - **Author:** Claude Code session for Rawan
-- **Branch:** `inc-06`, from the team's `main` with INC-05 merged. Committed locally, not pushed.
-- **Status:** Built and tested; checked live through the API, the worker and the app in a browser. Not seen on a phone.
+- **Branch:** `inc-06`, from the team's `main` with INC-05 merged. Pushed to the `rawanalalfy` fork; pull request to the team's `main`.
+- **Status:** Built and tested; checked live through the API, the worker and the app in a browser. Rawan opened it on an iPhone on 2026-12-20 and found it looks right.
 
 ## 1. Summary
 The user picks a meal and another to try instead. The app checks both, then shows three things: the day's totals, what the
@@ -21,7 +21,7 @@ was made for, what it assumed, its range and its sources. Comparing changes no m
 | Each run stores model, version, inputs, twin version and outputs; running it again gives the same numbers | Met | `test_stored_input_gives_the_same_output_again` |
 | Every screen shows model, reference, population, assumptions and uncertainty, and never says "you will" | Met | App test on all three tabs; server test on the whole answer |
 | Saving a comparison never changes the meal | Met | Simulating is tested against the meal and the twin; saving writes only the comparison |
-| Reviewed on a real phone at normal and large text | **Not met** | Seen in a phone-sized browser window at both sizes. Needs a real phone |
+| Reviewed on a real phone at normal and large text | **Partly met** | Rawan checked it on an iPhone (2026-12-20). Large text was confirmed only in a phone-sized browser window; Android was not tried |
 
 Checks run: 572 backend tests, 88 app tests, ruff, mypy, `alembic check`, TypeScript, ESLint and Prettier. The migration
 was run up, down and up. All 38 catalogue meals were simulated live for one person: about 0.5 s each, with the peanut meal
@@ -113,7 +113,12 @@ Also change the sentence that keeps FR19 outside the baseline (below Table 3-14)
 add the two references. Please check the wording with your supervisor.
 
 ## 8. Known issues and limitations
-- **Not tried on a phone.** The animated bars use the phone's own animation library, which only a phone can show properly.
+- **Not tried on Android,** and large text is not confirmed on a real phone.
+- **Two design details differ from the plan:** the meals are swapped with a button, not a gesture; see also the next points.
+- **Overlaps with pull requests 4 and 8** (Twin Lab contract with example data, and another screen). This one has the models and uses
+  `/api/v1/simulations`; theirs uses `/api/v1/simulation`. The team should agree on one before merging either.
+- **With pull request 7:** 78 of its 111 meals have a main carbohydrate food without an index here, so their load would be "at
+  least". Its account-deletion test must also cover `simulation_scenario`.
 - **Whole meals only.** A logged meal or a catalogue meal can be compared; changing one food inside a meal is not built.
 - **Seven buttons replace the planned slider** for swaps per week: easier to hit and to read aloud.
 - **Most home dishes have foods without a tested index**, such as fava beans and vegetables.
@@ -127,7 +132,8 @@ add the two references. Please check the wording with your supervisor.
 
 ## 9. Fixed on the way
 A storage test rewrote the photo link it was testing, so it failed whenever the phone address was set. It now uses the link
-as the phone gets it. On a new Wi-Fi network, `S3_PUBLIC_ENDPOINT` in `.env` must be changed to the Mac's new address.
+as the phone gets it. A phone-import test from INC-05 used noon UTC of the same day, so it failed on every run before 14:00 in
+Cairo, also on other people's pull requests; it now uses a time that has passed. On a new Wi-Fi network, `S3_PUBLIC_ENDPOINT` in `.env` must be changed to the Mac's new address.
 
 ## 10. How to run and test it
 ```bash
