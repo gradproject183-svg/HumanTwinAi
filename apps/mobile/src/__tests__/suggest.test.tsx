@@ -130,6 +130,18 @@ describe('Suggest screen', () => {
     expect(JSON.stringify(screen.toJSON())).not.toMatch(/\b(un)?safe\b/i);
   });
 
+  it('opens Twin Lab with the released recommendation identifier', async () => {
+    mockRec = released;
+    await render(<SuggestScreen />);
+    await fireEvent.press(screen.getByTestId('simulate-recommendation'));
+    expect(mockPush).toHaveBeenCalledWith(
+      expect.objectContaining({
+        pathname: '/lab',
+        params: expect.objectContaining({ entryType: 'recommendation', entryId: 'r1' }),
+      }),
+    );
+  });
+
   it('shows which records were used and which were not recorded', async () => {
     mockRec = released;
     await render(<SuggestScreen />);

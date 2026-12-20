@@ -100,6 +100,23 @@ export default function SuggestScreen() {
                 <View style={{ gap: space.md }}>
                   {rec.status === 'RELEASED' ? (
                     <Button
+                      testID="simulate-recommendation"
+                      title="Simulate"
+                      kind="secondary"
+                      onPress={() =>
+                        router.push({
+                          pathname: '/lab',
+                          params: {
+                            entryType: 'recommendation',
+                            entryId: rec.recommendation_id,
+                            entryToken: String(Date.now()),
+                          },
+                        })
+                      }
+                    />
+                  ) : null}
+                  {rec.status === 'RELEASED' ? (
+                    <Button
                       testID="another"
                       kind="secondary"
                       title="Show another option"
