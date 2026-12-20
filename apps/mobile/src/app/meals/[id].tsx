@@ -102,6 +102,17 @@ export default function MealScreen() {
       ) : null}
       {m.status === 'current' ? (
         <>
+          <Button
+            testID="simulate-logged-meal"
+            title="What if I had eaten..."
+            kind="secondary"
+            onPress={() =>
+              router.push({
+                pathname: '/lab',
+                params: { entryType: 'logged_meal', entryId: m.meal_id, entryToken: String(Date.now()) },
+              })
+            }
+          />
           <Button testID="edit-meal" title="Correct this meal" kind="secondary" onPress={() => setEditing(true)} />
           {confirmDelete ? (
             <Notice tone="warn">
