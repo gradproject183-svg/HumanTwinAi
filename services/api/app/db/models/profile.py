@@ -14,6 +14,7 @@ from app.db.models.enums import (
     DECLARED_STATUSES,
     GENDERS,
     PREFERENCE_TYPES,
+    PREGNANCY_STATUSES,
     ROLES,
     one_of,
 )
@@ -52,6 +53,7 @@ class HealthProfile(Timestamps, Base):
     __table_args__ = (
         one_of("allergies_declared", DECLARED_STATUSES),
         one_of("conditions_declared", DECLARED_STATUSES),
+        one_of("pregnancy_status", PREGNANCY_STATUSES),
     )
 
     profile_id: Mapped[uuid_pk]
@@ -61,6 +63,8 @@ class HealthProfile(Timestamps, Base):
     # INC-01 extensions: blank means "unknown"; only an explicit "none" means none (CLAUDE.md rule 3)
     allergies_declared: Mapped[str] = mapped_column(String(10), default="unknown", server_default="unknown")
     conditions_declared: Mapped[str] = mapped_column(String(10), default="unknown", server_default="unknown")
+    # INC-06: the weight model and the reference values on file do not cover pregnancy or breastfeeding
+    pregnancy_status: Mapped[str] = mapped_column(String(20), default="unknown", server_default="unknown")
 
 
 class Allergy(Timestamps, Base):

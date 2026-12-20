@@ -95,6 +95,7 @@ export type AboutDraft = {
   name: string;
   dob: string;
   sex: ProfileIn['sex'] | null;
+  pregnancy: NonNullable<ProfileIn['pregnancy']>;
   height: string;
   weight: string;
   budget: string;
@@ -106,6 +107,7 @@ export function aboutFromProfile(p: Profile | undefined): AboutDraft {
     name: p?.name ?? '',
     dob: p?.date_of_birth ?? '',
     sex: p?.sex ?? null,
+    pregnancy: p?.pregnancy ?? 'unknown',
     height: p?.height_cm != null ? String(p.height_cm) : '',
     weight: p?.weight ? String(p.weight.value_kg) : '',
     budget: p?.budget ?? '',
@@ -135,6 +137,7 @@ export function aboutToBody(d: AboutDraft): { body: ProfileIn; errors: AboutErro
     budget: d.budget.trim() || null,
     location: d.location.trim() || null,
   };
+  if (d.sex !== 'male') body.pregnancy = d.pregnancy; // not asked of men; the server keeps it unknown
   if (weight !== undefined && !Number.isNaN(weight)) body.weight_kg = Math.round(weight * 10) / 10;
   return { body, errors };
 }
@@ -174,6 +177,22 @@ export function AboutForm({
         value={value.sex}
         onChange={(sex) => set({ sex })}
       />
+      {value.sex === 'female' || value.sex === 'other' ? (
+        <View style={{ gap: space.xs }}>
+          <Choice
+            label="Pregnant or breastfeeding?"
+            clearable
+            options={[
+              { value: 'no', label: 'No' },
+              { value: 'pregnant', label: 'Pregnant' },
+              { value: 'breastfeeding', label: 'Breastfeeding' },
+            ]}
+            value={value.pregnancy === 'unknown' ? null : value.pregnancy}
+            onChange={(p) => set({ pregnancy: p ?? 'unknown' })}
+          />
+          <Txt variant="caption">The weight model does not cover it. Left empty, it stays unknown.</Txt>
+        </View>
+      ) : null}
       <Field
         label="Height (cm)"
         placeholder="165"

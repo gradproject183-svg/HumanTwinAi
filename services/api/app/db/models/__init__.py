@@ -31,7 +31,7 @@ from app.db.models.reference import (
     FoodNutrient,
     FoodPortion,
 )
-from app.db.models.system import AuditEvent, IdempotencyKey, Job, SimulationRun
+from app.db.models.system import AuditEvent, IdempotencyKey, Job, SimulationRun, SimulationScenario
 from app.db.models.twin import DigitalTwin, MealComparison, TwinState, TwinStateSource
 
 ERD1_TABLES = frozenset(
@@ -47,6 +47,7 @@ ERD1_TABLES = frozenset(
 EXTENSION_TABLES = frozenset(
     {
         "simulation_run",
+        "simulation_scenario",
         "job",
         "audit_event",
         "idempotency_key",
@@ -64,5 +65,5 @@ __all__ = [
     "Goal", "HealthCondition", "MealAnalysis",
     "HealthProfile", "IdempotencyKey", "Job", "LabResult", "Meal", "MealComparison", "Medication", "Preference",
     "ProfessionalReview", "Recommendation", "RecommendationEvidence", "RecommendedItem", "SafetyCheck",
-    "Session", "SharingPermission", "SimulationRun", "TwinState", "TwinStateSource", "User",
+    "Session", "SharingPermission", "SimulationRun", "SimulationScenario", "TwinState", "TwinStateSource", "User",
 ]  # fmt: skip

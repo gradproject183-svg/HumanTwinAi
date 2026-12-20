@@ -104,6 +104,13 @@ beforeEach(() => {
 });
 
 describe('Suggest screen', () => {
+  it('opens Twin Lab with the suggested meal', async () => {
+    mockRec = released;
+    await render(<SuggestScreen />);
+    await fireEvent.press(screen.getByTestId('simulate'));
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/lab', params: { a: '', b: 'catalogue:m1' } });
+  });
+
   it('asks for a meal of the chosen type', async () => {
     await render(<SuggestScreen />);
     await fireEvent.press(screen.getByText('Dinner'));

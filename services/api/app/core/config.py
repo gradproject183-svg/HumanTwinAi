@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     ollama_model: str = "qwen3.5:9b"  # chosen by the INC-03 evaluation (docs/evaluation)
     analysis_timeout_s: int = Field(default=30, ge=5, le=300)  # NFR02: photo analysis budget
     recommendation_timeout_s: int = Field(default=60, ge=5, le=300)  # NFR02: recommendation budget
+    simulation_timeout_s: int = Field(default=30, ge=5, le=300)  # one "what if" with its three models
     draft_photo_hours: int = Field(default=24, ge=1)  # photos of abandoned drafts are deleted after this
     # Reads quick-add sentences the fixed rules cannot (INC-05). It proposes; the user confirms. Never used for safety
     llm_provider: Literal["ollama", "groq"] | None = None

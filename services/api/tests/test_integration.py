@@ -130,7 +130,7 @@ def test_storage_signed_urls_and_private_bucket(client: TestClient) -> None:
     try:
         unsigned = httpx.get(f"{s.s.s3_endpoint}/{s.s.s3_bucket}/{key}")
         assert unsigned.status_code == 403  # private: no anonymous reads
-        signed = httpx.get(s.download_url(key).replace(s.s.s3_public_endpoint or s.s.s3_endpoint, s.s.s3_endpoint))
+        signed = httpx.get(s.download_url(key))  # as the phone gets it: the signature covers the host
         assert signed.status_code == 200 and signed.content.endswith(b"test bytes")
     finally:
         s.delete(key)

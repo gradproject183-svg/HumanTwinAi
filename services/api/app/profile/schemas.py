@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 Declared = Literal["unknown", "none", "listed"]
 Sex = Literal["female", "male", "other"]
+Pregnancy = Literal["unknown", "no", "pregnant", "breastfeeding"]
 GoalType = Literal["weight_loss", "weight_maintenance", "weight_gain", "glucose_control", "general_health"]
 Name = Annotated[str, Field(max_length=100)]  # blanks are dropped by _clean, not refused
 
@@ -67,6 +68,9 @@ class ProfileIn(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     date_of_birth: date | None = None
     sex: Sex | None = Field(default=None, description="Used by the energy and weight models")
+    pregnancy: Pregnancy | None = Field(
+        default=None, description="The weight model and the reference values do not cover pregnancy or breastfeeding"
+    )
     height_cm: Decimal | None = Field(default=None, ge=50, le=272, max_digits=4, decimal_places=1)
     weight_kg: Decimal | None = Field(
         default=None, ge=20, le=400, max_digits=4, decimal_places=1, description="Adds a weight measurement"
@@ -100,7 +104,7 @@ class ProfileIn(BaseModel):
 
     @model_validator(mode="after")
     def _not_null(self) -> Self:
-        for field in ("name", "allergies", "conditions", "preferences", "weight_kg"):
+        for field in ("name", "allergies", "conditions", "preferences", "weight_kg", "pregnancy"):
             if field in self.model_fields_set and getattr(self, field) is None:
                 raise ValueError(f"{field} cannot be null; leave it out to keep it.")
         return self
@@ -198,6 +202,7 @@ class ProfileOut(BaseModel):
     email: str
     date_of_birth: date | None
     sex: Sex | None
+    pregnancy: Pregnancy
     height_cm: float | None
     weight: WeightOut | None
     budget: str | None

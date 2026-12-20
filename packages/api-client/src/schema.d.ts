@@ -830,6 +830,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/simulations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simulate
+         * @description What if B instead of A? Queues the run; poll GET /simulations/{id} until the status is final.
+         */
+        post: operations["simulate_api_v1_simulations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulations/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Comparisons
+         * @description Saved comparisons, newest first.
+         */
+        get: operations["comparisons_api_v1_simulations_comparisons_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulations/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_api_v1_simulations__scenario_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/simulations/{scenario_id}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save
+         * @description Keep this comparison. Saving it again only updates the chosen times per week and weeks.
+         */
+        post: operations["save_api_v1_simulations__scenario_id__save_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/twin": {
         parameters: {
             query?: never;
@@ -1233,6 +1310,53 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ComparedOut */
+        ComparedOut: {
+            a: components["schemas"]["SideOut"];
+            b: components["schemas"]["SideOut"];
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Lower */
+            lower: number | null;
+            /** Nutrient */
+            nutrient: string;
+            source: components["schemas"]["CitedSourceOut"];
+            /** Unit */
+            unit: string;
+            /** Upper */
+            upper: number | null;
+        };
+        /** ComparisonRowOut */
+        ComparisonRowOut: {
+            /** Alternative */
+            alternative: string;
+            /**
+             * Comparison Id
+             * Format: uuid
+             */
+            comparison_id: string;
+            /** Original */
+            original: string;
+            /**
+             * Saved At
+             * Format: date-time
+             */
+            saved_at: string;
+            /**
+             * Scenario Id
+             * Format: uuid
+             */
+            scenario_id: string;
+            /** Times Per Week */
+            times_per_week: number;
+            /**
+             * Weeks
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12;
+        };
         /** ConditionOut */
         ConditionOut: {
             /**
@@ -1280,6 +1404,33 @@ export interface components {
             released: number;
             /** Withheld */
             withheld: number;
+        };
+        /** CutOffsOut */
+        CutOffsOut: {
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+        };
+        /** DayEffectOut */
+        DayEffectOut: {
+            /** Compared */
+            compared: components["schemas"]["ComparedOut"][];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            model: components["schemas"]["ModelOut"];
+            /**
+             * Other Meals
+             * @description Other meals logged that day, counted on both sides
+             */
+            other_meals: number;
+            /** References Note */
+            references_note: string | null;
+            /** Totals */
+            totals: components["schemas"]["DayTotalOut"][];
         };
         /** DayOut */
         DayOut: {
@@ -1336,6 +1487,19 @@ export interface components {
             /** Stress */
             stress: number | null;
         };
+        /** DayTotalOut */
+        DayTotalOut: {
+            a: components["schemas"]["NutrientOut"];
+            b: components["schemas"]["NutrientOut"];
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            meal_a: components["schemas"]["NutrientOut"];
+            meal_b: components["schemas"]["NutrientOut"];
+            /** Unit */
+            unit: string;
+        };
         /**
          * DeclaredList
          * @description `unknown` (not answered), `none` (explicitly none) or `listed` (at least one item).
@@ -1348,6 +1512,17 @@ export interface components {
             declared: "unknown" | "none" | "listed";
             /** Items */
             items?: string[];
+        };
+        /** DifferenceOut */
+        DifferenceOut: {
+            /** High */
+            high: number;
+            /** Kg */
+            kg: number;
+            /** Low */
+            low: number;
+            /** Weeks */
+            weeks: number;
         };
         /** DrugRef */
         DrugRef: {
@@ -1581,6 +1756,26 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** FoodLoadOut */
+        FoodLoadOut: {
+            /** Available Carbs G */
+            available_carbs_g: number | null;
+            /** Band */
+            band: ("low" | "medium" | "high") | null;
+            gi: components["schemas"]["GiOut"] | null;
+            /** Grams */
+            grams: number;
+            /** High */
+            high: number | null;
+            /** Load */
+            load: number | null;
+            /** Low */
+            low: number | null;
+            /** Name */
+            name: string;
+            /** Why Unknown */
+            why_unknown: string | null;
+        };
         /** FoodOption */
         FoodOption: {
             /** Energy Kcal Per 100G */
@@ -1639,6 +1834,37 @@ export interface components {
             query: string;
             /** Results */
             results: components["schemas"]["FoodHit"][];
+        };
+        /** GiOut */
+        GiOut: {
+            /** Basis */
+            basis: string;
+            /** Gi */
+            gi: number;
+            /** High */
+            high: number;
+            /** Item */
+            item: string;
+            /** Low */
+            low: number;
+            /** Match */
+            match: string;
+            /** Note */
+            note: string;
+            /** Rows */
+            rows: string;
+        };
+        /** GlycemicOut */
+        GlycemicOut: {
+            a: components["schemas"]["MealLoadOut"];
+            b: components["schemas"]["MealLoadOut"];
+            /**
+             * Bigger
+             * @enum {string}
+             */
+            bigger: "a" | "b" | "unclear";
+            cut_offs: components["schemas"]["CutOffsOut"];
+            model: components["schemas"]["ModelOut"];
         };
         /** GoalIn */
         GoalIn: {
@@ -1879,6 +2105,18 @@ export interface components {
             /** Use */
             use?: string | null;
         };
+        /** LineOut */
+        LineOut: {
+            /** High */
+            high: number[];
+            /** Low */
+            low: number[];
+            /**
+             * Mid
+             * @description Kilograms per day, day 0 first
+             */
+            mid: number[];
+        };
         /** LoginIn */
         LoginIn: {
             /**
@@ -1918,6 +2156,19 @@ export interface components {
              * @enum {string}
              */
             route: "oral" | "unknown" | "ophthalmic" | "otic" | "topical" | "injection";
+        };
+        /** MealChoice */
+        MealChoice: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "logged" | "catalogue";
         };
         /** MealDeletedOut */
         MealDeletedOut: {
@@ -2046,6 +2297,28 @@ export interface components {
             /** Items */
             items: components["schemas"]["MealItemIn"][];
         };
+        /** MealLoadOut */
+        MealLoadOut: {
+            /** Band */
+            band: ("low" | "medium" | "high") | null;
+            /** Complete */
+            complete: boolean;
+            /** Foods */
+            foods: components["schemas"]["FoodLoadOut"][];
+            /** High */
+            high: number | null;
+            /**
+             * Load
+             * @description Sum of the known foods; null when none is known
+             */
+            load: number | null;
+            /** Low */
+            low: number | null;
+            /** Unknown Carbs G */
+            unknown_carbs_g: number | null;
+            /** Unknown Foods */
+            unknown_foods: string[];
+        };
         /** MealOut */
         MealOut: {
             /**
@@ -2117,6 +2390,27 @@ export interface components {
              * @enum {string}
              */
             status: "current" | "replaced" | "deleted";
+        };
+        /** MeasuredFitOut */
+        MeasuredFitOut: {
+            /** Count */
+            count: number;
+            /** Inside Band */
+            inside_band: number;
+            /** Mean Absolute Error Kg */
+            mean_absolute_error_kg: number | null;
+        };
+        /** MeasuredOut */
+        MeasuredOut: {
+            /** Day */
+            day: number;
+            /** Kg */
+            kg: number;
+            /**
+             * Measured At
+             * Format: date-time
+             */
+            measured_at: string;
         };
         /** MedicationIn */
         MedicationIn: {
@@ -2213,6 +2507,28 @@ export interface components {
             /** Twin Version */
             twin_version: number | null;
         };
+        /** ModelOut */
+        ModelOut: {
+            /**
+             * Assumptions
+             * @description What this run assumed, with the values it used
+             */
+            assumptions: string[];
+            /** Model Id */
+            model_id: string;
+            /** Model Version */
+            model_version: string;
+            /** Name */
+            name: string;
+            /** Population */
+            population: string;
+            /** References */
+            references: components["schemas"]["CitedSourceOut"][];
+            /** Uncertainty */
+            uncertainty: string;
+            /** What */
+            what: string;
+        };
         /** NutrientOut */
         NutrientOut: {
             /**
@@ -2236,6 +2552,20 @@ export interface components {
              * @description Sum of the known part; null when no food has a value (unknown)
              */
             value: number | null;
+        };
+        /** OptionOut */
+        OptionOut: {
+            /** Daily Change Kcal */
+            daily_change_kcal: number;
+            /**
+             * Difference
+             * @description This change minus keeping the current pattern
+             */
+            difference: components["schemas"]["DifferenceOut"][];
+            line: components["schemas"]["LineOut"];
+            measured: components["schemas"]["MeasuredFitOut"] | null;
+            /** Times Per Week */
+            times_per_week: number;
         };
         /** Per100gOut */
         Per100gOut: {
@@ -2446,6 +2776,11 @@ export interface components {
             name?: string | null;
             preferences?: components["schemas"]["PreferencesIn"] | null;
             /**
+             * Pregnancy
+             * @description The weight model and the reference values do not cover pregnancy or breastfeeding
+             */
+            pregnancy?: ("unknown" | "no" | "pregnant" | "breastfeeding") | null;
+            /**
              * Sex
              * @description Used by the energy and weight models
              */
@@ -2499,6 +2834,11 @@ export interface components {
             preferences: {
                 [key: string]: components["schemas"]["PreferenceOut"][];
             };
+            /**
+             * Pregnancy
+             * @enum {string}
+             */
+            pregnancy: "unknown" | "no" | "pregnant" | "breastfeeding";
             /** Sex */
             sex: ("female" | "male" | "other") | null;
             twin: components["schemas"]["TwinRef"];
@@ -2591,6 +2931,18 @@ export interface components {
              * @description A proposal. Send it to POST /daily-records once the user agrees
              */
             records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Output"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Output"])[];
+        };
+        /** ReasonOut */
+        ReasonOut: {
+            /** Code */
+            code: string;
+            /**
+             * Fix
+             * @description Profile section where the answer goes
+             */
+            fix: ("about" | "conditions") | null;
+            /** Text */
+            text: string;
         };
         /** RecommendationOut */
         RecommendationOut: {
@@ -2901,6 +3253,36 @@ export interface components {
             /** Record */
             record: components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["WeightIn-Input"];
         };
+        /** SaveIn */
+        SaveIn: {
+            /** Times Per Week */
+            times_per_week: number;
+            /**
+             * Weeks
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12;
+        };
+        /** SavedComparisonOut */
+        SavedComparisonOut: {
+            /**
+             * Comparison Id
+             * Format: uuid
+             */
+            comparison_id: string;
+            /**
+             * Saved At
+             * Format: date-time
+             */
+            saved_at: string;
+            /** Times Per Week */
+            times_per_week: number;
+            /**
+             * Weeks
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12;
+        };
         /**
          * SavedOut
          * @description Result of a change: the saved record (if any), the profile and the twin version it created (or null).
@@ -2937,6 +3319,112 @@ export interface components {
              * @enum {string}
              */
             status: "up" | "down";
+        };
+        /** SideOut */
+        SideOut: {
+            /** Complete */
+            complete: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "below" | "within" | "above" | "unknown";
+            /** Value */
+            value: number | null;
+        };
+        /** SimMealOut */
+        SimMealOut: {
+            /** Checks */
+            checks: components["schemas"]["CheckOut"][];
+            energy: components["schemas"]["NutrientOut"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Items */
+            items: components["schemas"]["SuggestedItemOut"][];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "logged" | "catalogue";
+            /** Name */
+            name: string;
+            /** Name Ar */
+            name_ar: string | null;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "checks_passed" | "not_cleared" | "blocked" | "not_checked";
+            /** Reviewed */
+            reviewed: boolean;
+            /** Rule Broken */
+            rule_broken: string | null;
+        };
+        /** SimulateIn */
+        SimulateIn: {
+            /** @description The meal as it is: one you logged, or one from the catalogue */
+            a: components["schemas"]["MealChoice"];
+            /** @description The meal to try instead */
+            b: components["schemas"]["MealChoice"];
+            /**
+             * Local Time
+             * Format: date-time
+             */
+            local_time: string;
+            /**
+             * Times Per Week
+             * @default 5
+             */
+            times_per_week: number;
+            /**
+             * Weeks
+             * @default 12
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12;
+        };
+        /** SimulationOut */
+        SimulationOut: {
+            a: components["schemas"]["SimMealOut"] | null;
+            b: components["schemas"]["SimMealOut"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Current Twin Version */
+            current_twin_version: number;
+            day: components["schemas"]["DayEffectOut"] | null;
+            glycemic: components["schemas"]["GlycemicOut"] | null;
+            /** Message */
+            message: string | null;
+            saved: components["schemas"]["SavedComparisonOut"] | null;
+            /**
+             * Scenario Id
+             * Format: uuid
+             */
+            scenario_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "done" | "blocked" | "failed";
+            /** Times Per Week */
+            times_per_week: number;
+            /**
+             * Twin Version
+             * @description The twin version this ran on
+             */
+            twin_version: number;
+            /**
+             * Weeks
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12;
+            weight: components["schemas"]["WeightEffectOut"] | null;
         };
         /**
          * SleepIn
@@ -3251,6 +3739,44 @@ export interface components {
             sources: components["schemas"]["SourceOut"][];
             /** Version */
             version: number;
+        };
+        /** WeightEffectOut */
+        WeightEffectOut: {
+            /**
+             * Cautions
+             * @description Why the model may not apply
+             */
+            cautions: components["schemas"]["ReasonOut"][];
+            current: components["schemas"]["LineOut"] | null;
+            current_measured: components["schemas"]["MeasuredFitOut"] | null;
+            /**
+             * Measurements
+             * @description Weights you logged after this simulation
+             */
+            measurements: components["schemas"]["MeasuredOut"][];
+            model: components["schemas"]["ModelOut"];
+            /**
+             * Options
+             * @description The swap 1 to 7 times a week
+             */
+            options: components["schemas"]["OptionOut"][];
+            /**
+             * Reasons
+             * @description Why the model was not run
+             */
+            reasons: components["schemas"]["ReasonOut"][];
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /** Start Kg */
+            start_kg: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "not_run";
         };
         /** WeightIn */
         "WeightIn-Input": {
@@ -6451,6 +6977,284 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeedbackSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    simulate_api_v1_simulations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    comparisons_api_v1_simulations_comparisons_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparisonRowOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    read_api_v1_simulations__scenario_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    save_api_v1_simulations__scenario_id__save_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationOut"];
                 };
             };
             /** @description Bad Request */

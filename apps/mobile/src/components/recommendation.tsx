@@ -66,7 +66,7 @@ export function CheckChips({ checks }: { checks: RecommendationCheck[] }) {
   );
 }
 
-function Section({ title, children, testID }: { title: string; children: ReactNode; testID?: string }) {
+export function Section({ title, children, testID }: { title: string; children: ReactNode; testID?: string }) {
   const [open, setOpen] = useState(false);
   const Icon = open ? ChevronUp : ChevronDown;
   return (

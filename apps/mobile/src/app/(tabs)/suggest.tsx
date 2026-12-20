@@ -106,6 +106,17 @@ export default function SuggestScreen() {
                       onPress={() => another(rec.recommendation_id)}
                     />
                   ) : null}
+                  <Button
+                    testID="simulate"
+                    kind="secondary"
+                    title="Simulate in Twin Lab"
+                    onPress={() =>
+                      router.push({
+                        pathname: '/lab',
+                        params: { a: '', b: `catalogue:${rec.meal!.catalogue_meal_id}` },
+                      })
+                    }
+                  />
                   <FeedbackPanel key={rec.recommendation_id} rec={rec} />
                 </View>
               }

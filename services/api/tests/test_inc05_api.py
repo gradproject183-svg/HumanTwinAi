@@ -20,8 +20,9 @@ CAIRO = timezone(timedelta(hours=2))
 
 
 def day(back: int = 0) -> datetime:
-    """Noon UTC some days ago (always in the past)."""
-    return (datetime.now(UTC) - timedelta(days=back)).replace(hour=12, minute=0, second=0, microsecond=0)
+    """Noon UTC some days ago. For today it is midnight: noon is still to come when the tests run in the morning."""
+    hour = 12 if back else 0
+    return (datetime.now(UTC) - timedelta(days=back)).replace(hour=hour, minute=0, second=0, microsecond=0)
 
 
 def post(client: TestClient, h: dict[str, str], *records: dict[str, Any], status: int = 201) -> dict[str, Any]:  # noqa: F811

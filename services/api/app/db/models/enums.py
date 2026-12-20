@@ -27,11 +27,13 @@ AGENT_ROLES = (
     "preference_culture_advisor",
     "final_validator",
 )
+SCENARIO_STATUSES = ("queued", "done", "blocked", "failed")  # blocked: a safety check FAILED or could not run
 SIMULATION_KINDS = ("day_effect", "weight_trajectory", "glycemic_load")
 
 # INC-01
 ROLES = ("user", "dietitian")
 GENDERS = ("female", "male", "other")
+PREGNANCY_STATUSES = ("unknown", "no", "pregnant", "breastfeeding")  # INC-06; blank = unknown, never "no"
 DECLARED_STATUSES = ("unknown", "none", "listed")  # blank = unknown; only an explicit "none" means none
 ALLERGY_MATCH = ("MATCHED", "UNSUPPORTED")  # UNSUPPORTED = outside the KG's 9 groups (rule R10)
 PREFERENCE_TYPES = ("like", "dislike", "dietary_rule", "cuisine", "availability")

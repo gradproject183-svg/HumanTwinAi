@@ -102,6 +102,11 @@ export default function MealScreen() {
       ) : null}
       {m.status === 'current' ? (
         <>
+          <Button
+            testID="what-if"
+            title="What if I ate something else?"
+            onPress={() => router.dismissTo({ pathname: '/lab', params: { a: `logged:${m.meal_id}`, b: '' } })}
+          />
           <Button testID="edit-meal" title="Correct this meal" kind="secondary" onPress={() => setEditing(true)} />
           {confirmDelete ? (
             <Notice tone="warn">
